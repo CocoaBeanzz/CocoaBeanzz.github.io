@@ -1,21 +1,23 @@
-4721 rows, 1429 verified, 881 shipped (verified with audio), 73 genres shipping
-genres with verified rows, by shipped files: under 10: 57, 10-19: 17, 20+: 14
-shipped by tier: award 306, trade_feature 325, audiophile_citation 176, community_consensus 74, popularity_fallback 0
-verified, waiting on a file: 548
-audit verdicts: never_sourced 1182, no_source 804, song_acclaim 561, grammy 459, classic_tracks 355, tas 322, makers_only 295, unconfirmed 235, praise_page 142, forum_consensus 141, audiophile_url 41, other_award 10
-set aside: unverified 1722, remastered 916, replaced 453, out_of_era 24, no_source 33, broken 9
-genres with 10+ analyzed shipped files: 12 (221 files)
-  1950s_Cool_Jazz: n=14 median LUFS-I -20.2, span -26.5 to -15.7
-  1970s_1980s_Quiet_Storm_Smooth_Soul: n=22 median LUFS-I -17.8, span -24.4 to -10.8
-  1960s_Modal_Jazz: n=15 median LUFS-I -16.5, span -21.9 to -13.8
-  1970s_Classic_Rock: n=57 median LUFS-I -16.4, span -24.8 to -10.0
-  1970s_Soft_Rock_AOR: n=10 median LUFS-I -16.3, span -19.3 to -9.8
-  1950s_1960s_Hard_Bop_Jazz: n=23 median LUFS-I -16.1, span -19.7 to -11.7
-  1980s_College_Rock_Alternative: n=13 median LUFS-I -13.4, span -18.9 to -8.2
-  Mainstream_Nashville_Country: n=19 median LUFS-I -10.9, span -13.0 to -8.6
-  2010s_Contemporary_Jazz: n=10 median LUFS-I -10.2, span -12.0 to -5.4
-  1990s_Trip_Hop: n=10 median LUFS-I -10.0, span -15.1 to -6.7
-  Alternative_Experimental_Hip_Hop: n=13 median LUFS-I -9.8, span -23.6 to -7.6
-  Dark_Pop_Art_Pop: n=15 median LUFS-I -9.6, span -13.3 to -8.0
-tonal balance: 1960s_Modal_Jazz vs Alternative_Experimental_Hip_Hop, rms gap 10.8 dB
-release years: 863 of 881 shipped rows have one, median 1984
+6594 rows, 3581 verified, 3190 shipped (verified with audio), 85 genres shipping
+genres with verified rows, by shipped files: under 10: 11, 10-19: 15, 20+: 59
+shipped by tier: award 1122, trade_feature 795, audiophile_citation 538, community_consensus 719, popularity_fallback 0
+verified, waiting on a file: 391
+audit verdicts: never_sourced 1136, grammy 947, no_source 825, forum_consensus 787, tas 625, song_acclaim 546, classic_tracks 508, cited_page 287, other_award 268, makers_only 264, unconfirmed 169, praise_page 137, audiophile_url 32, artist_consensus 25
+set aside: unverified 1643, remastered 907, replaced 470, out_of_era 24, no_source 33, broken 9
+genres with 10+ analyzed shipped files: 74 (3129 files)
+  1950s_1960s_Cool_Jazz_Bossa_Nova: n=36 median LUFS-I -19.8, span -26.5 to -14.4
+  Late_1970s_Disco: n=26 median LUFS-I -17.1, span -19.8 to -9.9
+  1980s_Pop: n=116 median LUFS-I -16.6, span -23.5 to -7.7
+  Late_1970s_1980s_Heavy_Metal: n=28 median LUFS-I -15.6, span -20.9 to -6.6
+  Vocal_Jazz_Standards: n=91 median LUFS-I -14.6, span -21.8 to -8.3
+  Blues_Rock_Modern_Blues: n=62 median LUFS-I -14.1, span -26.0 to -6.5
+  Contemporary_Folk: n=97 median LUFS-I -12.5, span -21.6 to -6.3
+  2010s_Contemporary_Jazz: n=41 median LUFS-I -11.5, span -20.2 to -5.4
+  2000s_2010s_Footwork_Juke: n=11 median LUFS-I -10.8, span -13.1 to -8.3
+  Alternative_Experimental_Hip_Hop: n=47 median LUFS-I -9.9, span -23.6 to -6.4
+  2000s_2020s_Liquid_DnB: n=22 median LUFS-I -9.1, span -12.2 to -6.9
+  Modern_Rock_Alternative: n=101 median LUFS-I -8.3, span -20.0 to -5.2
+  Modern_Metalcore: n=54 median LUFS-I -6.5, span -14.2 to -4.3
+  2000s_Metalcore: n=24 median LUFS-I -6.4, span -13.2 to -4.3
+tonal balance: 2000s_2010s_Footwork_Juke vs Film_Score, rms gap 13.7 dB
+release years: 3166 of 3190 shipped rows have one, median 1995
