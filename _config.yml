@@ -23,7 +23,6 @@ nav_exclude:                                            # The following paths ar
   - pages/index.html
   - pages/dev/index.md
   - pages/dev/tags.html
-  - pages/tools/kouncil-beta.html                       # reached from the Kouncil page, not a tab
   - pages/music/index.html
   - pages/kpresto/index.md
   - pages/kpresto/tags.html
@@ -33,6 +32,7 @@ nav_exclude:                                            # The following paths ar
   - pages/tools/tags.html
   - pages/games/index.md
   - pages/games/tags.html
+  - pages/tools/kouncil-download.html
 
 ### Use README.md as index.md
 readme_index:

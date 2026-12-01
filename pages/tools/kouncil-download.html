@@ -1,0 +1,44 @@
+---
+layout: product
+title: Download Kouncil Lite
+permalink: /kouncil/download/
+# Same Gumroad link as buy_url on the product page.
+buy_url: "https://kaudio.gumroad.com/l/kouncil"
+---
+{%- comment -%}
+The endpoint of every "Download Lite" button on the Kouncil product page.
+Reuses the product page's .kp styles (_sass/_product.scss) so it reads as
+the same product. The table and the note are the only page-specific styles.
+{%- endcomment -%}
+{%- assign img = '/docs/assets/images/projects/kouncil/product/' | relative_url -%}
+<style>
+  .kd { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+  .kd table { width: 100%; border-collapse: collapse; margin: 2.5rem 0; }
+  .kd td { padding: 1rem 0; border-top: 1px solid currentColor; vertical-align: middle; }
+  .kd tr:last-child td { border-bottom: 1px solid currentColor; }
+  .kd td:last-child { text-align: right; }
+  .kd small { display: block; color: var(--kp-muted); }
+  .kd .kd-soon { color: var(--kp-muted); }
+</style>
+<div class="kp">
+  <section class="kd">
+    <div class="kp-logo" role="img" aria-label="Kouncil" style="--logo: url('{{ img }}logo.png')"></div>
+    <h1>Download Kouncil</h1>
+    <p>Version {{ page.version }}. By default, each download installs Kouncil Lite for free.
+      To unlock the full version, <a href="{{ page.buy_url }}">purchase a license on Gumroad</a> and enter it in the app. </p>
+    <table>
+      <tr>
+        <td><b>Windows</b><small>Windows 10 or later, 64-bit</small></td>
+        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v1.0.0/KouncilSetup-1.0.0.exe" download>Download</a></td>
+      </tr>
+      <tr>
+        <td><b>Mac (Apple silicon)</b><small>macOS 13 or later</small></td>
+        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v1.0.0/Kouncil-1.0.0-mac.zip" download>Download</a></td>
+      </tr>
+    </table>
+    <div class="kp-actions">
+      <a class="kp-button kp-ghost" href="{{ page.buy_url }}">Buy on Gumroad</a>
+      <a href="{{ '/tools/projects/2610-kouncil' | relative_url }}">Back to Kouncil</a>
+    </div>
+  </section>
+</div>

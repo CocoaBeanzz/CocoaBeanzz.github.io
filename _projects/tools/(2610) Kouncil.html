@@ -8,12 +8,10 @@ tags: [Audio, Analysis, Tool, Highlight]
 also_in: [dev]
 image: /docs/assets/images/projects/kouncil/product/tab_overview_playing.jpg
 description: A mastering analyzer that tells you if your master is ready, and explains why four ways, from first-time producer to audio scientist.
-platforms: Windows and Mac (Apple silicon)   # the Mac build is in beta since 2026-11-08: always "Mac (Apple silicon)", never plain macOS or Intel (MARKETING.md)
+platforms: Windows and Mac (Apple silicon) # always "Mac (Apple silicon)", never plain macOS or Intel (MARKETING.md)
 price_full: "$79"
 price_launch: "$49"             # shown with the full price struck out; remove after launch
-beta_url: /tools/kouncil-beta/  # the closed beta's application: "Join the closed beta" in the hero, the plans and the closing section; remove at launch
-# lite_url: https://...         # set these and the plan buttons download / buy
-# buy_url: https://...
+buy_url: "https://kaudio.gumroad.com/l/kouncil"
 ---
 {%- assign img = '/docs/assets/images/projects/kouncil/product/' | relative_url -%}
 {%- comment -%}
@@ -59,11 +57,7 @@ assets/js/product.js):
     </div>
     <div class="kp-actions">
       <span class="kp-hero-meta">{{ page.platforms }}. Lite is free.</span>
-      {%- if page.beta_url %}
-      <a class="kp-button" href="{{ page.beta_url | relative_url }}">Join the closed beta</a>
-      {%- else %}
       <a class="kp-button" href="#pricing">Start free with Kouncil Lite</a>
-      {%- endif %}
     </div>
   </div>
   <div class="kp-hero-stage">
@@ -386,7 +380,7 @@ so more memory makes a batch faster, not possible.
         <thead><tr><th scope="col"></th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
         <tbody>
           <tr><th scope="row">Windows</th><td>Windows 10, 64-bit</td><td>Windows 11</td></tr>
-          <tr><th scope="row">Mac (beta)</th><td>Apple silicon (M1 or later)</td><td>Tested on macOS 14 Sonoma</td></tr>
+          <tr><th scope="row">Mac</th><td>Apple silicon (M1 or later)</td><td>Tested on macOS 14 Sonoma</td></tr>
           <tr><th scope="row">Processor</th><td>64-bit, 4 cores</td><td>8 cores or more: tracks analyzed side by side</td></tr>
           <tr><th scope="row">Memory</th><td>8 GB</td><td>16 GB: several tracks analyzed at once</td></tr>
           <tr><th scope="row">Disk</th><td>200 MB</td><td>Up to 1 GB more to keep codec versions ready to play (adjustable, or off)</td></tr>
@@ -414,22 +408,14 @@ records needs. The characters are in both: they are what sells the full one.
       <h3>Kouncil Lite</h3>
       <p class="kp-plan-price"><b>Free</b></p>
       <p class="kp-plan-for">Every check, and where the problems are.</p>
-      {%- if page.lite_url %}
-      <a class="kp-button kp-ghost" href="{{ page.lite_url }}">Download Lite</a>
-      {%- elsif page.beta_url %}
-      <a class="kp-button kp-ghost" href="{{ page.beta_url | relative_url }}">Join the closed beta</a>
-      {%- else %}
-      <a class="kp-button kp-ghost" href="#get">Coming soon</a>
-      {%- endif %}
+      <a class="kp-button kp-ghost" href="{{ '/kouncil/download/' | relative_url }}">Download Lite</a>
     </div>
     <div class="kp-plan kp-plan-full">
       <h3>Kouncil</h3>
-      <p class="kp-plan-price">{% if page.price_launch %}<s>{{ page.price_full }}</s> <b>{{ page.price_launch }}</b> <span>at launch</span>{% else %}<b>{{ page.price_full }}</b>{% endif %}</p>
+      <p class="kp-plan-price">{% if page.price_launch %}<s>{{ page.price_full }}</s> <b>{{ page.price_launch }}</b> <span>at launch</span>{% else %}<b>{{ page.price_full }}</b>{%- endif %}</p>
       <p class="kp-plan-for">The exact numbers, the fixes and the deep tools.</p>
       {%- if page.buy_url %}
-      <a class="kp-button" href="{{ page.buy_url }}">Buy Kouncil</a>
-      {%- elsif page.beta_url %}
-      <a class="kp-button" href="{{ page.beta_url | relative_url }}">Join the closed beta</a>
+      <a class="kp-button" href="{{ page.buy_url }}" rel="noopener">Buy Kouncil</a>
       {%- else %}
       <a class="kp-button" href="#get">Coming soon</a>
       {%- endif %}
@@ -469,15 +455,11 @@ records needs. The characters are in both: they are what sells the full one.
 <section class="kp-get kp-bleed" id="get" data-bg="get" data-dim="0.5">
   <div class="kp-get-inner kp-reveal">
     <h2>Ask the Kouncil.</h2>
-    {%- if page.lite_url %}
+    {%- if page.buy_url %}
     <p>Start with Lite. It's free, and the full version is a click away when you need it.</p>
-    <div class="kp-actions"><a class="kp-button" href="{{ page.lite_url }}">Download Kouncil Lite</a></div>
-    {%- elsif page.beta_url %}
-    <p>Kouncil is in closed beta. Testers who send real reports get a full license.</p>
-    <div class="kp-actions"><a class="kp-button" href="{{ page.beta_url | relative_url }}">Join the closed beta</a></div>
-    {%- else %}
-    <p>Kouncil is in its final round of testing for {{ page.platforms }}. Want to know the day it ships?</p>
-    <div class="kp-actions"><a class="kp-button" href="mailto:{{ site.author.email }}?subject=Kouncil">Tell me when it's out</a></div>
+    <div class="kp-actions"><a class="kp-button" href="{{ '/kouncil/download/' | relative_url }}">Download Kouncil Lite</a></div>
+    <p>Every check is free in Lite. The full version is {% if page.price_launch %}{{ page.price_launch }} at launch{% else %}{{ page.price_full }}{%- endif %}.</p>
+    <div class="kp-actions"><a class="kp-button" href="{{ page.buy_url }}" rel="noopener">Buy Kouncil</a></div>
     {%- endif %}
     <!-- The four take turns here too, like the hero's welcome lines. -->
     <div class="kp-get-cycle" data-cycle>
