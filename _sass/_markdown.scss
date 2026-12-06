@@ -9,6 +9,15 @@
   font-size: 1.05rem;
 }
 
+// KaTeX draws math at 1.21em by default, which sets inline formulas visibly
+// larger than the sentence around them and makes their line taller than its
+// neighbors. 1.1em keeps the glyphs matched to the body face. Display
+// equations keep the default size since they sit on their own line.
+// Prefixed with body because katex.min.css loads later in <head> and would
+// win a tie on specificity.
+body .katex { font-size: 1.1em; }
+body .katex-display > .katex { font-size: 1.21em; }
+
 // ---------------------------------------------------------------------------
 // Post header: title, then date and tags (_layouts/page.html)
 // ---------------------------------------------------------------------------
@@ -770,5 +779,110 @@
 
   > :first-child {
     margin-top: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Kouncil reference library table (_includes/elements/kouncil-library.html).
+// ~3,200 rows, so it scrolls inside a fixed-height box with the header pinned,
+// rather than pushing the rest of the post a few hundred screens down.
+// Selectors are doubled up (.prose .kouncil-library table.kl-table) to beat
+// the generic `.prose table:not(.highlight)` rule above.
+.prose .kouncil-library {
+  margin: 1.5rem 0;
+
+  .kl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  input,
+  select {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+  }
+
+  .kl-search { flex: 1 1 16rem; min-width: 0; }
+  select { flex: 0 1 auto; max-width: 100%; }
+
+  .kl-count {
+    margin-left: auto;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kl-scroll {
+    max-height: 70vh;
+    overflow: auto;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  table.kl-table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+
+    // Rows are separated by hairlines only. Vertical borders on five columns
+    // of 3,000 rows read as a grid of boxes, not a list.
+    td,
+    th {
+      padding: 0.45rem 0.75rem;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 0;
+      background: var(--accent);
+      white-space: nowrap;
+
+      // Sort controls fill the whole header cell so the target is the cell.
+      button {
+        width: 100%;
+        padding: 0.45rem 0.75rem;
+        border: none;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      &:not([data-sort]) { padding: 0.45rem 0.75rem; }
+      &[aria-sort="ascending"] button::after { content: " \2191"; }
+      &[aria-sort="descending"] button::after { content: " \2193"; }
+    }
+
+    // The theme stripes alternate rows in solid grey, too heavy for a long list.
+    tbody tr { background: none; }
+
+    .kl-artist { color: var(--text-dim); font-size: 0.85rem; }
+    .kl-year { font-variant-numeric: tabular-nums; }
+    .kl-evidence { color: var(--text-dim); min-width: 16rem; }
+  }
+
+  .kl-empty {
+    margin: 1rem 0.75rem;
+    color: var(--text-dim);
   }
 }
