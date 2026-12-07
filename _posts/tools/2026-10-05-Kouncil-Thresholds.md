@@ -1,4 +1,5 @@
 ---
+math: true
 title: "Kouncil: Where the Thresholds Come From"
 date: 2026-10-05
 tags: [Audio Programming, Tech, Python, Data, Tech Overview]
@@ -49,7 +50,7 @@ Each one is built from released records in a single genre and era, and a track i
 For every metric, a profile stores the full set of statistics: min, max, mean, standard deviation, median, 10% trimmed mean, 10th and 90th percentiles, and quartiles.
 The range is drawn from those with one of four methods:
 
-- Mean ± 1.5σ - Clamped to the observed min and max. This is the default, and what the bundled profiles use.
+- $$\mu \pm 1.5\sigma$$ - Clamped to the observed min and max. This is the default, and what the bundled profiles use.
 - Tukey fences - The quartiles widened by 1.5 interquartile ranges, which holds up well when a reference set has an outlier in it.
 - 10th to 90th percentile
 - Min to max

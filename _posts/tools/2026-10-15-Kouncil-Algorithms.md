@@ -1,4 +1,5 @@
 ---
+math: true
 title: "Kouncil: Algorithm Reference"
 date: 2026-10-15
 tags: [Audio Programming, Tech, DSP, Python, Tech Overview]
@@ -48,7 +49,7 @@ Two biquads per channel: a high shelf (1681.97 Hz, +4.0 dB, Q 0.7072) and a high
 2. Block power = mean square over time, summed over channels
 3. Absolute gate at −70 LUFS
 4. Relative gate 10 LU below the mean of what survived
-5. `LUFS = −0.691 + 10·log10(mean(gated blocks))`
+5. Loudness in LUFS is $$-0.691 + 10 \log_{10}(\operatorname{mean}(\text{gated blocks}))$$
 
 #### Short-term and Momentary
 The same block power at 3 s / 1 s hop (short-term) and 400 ms / 100 ms hop (momentary), ungated, as time series. The momentary series also carries a gate flag per block (silent, audible but excluded, counted) for the loudness distribution chart.
@@ -60,13 +61,13 @@ Short-term values, absolute gate at −70 LUFS, relative gate 20 LU below the me
 
 ### **Peak and Level**
 
-- **RMS**: `20·log10(sqrt(mean(x²)))` over both channels' samples, no weighting.
-- **Sample peak**: `20·log10(max|x|)`.
+- **RMS**: $$20 \log_{10} \sqrt{\operatorname{mean}(x^2)}$$ over both channels' samples, no weighting.
+- **Sample peak**: $$20 \log_{10} \max \lvert x \rvert$$.
 - **True peak (dBTP)**: 4x polyphase upsampling (`scipy.signal.resample_poly`), then the maximum. Catches the inter-sample peaks that sample peak misses and that a lossy decoder will reproduce.
 - **Crest factor**: peak dBFS minus RMS dBFS.
 - **DC offset**: mean sample value as a percentage of full scale.
 - **Clipping**: count of samples at or above ±0.9999.
-- **Waveform density**: the track in 2,000 columns, each a histogram of both channels' samples over 96 levels from −1 to +1, scaled to the column's densest level and stored as `255·sqrt(count / max)`. The waveform is shaded by it, so a limited passage fills up to the ceiling while a sparse one that peaks just as high stays a bright line near zero. A setting switches back to the plain min/max outline.
+- **Waveform density**: the track in 2,000 columns, each a histogram of both channels' samples over 96 levels from −1 to +1, scaled to the column's densest level and stored as $$255 \sqrt{\text{count} / \text{max}}$$. The waveform is shaded by it, so a limited passage fills up to the ceiling while a sparse one that peaks just as high stays a bright line near zero. A setting switches back to the plain min/max outline.
 
 Every level figure is measured on the file as delivered, before any analysis normalization is applied to the spectral and stereo stages.
 
@@ -90,10 +91,10 @@ STFT (4096-point Hann, 50% overlap) summed into 7 bands from Sub to Air. Per ban
 RMS envelope in 50 ms hops, in dB, absolute difference between neighboring frames, smoothed with a 0.5 s rolling mean. A low average means short-term amplitude movement (articulation, groove) has been limited out.
 
 #### Transient Profile and Density
-Positive spectral flux on a 2048-point STFT (hop 1024): `flux = Σ max(0, |X[n]| − |X[n−1]|)`, normalized to its maximum. Peaks above 0.3 are onsets, and onsets per second is the transient density.
+Positive spectral flux on a 2048-point STFT (hop 1024): $$\text{flux} = \sum \max(0, \lvert X[n] \rvert - \lvert X[n-1] \rvert)$$, normalized to its maximum. Peaks above 0.3 are onsets, and onsets per second is the transient density.
 
 #### Attack Slopes
-For each onset (deduplicated within 50 ms), a 2 ms-hop RMS envelope over a 20 ms window (5 ms before, 15 ms after), and `slope = (max dB − min dB) / window ms`. The median is reported in dB/ms. Two tracks can have the same crest factor and very different attacks; this tells them apart.
+For each onset (deduplicated within 50 ms), a 2 ms-hop RMS envelope over a 20 ms window (5 ms before, 15 ms after), and $$\text{slope} = (\text{max dB} - \text{min dB}) / \text{window ms}$$. The median is reported in dB/ms. Two tracks can have the same crest factor and very different attacks; this tells them apart.
 
 #### Section Contrast
 K-weighted loudness of 8 s sections, silence below −60 LUFS dropped, then P95 minus P5. The verse-to-chorus arc in one number.
@@ -119,7 +120,7 @@ RMS envelope at 10 ms hops, in dB, mean removed, then an FFT of the envelope its
 8192-point FFT, power summed into 8 mastering bands, in dB, normalized so the Bass band (120 to 250 Hz) is 0 dB. Compared against the active profile's range for each band.
 
 #### Spectral Tilt
-Least-squares fit of `dB = slope·log2(f) + b` over 100 Hz to 16 kHz, in dB/octave. Pink noise is −3. The fitted line is drawn over the spectrum.
+Least-squares fit of $$\text{dB} = \text{slope} \cdot \log_2 f + b$$ over 100 Hz to 16 kHz, in dB/octave. Pink noise is −3. The fitted line is drawn over the spectrum.
 
 #### Resonance Detection
 1. Up to 200 frames of 8192-point spectra across the track, 60 Hz to 18 kHz
@@ -151,18 +152,17 @@ The same detection per 2 s window (0.5 s hop) with a hard 6 dB gate, plus the ti
 #### Sensitivity Curve
 An A-weighting approximation of the equal-loudness contours:
 
-```
-Ra(f) = 12194²·f⁴ / ((f² + 20.6²)·sqrt((f² + 107.7²)(f² + 737.9²))·(f² + 12194²))
-weight_dB = 20·log10(Ra(f) / Ra(1 kHz))
-```
+$$R_A(f) = \frac{12194^2 f^4}{(f^2 + 20.6^2)\sqrt{(f^2 + 107.7^2)(f^2 + 737.9^2)}\,(f^2 + 12194^2)}$$
 
-For the resonance map it becomes a multiplier, `1 + clip(weight_dB, −10, 10)·0.05`. For listening-level comparisons the curve is scaled by `(85 − SPL) / 45`, since the contours flatten as playback gets louder.
+$$\text{weight}_\text{dB} = 20 \log_{10} \frac{R_A(f)}{R_A(1\text{ kHz})}$$
+
+For the resonance map it becomes a multiplier, $$1 + 0.05 \cdot \operatorname{clip}(\text{weight}_\text{dB}, -10, 10)$$. For listening-level comparisons the curve is scaled by $$(85 - \text{SPL}) / 45$$, since the contours flatten as playback gets louder.
 
 #### Harshness
 Weighted power in 2 to 5 kHz over weighted power in 80 Hz to 16 kHz, mapped from its typical range (0.12 to 0.45) onto 0 to 100. Tilt is broadband; this targets the band where the ear canal adds about 6 dB of its own.
 
 #### Low-Volume Translation
-The average spectrum weighted at 85 dB SPL and at 65 dB SPL, each normalized to its own mean, and `score = 100 − 12.5·RMS(difference)`. A mix that depends on sub and air drops out at low volume and scores low.
+The average spectrum weighted at 85 dB SPL and at 65 dB SPL, each normalized to its own mean, and $$\text{score} = 100 - 12.5 \cdot \operatorname{RMS}(\text{difference})$$. A mix that depends on sub and air drops out at low volume and scores low.
 
 #### Perceptual Dynamic Range
 Weighted level per 3 s chunk (FFT, weighted, summed), silence dropped, P95 minus P5. A track whose dynamics all live in the sub reads as DR8 but sounds flat; this number agrees with the ear.
@@ -170,12 +170,12 @@ Weighted level per 3 s chunk (FFT, weighted, summed), silence dropped, P95 minus
 ### **Stereo**
 
 - **Correlation**: Pearson correlation of L and R, whole track and per 500 ms window.
-- **Width by frequency**: `S² / (M² + S²)` per FFT bin with `M = (L+R)/2`, `S = (L−R)/2`. 0 is mono, 0.5 fully decorrelated, above 0.5 anti-phase.
+- **Width by frequency**: $$S^2 / (M^2 + S^2)$$ per FFT bin with $$M = (L+R)/2$$, $$S = (L-R)/2$$. 0 is mono, 0.5 fully decorrelated, above 0.5 anti-phase.
 - **Width heatmap**: the same ratio per STFT frame (2048, 0.5 s hop, up to 16 kHz).
-- **Mono compatibility**: `20·log10(RMS(mono) / RMS(stereo))` for the full band and below 120 Hz.
+- **Mono compatibility**: $$20 \log_{10}(\operatorname{RMS}(\text{mono}) / \operatorname{RMS}(\text{stereo}))$$ for the full band and below 120 Hz.
 - **Mid/Side spectrum**: separate average spectra of M and S, with the same low-end join as the main spectrum. Where S exceeds M is filled as a warning.
-- **L/R balance by band**: `10·log10(ΣL²) − 10·log10(ΣR²)` per tonal band, on a fixed ±6 dB axis so a 0.1 dB difference doesn't look like a hard pan.
-- **Phase correlation by band**: `Σ Re(L·conj(R)) / sqrt(Σ|L|²·Σ|R|²)`, the frequency-domain Pearson correlation per band.
+- **L/R balance by band**: $$10 \log_{10} \sum L^2 - 10 \log_{10} \sum R^2$$ per tonal band, on a fixed ±6 dB axis so a 0.1 dB difference doesn't look like a hard pan.
+- **Phase correlation by band**: $$\sum \operatorname{Re}(L \bar{R}) / \sqrt{\sum \lvert L \rvert^2 \sum \lvert R \rvert^2}$$, the frequency-domain Pearson correlation per band.
 - **Band correlation over time**: the same sum per band, accumulated over the non-overlapping 4096-point frames of each 1 s window (longer windows for long tracks, at most 400). A band with almost no energy in a window (under 10⁻⁶ of its loudest window, or 10⁻⁷ of the loudest band) is left empty, not read as mono. I added it because broadband correlation is weighted by energy, so the kick and bass decide it, and wide synths over a mono low end barely moved it.
 - **M/S level**: RMS of M and of S in dBFS and their difference.
 - **Goniometer**: about 6,000 points of `S` against `M` (both scaled by 0.7071).
@@ -211,7 +211,7 @@ Chains feed the decoded output of the first codec into the second and are measur
 Every figure below is a difference, so the decoded audio has to line up with the source to the sample. The lag is found by cross-correlating a stretch from the middle of the track (time-delay estimation, as in sonar), then the decode is shifted. ffmpeg already strips the priming delay of AAC, MP3 and Opus; raw SBC comes back 73 samples late and short, which this catches.
 
 #### Error Measurements
-With `error = original − decoded`:
+With $$\text{error} = \text{original} - \text{decoded}$$:
 
 - **Error spectrum**: average power spectrum of the error against the original's.
 - **Masking threshold**: a simplified Moore-Glasberg spreading model. Frequencies to Bark, absolute threshold of hearing, and one masker per quarter Bark spread at +25 / −40 dB per Bark less 14 dB, computed as one broadcast `(n_freq, n_maskers)` array. Error above the threshold is audible; error below it is masked.
@@ -220,13 +220,13 @@ With `error = original − decoded`:
 - **True peak delta**: dBTP of the decode minus dBTP of the original. Codecs raise peaks, which is why delivery specs ask for −1 dBTP and not 0.
 - **Transient fidelity**: median ratio of decoded to original spectral flux at up to 30 onsets, as a percentage.
 - **Quiet noise floor**: error RMS in 100 ms segments at least 10 dB below the track's median level.
-- **Stereo collapse**: `20·log10(RMS(error side) / RMS(error mid))`.
+- **Stereo collapse**: $$20 \log_{10}(\operatorname{RMS}(\text{error side}) / \operatorname{RMS}(\text{error mid}))$$.
 - **Spectral centroid shift**: per-frame centroid of the decode minus the original's, in Hz.
-- **Stereo width shift**: change in `S² / (M² + S²)` per 500 ms window, with the worst moment's time.
+- **Stereo width shift**: change in $$S^2 / (M^2 + S^2)$$ per 500 ms window, with the worst moment's time.
 - **Block artifacts**: autocorrelation of the error timeline (median removed) at exactly the AAC and MP3 frame lengths, 1024 and 1152 samples. Above 2.0 the error repeats at the frame period, and frames 3 dB over the median at that spacing are reported.
 
 #### Consistency
-For each of six figures a master can actually change (transient fidelity, stereo collapse, true peak delta, noise floor, centroid shift, width shift), the spread across the six single codecs scored as `100·(1 − spread / reference range)`, averaged into one 0 to 100 score. How much top end a codec keeps is not in it: that is the codec's bandwidth, the same for every master.
+For each of six figures a master can actually change (transient fidelity, stereo collapse, true peak delta, noise floor, centroid shift, width shift), the spread across the six single codecs scored as $$100 \cdot (1 - \text{spread} / \text{reference range})$$, averaged into one 0 to 100 score. How much top end a codec keeps is not in it: that is the codec's bandwidth, the same for every master.
 
 <img src="{{ img }}chart_codec_error_spectrum.jpg" alt="Codec error spectrum against the masking threshold">
 <img src="{{ img }}chart_codec_artifacts.jpg" alt="Codec artifact timeline">

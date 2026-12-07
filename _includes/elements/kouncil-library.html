@@ -1,20 +1,135 @@
 {%- comment -%}
-The reference library's shipped tracks, one collapsed table per genre, from
+The reference library's shipped tracks as one searchable, sortable table, from
 _data/kouncil_library.csv (written by Kouncil's
-tools/blog_figures/library_evidence.py). Collapsed because the full list is
-over a thousand rows and a reader looks up one genre at a time.
+tools/blog_figures/library_evidence.py).
+
+The rows ship as JSON and the script builds the table. Server-rendering all
+~3,200 rows as HTML would roughly double the page weight for a section most
+readers use to look up a handful of tracks.
+
+Filters combine: free text (artist, title, genre, year, evidence), genre, tier.
+Clicking a column header sorts by it, clicking again reverses.
 {%- endcomment -%}
-{%- assign genres = site.data.kouncil_library | group_by: "genre" -%}
-{%- for genre in genres -%}
-<details class="kouncil-library">
-<summary>{{ genre.name }} <span class="kouncil-library-count">{{ genre.size }}</span></summary>
-<table>
-<thead><tr><th>Track</th><th>Year</th><th>Why it's in</th></tr></thead>
-<tbody>
-{%- for row in genre.items %}
-<tr><td>{{ row.artist }} - {{ row.track }}</td><td>{{ row.year }}</td><td>{{ row.evidence }}</td></tr>
-{%- endfor %}
-</tbody>
-</table>
-</details>
-{%- endfor -%}
+<div class="kouncil-library" data-kouncil-library>
+  <div class="kl-controls">
+    <input type="search" class="kl-search" placeholder="Artist, track or source" aria-label="Search tracks">
+    <select class="kl-genre" aria-label="Genre">
+      <option value="">All genres</option>
+      {%- assign genres = site.data.kouncil_library | map: "genre" | uniq | sort -%}
+      {%- for genre in genres %}
+      <option>{{ genre }}</option>
+      {%- endfor %}
+    </select>
+    <select class="kl-tier" aria-label="Evidence tier">
+      <option value="">All tiers</option>
+      {%- assign tiers = site.data.kouncil_library | map: "tier" | uniq | sort -%}
+      {%- for tier in tiers %}
+      <option>{{ tier }}</option>
+      {%- endfor %}
+    </select>
+    <span class="kl-count" aria-live="polite"></span>
+  </div>
+  <div class="kl-scroll">
+    <table class="kl-table">
+      <thead><tr>
+        <th data-sort="artist" aria-sort="ascending"><button type="button">Track</button></th>
+        <th data-sort="genre"><button type="button">Genre</button></th>
+        <th data-sort="year"><button type="button">Year</button></th>
+        <th data-sort="tier"><button type="button">Tier</button></th>
+        <th>Why it's in</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="kl-empty" hidden>No tracks match. Try a shorter search or clear a filter.</p>
+  </div>
+  <noscript><p>The track table needs JavaScript.</p></noscript>
+  {%- comment -%} "</" is escaped so a stray "</script>" in a track name can't end the block early. {%- endcomment %}
+  <script type="application/json" class="kl-rows">{{ site.data.kouncil_library | jsonify | replace: "</", "<\/" }}</script>
+</div>
+<script>
+(function () {
+  const root = document.querySelector('[data-kouncil-library]');
+  if (!root) return;
+
+  const tracks = JSON.parse(root.querySelector('.kl-rows').textContent);
+  // Lowercased haystack built once so each keystroke is a plain substring test.
+  for (const t of tracks) {
+    t.haystack = [t.artist, t.track, t.genre, t.year, t.evidence].join(' ').toLowerCase();
+    t.yearNum = parseInt(t.year, 10) || 0;
+  }
+
+  const search = root.querySelector('.kl-search');
+  const genreSelect = root.querySelector('.kl-genre');
+  const tierSelect = root.querySelector('.kl-tier');
+  const count = root.querySelector('.kl-count');
+  const body = root.querySelector('tbody');
+  const empty = root.querySelector('.kl-empty');
+  const headers = root.querySelectorAll('th[data-sort]');
+  const byName = (a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' });
+
+  let sortKey = 'artist';
+  let sortDir = 1; // 1 ascending, -1 descending
+
+  // Ties fall back to artist then title so the order never looks random.
+  function compare(a, b) {
+    const primary = sortKey === 'year' ? a.yearNum - b.yearNum : byName(a[sortKey], b[sortKey]);
+    return primary * sortDir || byName(a.artist, b.artist) || byName(a.track, b.track);
+  }
+
+  // textContent, never innerHTML: the CSV is scraped text.
+  function addCell(row, text, className) {
+    const td = row.insertCell();
+    td.textContent = text;
+    if (className) td.className = className;
+  }
+
+  function render() {
+    // Every whitespace-separated word must appear somewhere in the row,
+    // so "basie 1958" narrows instead of needing an exact phrase.
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const genre = genreSelect.value;
+    const tier = tierSelect.value;
+
+    const shown = tracks
+      .filter(t => (!genre || t.genre === genre)
+        && (!tier || t.tier === tier)
+        && words.every(w => t.haystack.includes(w)))
+      .sort(compare);
+
+    const fragment = document.createDocumentFragment();
+    for (const t of shown) {
+      const row = document.createElement('tr');
+      const title = row.insertCell();
+      const artist = document.createElement('span');
+      artist.className = 'kl-artist';
+      artist.textContent = t.artist;
+      title.append(artist, document.createElement('br'), t.track);
+      addCell(row, t.genre);
+      addCell(row, t.year, 'kl-year');
+      addCell(row, t.tier);
+      addCell(row, t.evidence, 'kl-evidence');
+      fragment.append(row);
+    }
+    body.replaceChildren(fragment);
+    empty.hidden = shown.length > 0;
+    count.textContent = shown.length === tracks.length
+      ? tracks.length.toLocaleString() + ' tracks'
+      : shown.length.toLocaleString() + ' of ' + tracks.length.toLocaleString();
+  }
+
+  for (const th of headers) {
+    th.querySelector('button').addEventListener('click', () => {
+      const key = th.dataset.sort;
+      sortDir = key === sortKey ? -sortDir : 1;
+      sortKey = key;
+      for (const other of headers) other.removeAttribute('aria-sort');
+      th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+      render();
+    });
+  }
+  search.addEventListener('input', render);
+  genreSelect.addEventListener('change', render);
+  tierSelect.addEventListener('change', render);
+  render();
+})();
+</script>

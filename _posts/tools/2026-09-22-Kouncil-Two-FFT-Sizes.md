@@ -1,4 +1,5 @@
 ---
+math: true
 title: "Kouncil: Optimizing Resolution with Split FFTs"
 date: 2026-09-22
 tags: [Audio Programming, DSP, Tech, Python, Tech Overview]
@@ -27,7 +28,7 @@ Most analyzers pick one FFT size and live with it.
 The low end comes from an FFT eight times longer than the rest, and the two are joined into one curve.
 
 ### **The Resolution Problem**
-An FFT of N samples splits the spectrum into bins spaced `sample rate / N` apart.
+An FFT of N samples splits the spectrum into bins spaced $$\text{sample rate} / N$$ apart.
 At 44.1 kHz, a 4096-point FFT has a bin every 10.8 Hz.
 
 That's plenty at the top of the spectrum.
@@ -74,12 +75,12 @@ By 300 Hz the fine curve has about 220 an octave, more than one per pixel, so go
 ### **Density Matching**
 Broadband sound, like noise or a dense mix, spreads its energy across every bin.
 With eight times as many bins, each one gets an eighth of the energy.
-So the long FFT reads broadband content 10·log₁₀(8) ≈ 9 dB lower per bin.
+So the long FFT reads broadband content $$10 \log_{10} 8 \approx 9$$ dB lower per bin.
 
 A steady tone behaves differently.
 It sits in one bin however long the window is, so it reads at the same level in both.
 
-The correction is to add 10·log₁₀(32768 / 4096) back to the fine curve.
+The correction is to add $$10 \log_{10}(32768 / 4096)$$ back to the fine curve.
 That turns it into a *density*, matched to the coarse curve's scale.
 
 <img src="{{ fig }}density-matching.png" alt="A test signal of noise plus 55 Hz and 82.4 Hz tones, through both FFT sizes, with and without the density correction">
