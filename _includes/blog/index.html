@@ -1,28 +1,35 @@
 {%- comment -%}
-Card grid of the current department's posts: everything in
+List of the current department's posts: everything in
 _posts/<this department>/, plus posts from other departments that list this
 one under `also_in` (see _plugins/sections.rb). Shows-tagged posts are left out because they
-have their own tab. The newest post is shown at double width.
+have their own tab. The newest post is shown large.
+
+Each item knows its year. Only the first of a run shows it (`starts-year`),
+which assets/js/listing.js keeps right when the list is filtered or turned.
 {%- endcomment -%}
 {%- assign lead_placed = false -%}
+{%- assign year_shown = "" -%}
 {%- assign section_posts = site.posts | where_exp: "item", "item.sections contains page.section" -%}
 {%- if section_posts.size == 0 -%}
     {%- capture empty_note -%}PLACEHOLDER: No posts in this department yet. Add one to _posts/{{ page.section }}/.{%- endcapture -%}
     {% include elements/placeholder.html note=empty_note %}
 {%- endif -%}
-<div class="tile-grid tile-grid-square">
+<div class="post-entries by-year" id="blog-grid">
     {% for post in section_posts %}
         {% if post.tags contains 'Shows' %}
         {% else %}
             {%- assign post_summary = post.description | default: post.content | strip_html | normalize_whitespace -%}
             {%- assign post_tag_text = post.tags | join: ' ' -%}
             {%- assign post_project_text = post.project | default: '' -%}
-            <div class="blog-post-item{% unless lead_placed %} tile-cell-lead{% endunless %}"
-                 data-post-tags="{{ post.tags | join: '|' | downcase | escape }}"
-                 data-post-project="{{ post_project_text | downcase | escape }}"
-                 data-post-search="{{ post.title | append: ' ' | append: post_summary | append: ' ' | append: post_tag_text | append: ' ' | append: post_project_text | downcase | escape }}">
+            {%- assign post_year = post.date | date: "%Y" -%}
+            <div class="listing-item{% unless lead_placed %} is-lead{% endunless %}{% if post_year != year_shown %} starts-year{% endif %}"
+                 data-tags="{{ post.tags | join: '|' | downcase | escape }}"
+                 data-project="{{ post_project_text | downcase | escape }}"
+                 data-search="{{ post.title | append: ' ' | append: post_summary | append: ' ' | append: post_tag_text | append: ' ' | append: post_project_text | downcase | escape }}">
+                <span class="entry-year">{{ post_year }}</span>
                 {% include blog/post-card.html %}
             </div>
+            {%- assign year_shown = post_year -%}
             {%- assign lead_placed = true -%}
         {% endif %}
     {% endfor %}

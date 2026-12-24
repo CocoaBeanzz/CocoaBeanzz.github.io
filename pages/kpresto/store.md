@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Merch 🔗
+title: Merch
 external_url: https://store.kaud.io
 weight: 4
 ---

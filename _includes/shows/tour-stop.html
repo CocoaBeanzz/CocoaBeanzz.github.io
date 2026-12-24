@@ -1,0 +1,10 @@
+{%- comment -%}
+The route of the tour a show was part of, on that show's own page. Prints
+nothing for posts that aren't a stop on a tour. Shows belong to one tour when
+their titles are the same up to the bracket (see shows/tour-list.html).
+{%- endcomment -%}
+{%- if page.location -%}
+{%- assign tour_name = page.title | split: " (" | first -%}
+{%- assign tour_posts = site.posts | where_exp: "post", "post.title contains tour_name" | where_exp: "post", "post.location" | sort: "date" -%}
+{{ tour_posts | tour_stop: page.url }}
+{%- endif -%}

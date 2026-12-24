@@ -1,8 +1,12 @@
 {%- comment -%}
-The tab's own title, set large over the circuit artwork, at the top of a
-listing page.
+The tab's own title at the top of a listing page, beside a band of the
+department's hero photo.
 {%- endcomment -%}
-<header class="page-header bleed circuit-band">
+{%- assign header_section = site.data.sections | where: "id", page.section | first -%}
+<header class="page-header bleed">
+    {%- if header_section.hero %}
+    <div class="page-header-photo"><img src="{{ header_section.hero | thumb: 960 | relative_url }}" alt="" style="object-position: {{ header_section.band_position | default: header_section.hero_position | default: 'center' }};"></div>
+    {%- endif %}
     <div class="page-header-inner">
         <h1 class="page-title">{{ page.title }}</h1>
     </div>

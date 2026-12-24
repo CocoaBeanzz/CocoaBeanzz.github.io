@@ -18,6 +18,11 @@
 #         Optional. The same crop setting for a single `hero`, or the default
 #         for list entries that do not set their own. A CSS object-position
 #         ("center 20%" keeps the upper part). Defaults to the middle.
+# band_position
+#         Optional. The crop for the shallow band beside a listing's title
+#         (elements/page-header.html). Defaults to hero_position.
+# landing Optional. `shop` gives the landing a storefront instead of a showcase
+#         (_includes/projects/features.html).
 # accent  Exposed to CSS as --section-accent on every page of the department.
 # parent  Optional. Id of the department this one sits under. A department
 #         with children is a branching page (kaud.io/music/ shows K Presto
@@ -42,6 +47,7 @@
   accent: "#7c4f9b"
 
 - id: kpresto
+  band_position: center 11%   # keeps K's face in the band
   title: K Presto
   name: K Presto
   parent: music
@@ -58,13 +64,16 @@
   name: CocoaBeanz
   parent: music
   hero:   
-    - /docs/assets/images/site/231103-headshot-5-square.jpg
-    - /docs/assets/images/site/250122-headshot-1.jpg
-    - /docs/assets/images/site/headshots/headshot-11.jpg
-    - /docs/assets/images/site/250122-headshot-2.jpg
+    # Covers, newest first. K is in the round portrait right under them.
+    - /docs/assets/images/projects/cocoabeanz/covers/vengeance.jpg
+    - /docs/assets/images/projects/cocoabeanz/covers/tyler-falcon.jpg
+    - /docs/assets/images/projects/cocoabeanz/covers/boundaries.jpg
+    - /docs/assets/images/projects/cocoabeanz/covers/a-walk-through-the-cosmos.jpg
+    - /docs/assets/images/projects/cocoabeanz/covers/tendrils-of-greed.jpg
   accent: "#7c4f9b"
 
 - id: tools
+  landing: shop
   title: Tools
   name: KAUD.io
   hero: 

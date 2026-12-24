@@ -28,7 +28,11 @@
         {%- assign title = title_brand | escape -%}
     {%- endif %}
     {% assign description = page.description | default: site.description | strip_html | strip_newlines | truncate: 160 %}
-    {% assign image = page.image | default: site.author.image %}
+    {%- comment -%}
+    Link previews need a full address, and most apps give up on images over
+    a few MB, so they get a small JPEG copy (_plugins/thumbs.rb).
+    {%- endcomment %}
+    {% assign image = page.image | default: site.author.image | thumb: 1200, "jpg" | absolute_url %}
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -38,14 +42,29 @@
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:image" content="{{ image }}">
+    <meta name="twitter:card" content="summary_large_image">
 
     <title>{{ title }}</title>
+    <meta name="theme-color" content="#000000">
+    {%- if head_section and head_section.id != "music" %}
+    <link rel="alternate" type="application/rss+xml" title="{{ title_brand | escape }}" href="{{ head_section.id | prepend: '/' | append: '/feed.xml' | relative_url }}">
+    {%- endif %}
     <meta name="description" content="{{ description }}">
 
     <link rel="shortcut icon" type="image/x-icon" href="{{ '/docs/assets/images/site/favicon.ico' | relative_url }}">
 
+    {%- comment -%}
+    The two faces every page shows first, fetched along with the stylesheet
+    (_sass/_fonts.scss) and not after it, so titles don't change face.
+    {%- endcomment %}
+    <link rel="preload" href="{{ '/docs/assets/fonts/site/LiberationSerif-Bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/docs/assets/fonts/site/DINish-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
     <!-- Theme style -->
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+
+    <!-- Page transitions between departments. Has to run before the first frame. -->
+    <script src="{{ '/assets/js/transitions.js' | relative_url }}"></script>
 
     <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
@@ -57,10 +76,8 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <script>
-    hljs.highlightAll();
-    </script>
+    <!-- No languages to guess from: a block without one in the markdown stays plain. -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" onload="hljs.configure({ languages: [] }); hljs.highlightAll()"></script>
 
     {%- comment -%}
     Equations, only on pages that set `math: true` in front matter. Write them

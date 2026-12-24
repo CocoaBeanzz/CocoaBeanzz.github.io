@@ -1,0 +1,28 @@
+{%- comment -%}
+Links to the projects before and after this one in its own department, by
+date. Releases and other projects each keep to their own kind, as the
+listings do. Styled with the posts' version (blog/post-neighbors.html).
+{%- endcomment -%}
+{%- assign newer = nil -%}{%- assign older = nil -%}{%- assign passed = false -%}
+{%- assign neighbor_projects = site.projects | where_exp: "item", "item.sections contains page.section" | sort: "order" -%}
+{%- for candidate in neighbor_projects -%}
+    {%- if candidate.url == page.url -%}{%- assign passed = true -%}{%- continue -%}{%- endif -%}
+    {%- if candidate.unlisted -%}{%- continue -%}{%- endif -%}
+    {%- if page.layout == "release" and candidate.layout != "release" -%}{%- continue -%}{%- endif -%}
+    {%- if page.layout != "release" and candidate.layout == "release" -%}{%- continue -%}{%- endif -%}
+    {%- if passed -%}
+        {%- assign newer = candidate -%}{%- break -%}
+    {%- else -%}
+        {%- assign older = candidate -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- if newer or older %}
+<nav class="post-neighbors has-pictures" aria-label="More projects">
+  {%- if older %}
+  <a class="is-older" href="{{ older.external_url | default: older.url | relative_url }}" rel="prev"><img src="{{ older.image | thumb: 256 }}" alt="" loading="lazy"><time>{{ older.made }}</time><span>{{ older.name }}</span></a>
+  {%- endif %}
+  {%- if newer %}
+  <a class="is-newer" href="{{ newer.external_url | default: newer.url | relative_url }}" rel="next"><img src="{{ newer.image | thumb: 256 }}" alt="" loading="lazy"><time>{{ newer.made }}</time><span>{{ newer.name }}</span></a>
+  {%- endif %}
+</nav>
+{%- endif -%}

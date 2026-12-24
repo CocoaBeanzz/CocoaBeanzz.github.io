@@ -1,51 +1,38 @@
 {%- comment -%}
 Dated list of roles, newest first, from _data/timeline.yml (or another data
-file: {% include about/timeline.html source=site.data.other_file %}).
+file: {% include about/timeline.html source=site.data.other_file %}). Each is
+one line that opens to its details. assets/js/arrangement.js draws them over
+the years above the list. Styles: _sass/_about.scss.
 
 Each entry in the data file has:
     title:        the role
     from, to:     dates, shown as written
     description:  lines separated by <br>. A line starting with "-" becomes
-                  a bullet point. Of the other lines, the first is set as the
-                  project's name and the rest as details under it.
+                  a bullet point. Of the other lines, the first is the
+                  project's name and the next the tools.
+Output is flush left because this is included from markdown.
 {%- endcomment -%}
 {%- assign timeline_entries = include.source | default: site.data.timeline -%}
-<ol class="timeline">
+<p class="arrangement-legend"><span>Music and sound</span><span class="is-code">Programming</span></p>
+<div class="roles" data-arrangement>
 {%- for entry in timeline_entries %}
-<li class="timeline-entry">
-<span class="timeline-dates">{{ entry.from }} - {{ entry.to }}</span>
-<div class="timeline-details">
-<h3 class="timeline-role">{{ entry.title }}</h3>
 {%- assign entry_lines = entry.description | split: "<br>" -%}
-{%- assign plain_line_count = 0 -%}
-{%- assign bullet_open = false -%}
+{%- assign role_project = "" -%}{%- assign role_tools = "" -%}{%- assign role_points = "" -%}
 {%- for entry_line in entry_lines -%}
 {%- assign line_text = entry_line | strip -%}
-{%- if line_text == "" -%}{%- continue -%}{%- endif -%}
 {%- assign line_start = line_text | slice: 0 -%}
-{%- if line_start == "-" -%}
-{%- unless bullet_open %}
-<ul class="timeline-points">
-{%- assign bullet_open = true -%}
-{%- endunless %}
-<li>{{ line_text | remove_first: "-" | strip }}</li>
-{%- else -%}
-{%- if bullet_open %}
-</ul>
-{%- assign bullet_open = false -%}
+{%- if line_start == "-" -%}{%- capture role_points -%}{{ role_points }}<li>{{ line_text | remove_first: "-" | strip }}</li>{%- endcapture -%}
+{%- elsif role_project == "" -%}{%- assign role_project = line_text -%}
+{%- elsif line_text != "" -%}{%- assign role_tools = line_text -%}
 {%- endif -%}
-{%- if plain_line_count == 0 %}
-<p class="timeline-project">{{ line_text }}</p>
-{%- else %}
-<p class="timeline-meta">{{ line_text }}</p>
-{%- endif -%}
-{%- assign plain_line_count = plain_line_count | plus: 1 -%}
-{%- endif -%}
-{%- endfor -%}
-{%- if bullet_open %}
-</ul>
-{%- endif %}
-</div>
-</li>
 {%- endfor %}
-</ol>
+<details class="role" data-from="{{ entry.from }}" data-to="{{ entry.to }}"{% if forloop.first %} open{% endif %}>
+<summary><span class="role-project">{{ role_project }}</span><span class="role-title">{{ entry.title }}</span><span class="role-dates">{{ entry.from }} - {{ entry.to }}</span></summary>
+<div class="role-details">
+{%- if role_tools != "" %}<p>{{ role_tools }}</p>{% endif -%}
+{%- if role_points != "" %}<ul>{{ role_points }}</ul>{% endif -%}
+</div>
+</details>
+{%- endfor %}
+</div>
+<script src="{{ '/assets/js/arrangement.js' | relative_url }}" defer></script>

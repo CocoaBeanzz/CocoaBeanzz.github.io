@@ -4,41 +4,24 @@ role: Audio Programmer, Composer, Sound Designer
 tools: [C++, Custom Engine, FMOD Core]
 tags: [Video Game, Highlight]
 image: "/docs/assets/images/projects/inline-out-of-time/edits/inline-5-edit.png"
+banner: /docs/assets/images/projects/inline-out-of-time/inline-5.png
 description: Time-attack speedrunning platformer.
 also_in: [cocoabeanz, dev]
+logo: /docs/assets/images/projects/inline-out-of-time/inline-logo.png
+genre: Platformer, Speedrunning, Arcade
+cover: "/docs/assets/images/projects/inline-out-of-time/inline-5.png"
+links:
+  - { label: "Available for Free on Steam", url: "https://store.steampowered.com/app/2865360/Inline_Out_Of_Time/" }
+  - { label: "Available for Free on the DigiPen Game Gallery", url: "https://games.digipen.edu/games/inline-out-of-time" }
+steam: 2865360
 ---
-
-<div class="project-header" markdown="1">
-<img  src="/docs/assets/images/projects/inline-out-of-time/inline-logo.png" width="100%" alt="Title Image" align="left">
-(Platformer, Speedrunning, Arcade)
-<a href="https://store.steampowered.com/app/2865360/Inline_Out_Of_Time/">Available for Free on Steam</a>
-<a href="https://games.digipen.edu/games/inline-out-of-time">Available for Free on the DigiPen Game Gallery</a>
-</div>
-
-{% capture list_items %}
-Videos
-Soundtrack
-Gallery
-Blog Posts
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-{% include elements/steam-widget.html id="2865360" %}
 
 <img src="/docs/assets/images/projects/inline-out-of-time/inline-endsplash.png" alt="Title Image">
 
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/inline-out-of-time/inline-5.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 Inline: Out of Time is a 2D time-attack action platformer where you play as a roller-skating delivery person in a retro-futuristic 90s inspired city. You must complete your delivery routes as fast as possible to appease your corporate overlord, while still finding time to enjoy the sights of the city and your tunes.
 
 <img src="/docs/assets/images/projects/inline-out-of-time/inline-mc-idle.gif" style="width:60px;" alt="Player">
-
 <img src="/docs/assets/images/projects/inline-out-of-time/inline-yuna.png" alt="Yuna">
-</div>
-</div>
 
 ## Videos
 <div class="media-grid">

@@ -4,31 +4,14 @@ role: Audio Programmer, Composer, Sound Designer
 tools: [C, Custom Engine, FMOD Core]
 tags: [Video Game]
 image: /docs/assets/images/projects/nowhere-to-grow/edits/album-crop.jpg
+banner: /docs/assets/images/projects/nowhere-to-grow/ntg-1.png
 description: Artistic storytelling puzzle platformer.
 also_in: [cocoabeanz, dev]
+genre: Platformer, Puzzle, Story-driven
+cover: "/docs/assets/images/projects/nowhere-to-grow/edits/album-crop.jpg"
 ---
 
-<div class="project-header" markdown="1">
-# Nowhere to Grow
-(Platformer, Puzzle, Story-driven)
-</div>
-
-{% capture list_items %}
-Videos
-Soundtrack
-Gallery
-Credits
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/nowhere-to-grow/edits/album-crop.jpg" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 A lonesome onion ventures through a beautiful paper garden in search of a lost friend. 
-</div>
-</div>
 
 ## Videos
 {% include elements/video.html id="791LNASUr7I" %}

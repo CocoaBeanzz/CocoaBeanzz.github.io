@@ -4,18 +4,11 @@ role: Developer (Solo)
 tags: [Audio, Tool]
 image: /docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png
 description: The sound of 1994 in your DAW!
+platforms: Ableton Live 12 (Suite for convolution) and Vital
+full_name: "K Presto's Nokia 2110 Ableton Rack"
+genre: Instrument, Ableton Rack
+cover: "/docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png"
 ---
-
-<div class="project-header" markdown="1">
-# K Presto's Nokia 2110 Ableton Rack
-(Instrument, Ableton Rack)
-</div>
-
-{% capture list_items %}
-Videos
-Demo Ringtones
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
 
 <div class="iframely-embed">
 <div class="iframely-responsive" style="height: 140px; padding-bottom: 0;">
@@ -25,11 +18,6 @@ Demo Ringtones
 </div>
 <script async src="https://iframely.net/embed.js"></script>
 
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 I resynthesized the iconic ringtone of the 1994 Nokia 2110 with the power of additive synthesis, wavetable synthesis, and convolution and packed it into a tidy little rack for Ableton Live!
 
 The default setting is tuned to accurately replicate the original device, then 6 macro controls allow adjustment to sit better in your mix or add some stylistic lofi flair.
@@ -43,9 +31,7 @@ Includes:
 
 Requires:
 - Ableton Live 12 (Suite for convolution)
-- Vital ([it's free!](vital.audio/))
-</div>
-</div>
+- Vital ([it's free!](https://vital.audio/))
 
 ## Videos
 {% include elements/video.html id="VqtnyOa_xUo" %}

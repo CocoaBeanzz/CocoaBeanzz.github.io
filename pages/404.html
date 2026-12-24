@@ -1,6 +1,11 @@
 ---
-layout: null
+layout: default
+title: Page not Found
 permalink: /404.html
 ---
-
-{% include 404.html %}
+{%- comment -%} Styles: _sass/_404.scss. {%- endcomment -%}
+<div class="not-found bleed">
+  <div class="not-found-number" aria-hidden="true">404</div>
+  <h1>Page not Found!</h1>
+  <a class="btn btn-primary" href="{{ '/' | relative_url }}">Go Back Home</a>
+</div>

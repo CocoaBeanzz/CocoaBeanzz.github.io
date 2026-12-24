@@ -1,0 +1,22 @@
+{%- comment -%}
+A picture (or anything else) with text beside it. On phones the text goes
+under. The text is markdown.
+
+    {% capture text %}
+    What the picture shows, with **markdown**.
+    {% endcapture %}
+    {% include elements/beside.html image="/docs/assets/images/a.png" text=text %}
+
+    flip="true"        picture on the right
+    video="YouTubeId"  a video in place of the picture
+{%- endcomment -%}
+<div class="beside{% if include.flip %} is-flipped{% endif %}">
+<div class="beside-media">
+{%- if include.video -%}
+{% include elements/video.html id=include.video %}
+{%- else -%}
+<img src="{{ include.image | thumb: 960 }}" alt="{{ include.alt | escape }}" loading="lazy">
+{%- endif -%}
+</div>
+<div class="beside-text">{{ include.text | markdownify }}</div>
+</div>

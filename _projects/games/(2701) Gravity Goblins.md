@@ -3,30 +3,15 @@ name: Gravity Goblins
 role: Composer
 tags: [Video Game]
 image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4102030/becb5101eba66fd858ea85be59466224be567e98/header.jpg?t=1787967607
+banner: /docs/assets/images/projects/gravity-goblins/screenshots/1-crop.jpg
 description: A gravity-bending roguelite collectathon where you ascend an ever-shifting tower.
 also_in: [cocoabeanz]
+genre: 3D Platformer, Dungeon Crawler, Roguelite
+steam: 4102030
+cover: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4102030/becb5101eba66fd858ea85be59466224be567e98/header.jpg?t=1787967607"
 ---
 
-<div class="project-header" markdown="1">
-# Gravity Goblins
-(3D Platformer, Dungeon Crawler, Roguelite)
-
-{% include elements/steam-widget.html id="4102030" %}
-</div>
-
-{% capture list_items %}
-About
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4102030/becb5101eba66fd858ea85be59466224be567e98/header.jpg?t=1787967607" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 A gravity-bending roguelite collectathon where you ascend an ever-shifting tower. Manipulate geometry to your whims, snag some coins, and play the night away at the local arcade! 
-</div>
-</div>
 
 {% include elements/video.html id="6tscmUCG0rU" %}
 

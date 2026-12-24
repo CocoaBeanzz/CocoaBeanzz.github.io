@@ -5,16 +5,13 @@ tools: [Python, Discord, HTML]
 tags: [Tool, Toy, Bot, Highlight]
 image: /docs/assets/images/projects/beanzmachine/bmash-title.jpg
 description: Discord social chatbot and web scraping utility.
+genre: Chatbot, Web Scraping, Tool
+cover: "/docs/assets/images/projects/beanzmachine/art/bmash-art-1.jpg"
 ---
 
-<div class="project-header" markdown="1">
-# BeanzMachine (Bmash)
-(Chatbot, Web Scraping, Tool)
-
-[ Status: <span style="color:#7C4F9B">Closed Beta</span>. ]
+[ Status: <span style="color:var(--accent-text)">Closed Beta</span>. ]
 
 *This project's documentation is currently in development.*
-</div>
 
 {% capture list_items %}
 Features
@@ -23,19 +20,13 @@ Extra
 {% endcapture %}
 {% include elements/list.html title="" type="toc" %}
 
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/beanzmachine/art/bmash-art-1.jpg" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 <img src="/docs/assets/images/projects/beanzmachine/bmash-beepboop.png" alt="Beep Boop!">
 
 BeanzMachine, often known as Bmash, is a Discord social chatbot and web scraping utility for 
 convenient data fetching and interactive entertainment within Discord community servers.
-</div>
-</div>
 
 ## Feature Overview
+{: #features}
 How to use BeanzMachine (A.K.A. "bmash"):
 Your message MUST contain "bmash"  or be in a dedicated bmash server for BeanzMachine to read it.
 
@@ -131,8 +122,6 @@ Your message MUST contain "bmash"  or be in a dedicated bmash server for BeanzMa
 - **Identify resistors!**
     Use the "!resistor" command followed by a list of color bands to identify a resistor value.
 
-## Settings
-
 ## Greetings
 
 <div class="row" markdown="1">
@@ -163,7 +152,7 @@ Cards can be drawn both upright and reversed and the description is selected acc
 
 The appropriate image from the Universal Waite set of tarot artwork is embedded with a colored bar indicating the card's suit.
 
-Descriptions and images are scraped from [tarot.com]("https://tarot.com/cards")
+Descriptions and images are scraped from [tarot.com](https://tarot.com/cards)
 </div>
 <div class="col" markdown="1">
 <div class="row">

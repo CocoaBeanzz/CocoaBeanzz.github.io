@@ -6,23 +6,10 @@ tools: [Reaper, Vital]
 tags: [Film]
 image: /docs/assets/images/projects/northstar/northstar-1-edit.png
 description: Futuristic kitchen mock advertisement sound redesign.
+genre: Short Animated Film
+cover: "/docs/assets/images/projects/northstar/northstar-1-edit.png"
 ---
 
-<div class="project-header" markdown="1">
-# Northstar Kitchens
-Short Animated Film
-</div>
-
-{% capture list_items %}
-Videos
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/northstar/northstar-1-edit.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 Northstar Kitchens is an animated short student film by [Heather Parsons](https://www.linkedin.com/in/heatherparsons234).
 
 The film depicts a mock advertisement for a futuristic kitchen appliance company, 
@@ -33,8 +20,6 @@ As a class exercise, I redesigned the sound for this film from scratch.
 The music in the redesigned film is extracted from my soundtrack for [Power Chord](/projects/2112-power-chord).
 
 The sounds in the film are a mix of foley and synthesized sounds. I'm particularly fond of the synthesized robot sounds (see the clip below).
-</div>
-</div>
 <div markdown="1">
 ## Videos
 #### Redesigned Sound

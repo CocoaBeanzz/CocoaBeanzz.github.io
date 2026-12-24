@@ -7,7 +7,6 @@ weight: 3
 
 # Code Sample
 
-<br>
 ### This is the AudioSource.cpp file from Inline: Out of Time.<br>
 For codebase context, see the documentation [here](/games/blog/Inline-Audio-Engine-Overview).<br>
 The game's main page is [here](/games/projects/2306-inline-out-of-time). <br>

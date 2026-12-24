@@ -1,6 +1,7 @@
 {%- comment -%}
 One project as a tile: image, role, name, description. Expects `project`.
-A release (no role, has `released`) shows its release date where the role goes.
+The picture is its `banner`, a wide screenshot, or else its `image`, shown whole.
+A product shows what it runs on (`platforms`). A release (no role, has `released`) shows its release date where the role goes.
 A department with `hide_role_and_tools` (_data/sections.yml) skips the role,
 and the eyebrow is left out entirely when there is nothing to put in it.
 Used by the project listing (projects/index.html) and the landing
@@ -9,19 +10,20 @@ Used by the project listing (projects/index.html) and the landing
 {%- assign card_section = site.data.sections | where: "id", page.section | first -%}
 {%- capture card_eyebrow -%}
     {%- if project.role and card_section.hide_role_and_tools != true -%}{{ project.role }}
+    {%- elsif project.platforms -%}{{ project.platforms }}
     {%- elsif project.released -%}{{ project.released | date_to_long_string }}
     {%- endif -%}
 {%- endcapture -%}
-<a class="tile" href="{{ project.external_url | default: project.url | relative_url }}"
+<a class="tile"{% if project.image %} style="--ratio: {{ project.banner | default: project.image | ratio }}"{% endif %} href="{{ project.external_url | default: project.url | relative_url }}"
    {%- if project.external_url and site.open_new_tab %} target="_blank"{% endif %}>
-    <div class="tile-media">
+    <div class="tile-media{% unless project.banner %} is-whole{% endunless %}">
         {%- if project.image -%}
-        <img class="tile-image" src="{{ project.image }}" alt="" loading="lazy">
+        <img class="tile-image" src="{{ project.banner | default: project.image | thumb: 960 }}" alt="" loading="lazy">
         {%- endif -%}
     </div>
+    <h3 class="tile-title">{{ project.name }}</h3>
     {%- if card_eyebrow != "" %}
     <span class="eyebrow">{{ card_eyebrow }}</span>
     {%- endif %}
-    <h3 class="tile-title">{{ project.name }}</h3>
     <p class="tile-text">{{ project.description }}</p>
 </a>

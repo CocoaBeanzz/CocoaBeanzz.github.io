@@ -1,6 +1,7 @@
 ---
 title: "Inline: Out of Time - Adaptive Soundtrack System Overview"
 date: 2023-04-07
+updated: 2026-10-30
 tags: [Tech Overview, Tech, Audio Programming, Custom Engine, Engine Architecture, Adaptive Music, Highlight]
 project: "Inline: Out of Time"
 style: border

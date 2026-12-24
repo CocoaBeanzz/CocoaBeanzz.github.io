@@ -1,6 +1,7 @@
 ---
 title: "Inline: Out of Time - Object Density Acoustic Model"
 date: 2023-04-07
+updated: 2026-10-30
 tags: [Tech Overview, Tech, Audio Programming, Custom Engine, Engine Architecture]
 project: "Inline: Out of Time"
 style: border
@@ -90,61 +91,16 @@ This graph illustrates the reflection and diffusion mixes, ranging 0-1, in respo
 {: .figure-caption}
 
 ## Example Scenarios
-### Open Space
-- **Reflection:**
-  - Amount: Very low
-  - Time: Short
-- **Diffusion:**
-  - Amount: Very low
-  - Time: Long
 
-### Large Enclosed Space
-- **Reflection:**
-  - Amount: Medium
-  - Time: Long
-- **Diffusion:**
-  - Amount: Small
-  - Time: Long
-
-### Large Enclosed Space With Objects
-- **Reflection:**
-  - Amount: Medium
-  - Time: Long
-- **Diffusion:**
-  - Amount: Medium
-  - Time: Medium
-
-### Medium Enclosed Space
-- **Reflection:**
-  - Amount: Medium
-  - Time: Medium
-- **Diffusion:**
-  - Amount: Medium
-  - Time: Medium
-
-### Medium Enclosed Space With Objects
-- **Reflection:**
-  - Amount: Low
-  - Time: Medium
-- **Diffusion:**
-  - Amount: Medium
-  - Time: Short
-
-### Small Enclosed Space
-- **Reflection:**
-  - Amount: High
-  - Time: Short
-- **Diffusion:**
-  - Amount: Small
-  - Time: Medium
-
-### Small Enclosed Space With Objects
-- **Reflection:**
-  - Amount: Very low
-  - Time: Very Short
-- **Diffusion:**
-  - Amount: Very low
-  - Time: Very short
+| Space | Reflection amount | Reflection time | Diffusion amount | Diffusion time |
+|---|---|---|---|---|
+| Open Space | Very low | Short | Very low | Long |
+| Large Enclosed Space | Medium | Long | Small | Long |
+| Large Enclosed Space With Objects | Medium | Long | Medium | Medium |
+| Medium Enclosed Space | Medium | Medium | Medium | Medium |
+| Medium Enclosed Space With Objects | Low | Medium | Medium | Short |
+| Small Enclosed Space | High | Short | Small | Medium |
+| Small Enclosed Space With Objects | Very low | Very Short | Very low | Very short |
 
 ## Possible Optimizations
 - A simplified data model could assume reverberation time and level solely from the number of objects near the listener.

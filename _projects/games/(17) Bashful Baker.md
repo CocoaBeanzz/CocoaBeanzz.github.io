@@ -4,36 +4,20 @@ role: Composer
 tools: [C#, Unity]
 tags: [Video Game]
 image: /docs/assets/images/projects/bashful-baker/edited/bb-9-crop.png
+banner: /docs/assets/images/projects/bashful-baker/bb-4.png
 description: Pixel-style baking and stealth exploration game.
 also_in: [cocoabeanz]
+genre: Baking, Stealth, Social
+cover: "/docs/assets/images/projects/bashful-baker/edited/bb-9-crop.png"
+links:
+  - { label: "Available for Free on itch.io", url: "https://therealmagicalporpoise.itch.io/bashfulbaker" }
 ---
 
-<div class="project-header" markdown="1">
-# Bashful Baker
-(Baking, Stealth, Social)
-
-[Available for Free on itch.io](https://therealmagicalporpoise.itch.io/bashfulbaker)
-</div>
-
-{% capture list_items %}
-Videos
-Soundtrack
-Gallery
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/bashful-baker/edited/bb-9-crop.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 Welcome to Jeb's Jollies!
 
 Dane is the newly hired delivery-boy for the small town bakery, Jeb's Jollies. Dane is tasked with delivering Jebediah's baked goods to the various inhabitants of the town.
 
 Bashful Baker is a pixel-style baking and stealth exploration game where the player learns to bake cookies, deliver cookies, and about the stories of each person in the small town. Explore, collect ingredients, avoid confrontation, and make new friends while playing Bashful Baker!
-</div>
-</div>
 
 ## Videos
 {% include elements/video.html id="uT2WEDLfZyI" %}

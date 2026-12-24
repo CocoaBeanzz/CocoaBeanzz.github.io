@@ -15,8 +15,15 @@ optional title.
 {%- assign items = list_items | strip | newline_to_br | split: '<br />' -%}
 {%- if include.type == "toc" -%}
 <nav class="toc-nav">
+{%- comment -%} Heading ids drop apostrophes ("didn't" becomes "didnt"), slugify alone would make them dashes. {%- endcomment -%}
+{%- comment -%}
+A project's text is shown on its own page and again inside its post. Only
+posts end in a Related Posts section, so the project page skips that link.
+{%- endcomment -%}
 {%- for item in items %}
-<a href="#{{ item | strip | slugify }}">{{ item | strip }}</a>
+{%- assign item_label = item | strip -%}
+{%- if item_label == "Related Posts" and page.collection == "projects" -%}{%- continue -%}{%- endif %}
+<a href="#{{ item_label | remove: "'" | remove: "’" | slugify }}">{{ item_label }}</a>
 {%- endfor %}
 </nav>
 {%- else -%}

@@ -1,13 +1,22 @@
 {%- comment -%}
-Bottom of every page: links to the top-level department sites, social
-accounts, credit line. The department being viewed is marked. On a
-department that sits under another (K Presto under Music), its parent is the
-one marked. `section` is set in _layouts/default.html.
+Bottom of every page: links to the top-level department sites, this
+department's tabs, social accounts, credit line. The department being viewed
+is marked. On a department that sits under another (K Presto under Music),
+its parent is the one marked. `section` is set in _layouts/default.html.
 {%- endcomment -%}
+{%- assign top_sections = site.data.sections | where_exp: "item", "item.parent == nil" -%}
+{%- assign current_top = section.parent | default: section.id -%}
 <footer class="site-footer circuit-band">
     <div class="site-footer-inner">
 
-        <nav class="site-footer-family">
+        <nav class="site-footer-family" aria-label="Departments">
+            {%- for top in top_sections %}
+            <a href="{{ top.id | prepend: '/' | append: '/' | relative_url }}"{% if top.id == current_top %} class="active"{% endif %}>{{ top.title }}</a>
+            {%- endfor %}
+        </nav>
+
+        {%- if section %}
+        <nav class="site-footer-tabs" aria-label="{{ section.title | default: site.title }}">
             {%- assign tabs = site.data.navigation[page.section] -%}
             {% for tab in tabs %}
             {%- assign active_status = "" -%}
@@ -16,12 +25,13 @@ one marked. `section` is set in _layouts/default.html.
                     {%- assign active_status = "active" -%}
                 {%- endif -%}
             {%- endunless %}
-            <a class="nav-item nav-link {{ active_status }}"
+            <a class="{% if tab.external %}tab-external {% endif %}{{ active_status }}"
                 {%- if tab.external %} href="{{ tab.url }}"{% if site.open_new_tab %} target="_blank"{% endif %}
                 {%- else %} href="{{ tab.url | relative_url }}"
                 {%- endif %}>{{ tab.title }}</a>
             {% endfor %}
         </nav>
+        {%- endif %}
 
         {% include social.html %}
 

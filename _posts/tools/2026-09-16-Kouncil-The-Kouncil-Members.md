@@ -28,7 +28,7 @@ It Was Worth It
 
 These four characters were lovingly designed and illustrated by [@UneasyLex](https://www.instagram.com/uneasy.lex/)
 
-Kouncil is meant to be inviting and accesible to users of any level of experience. For new engineers, it functions as a learning tool to translate musical concepts to actionable mix decisions. For the technically-fluent professionals, it provides some fresh new angles for fine tuning a master, alongside the expected suite of analytics.
+Kouncil is meant to be inviting and accessible to users of any level of experience. For new engineers, it functions as a learning tool to translate musical concepts to actionable mix decisions. For the technically-fluent professionals, it provides some fresh new angles for fine tuning a master, alongside the expected suite of analytics.
 
 <img src="{{ img }}tab_kouncil.jpg" alt="The Kouncil tab, with a character's line and the chart it is about">
 

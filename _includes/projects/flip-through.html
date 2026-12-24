@@ -1,0 +1,4 @@
+{%- comment -%} The cover flow at the top of a Releases tab, over the searchable list. {%- endcomment -%}
+{%- assign flow_releases = site.projects | where_exp: "item", "item.sections contains page.section" | where_exp: "item", "item.layout == 'release'" | where_exp: "item", "item.unlisted != true" | sort: "order" -%}
+{% include projects/cover-flow.html %}
+<script src="{{ '/assets/js/deck.js' | relative_url }}" defer></script>

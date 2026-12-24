@@ -1,0 +1,47 @@
+{%- comment -%}
+The Tools landing, for people deciding whether to get something. Used by
+departments with `landing: shop` in _data/sections.yml.
+
+The product tagged Highlight comes first with its price, what it runs on and
+the two ways to get it, then its `claims`, each with a screenshot. The other
+products follow with what they need. All of it comes from the products' front
+matter. Expects `section_projects` from projects/features.html.
+{%- endcomment -%}
+{%- assign flagship = section_projects | where_exp: "item", "item.tags contains 'Highlight'" | last -%}
+<section class="shelf">
+    <div class="shelf-offer">
+        <div>
+            <h2 class="shelf-name"><a href="{{ flagship.url | relative_url }}">{{ flagship.name }}</a></h2>
+            <p>{{ flagship.description }}</p>
+        </div>
+        <div class="shelf-get">
+            <p class="shelf-price">{% if flagship.price_launch %}<s>{{ flagship.price_full }}</s> <b>{{ flagship.price_launch }}</b> at launch{% else %}<b>{{ flagship.price_full }}</b>{% endif %}</p>
+            <p class="shelf-needs">{{ flagship.platforms }}. One payment, no subscription.</p>
+            <a class="shelf-button" href="{{ flagship.free_url | relative_url }}">Download {{ flagship.free_name }}, free</a>
+            <a class="shelf-buy" href="{{ flagship.buy_url }}" rel="noopener">Buy {{ flagship.name }}</a>
+        </div>
+    </div>
+</section>
+<section class="shelf-claims band">
+    {%- for claim in flagship.claims %}
+    <a class="shelf-claim" href="{{ flagship.url | relative_url }}">
+        <img src="{{ claim.image | thumb: 960 }}" alt="" loading="lazy">
+        <h3>{{ claim.title }}</h3>
+        <p>{{ claim.text }}</p>
+    </a>
+    {%- endfor %}
+</section>
+<section class="shelf-others">
+    {%- for product in section_projects reversed %}
+    {%- unless product.url == flagship.url %}
+    <a class="shelf-item" href="{{ product.url | relative_url }}">
+        <img src="{{ product.image | thumb: 960 }}" alt="" loading="lazy">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        {%- if product.platforms %}
+        <p class="shelf-needs">{{ product.platforms }}</p>
+        {%- endif %}
+    </a>
+    {%- endunless %}
+    {%- endfor %}
+</section>

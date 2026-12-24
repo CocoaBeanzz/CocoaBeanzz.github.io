@@ -9,8 +9,101 @@
 .tile-grid {
   display: grid;
   // auto-fill keeps the column width steady when a filter leaves few tiles.
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  // 260px is four across on a 1280px window.
+  grid-template-columns: repeat(auto-fill, minmax(calc(min(100%, 260px)), 1fr));
   gap: 3rem 1.5rem;
+}
+
+// Album covers stay readable at half a phone's width.
+@media (max-width: 575.98px) {
+  .tile-grid-square {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+}
+
+// The newest project at the head of a listing, four tiles large.
+@media (min-width: 992px) {
+  #projects-grid:not(.tile-grid-square):not(.tile-grid-few):not(.is-narrowed) .listing-item:first-child {
+    grid-row: span 2;
+    grid-column: span 2;
+
+    // The picture takes whatever height the two rows beside it leave.
+    .tile {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .tile-media {
+      flex: 1 1 auto;
+    }
+
+    .tile-image {
+      position: absolute;
+    }
+
+    .tile-title {
+      font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+    }
+
+    .tile-text {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+// A handful of projects shares the full width, three across, larger.
+.tile-grid-few {
+  grid-template-columns: repeat(auto-fit, minmax(calc(min(100%, 340px)), 1fr));
+
+  .tile-title {
+    font-size: 1.5rem;
+  }
+}
+
+// Exactly three (the products): the newest large, the others beside it with
+// their pictures on the left.
+@media (min-width: 992px) {
+  .tile-grid-few:has(> :nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: 2.5rem clamp(2rem, 4vw, 4rem);
+
+    > :first-child {
+      grid-row: span 2;
+
+      .tile-media {
+        aspect-ratio: var(--ratio, 1.5);
+      }
+
+      .tile-title {
+        font-size: clamp(2rem, 3.4vw, 3.25rem);
+      }
+
+      .tile-text {
+        max-width: 34rem;
+        font-size: 1.1rem;
+      }
+    }
+
+    > :not(:first-child) .tile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 1.5rem;
+
+      > * {
+        grid-column: 2;
+      }
+
+      > .tile-media {
+        grid-row: 1 / -1;
+        grid-column: 1;
+        aspect-ratio: 1;
+        margin: 0;
+      }
+    }
+  }
 }
 
 // A single row of four (two by two on small screens), for bands that show a
@@ -33,8 +126,8 @@
   &:hover {
     color: var(--text);
 
-    .tile-image {
-      transform: scale(1.04);
+    .tile-media::before {
+      opacity: 1;
     }
 
     .tile-title {
@@ -45,10 +138,22 @@
 
 // Fixed shape so a row's titles line up whatever the source image's size.
 .tile-media {
-  overflow: hidden; // clips the image's hover zoom
+  @include corner-brackets(0.45rem, 1.1rem);
+  position: relative;
   aspect-ratio: 16 / 10;
   margin-bottom: 1rem;
   background: var(--surface);
+
+  &.is-whole .tile-image,
+  .markdown-body &.is-whole .tile-image {
+    object-fit: contain;
+    object-position: left center; // on the title's edge
+  }
+
+  // Brackets close around the picture that is pointed at.
+  &::before {
+    opacity: 0;
+  }
 }
 
 // Square crop for post grids, which are mostly album and poster art.
@@ -56,11 +161,15 @@
   aspect-ratio: 1 / 1;
 }
 
-.tile-image {
+// The second selector is for tiles inside project pages and posts, where the
+// long-form image rules would otherwise undo the crop.
+.tile-image,
+.markdown-body .tile-media .tile-image {
   width: 100%;
+  margin: 0;
   height: 100%;
+  background: #000; // some screenshots are partly transparent
   object-fit: cover;
-  transition: transform 400ms ease;
 }
 
 // Also scoped under .markdown-body, where tiles appear inside project pages
@@ -68,10 +177,9 @@
 .tile-title,
 .markdown-body .tile-title {
   margin: 0.3rem 0 0.4rem;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.2;
-  transition: color 200ms ease;
 }
 
 .tile-text {
@@ -82,54 +190,251 @@
 
 // ---------------------------------------------------------------------------
 // Post tiles (_includes/blog/post-card.html)
-// Each post carries a color in its front matter. It tints the bar over the
-// image and the project name, so a run of posts about one project reads as a
-// set and the blog wall is not all one hue.
 // ---------------------------------------------------------------------------
-
-.tile-post {
-  --tile-color: var(--accent);
-
-  .tile-media {
-    border-top: 4px solid var(--tile-color);
-  }
-
-  &:hover .tile-title {
-    // Lightened like link text, since some of the colors are dark.
-    color: color-mix(in srgb, var(--tile-color) 60%, white);
-  }
-}
-
-.tile-color-primary   { --tile-color: #{$primary}; }
-.tile-color-secondary { --tile-color: #{$secondary}; }
-.tile-color-success   { --tile-color: #{$success}; }
-.tile-color-info      { --tile-color: #{$info}; }
-.tile-color-warning   { --tile-color: #{$warning}; }
-.tile-color-danger    { --tile-color: #{$danger}; }
 
 // Project name ahead of the date in a post tile's label line.
 .tile-project {
   margin-right: 0.75rem;
-  color: color-mix(in srgb, var(--tile-color) 60%, white);
-  font-weight: 600;
+  color: var(--text);
 }
 
-// The newest post on the blog listing: two columns wide, with a wide image
-// and larger text. Only where the grid has at least two columns to span.
-@media (min-width: 640px) {
-  .tile-cell-lead {
-    grid-column: span 2;
+// Moves to a line of its own when the project name is long, in one piece.
+.tile-date {
+  display: inline-block;
+
+  font-family: var(--mono);
+
+  &:not(:last-child) {
+    margin-right: 0.75rem;
+  }
+}
+
+// Posts as entries: picture beside text, in two columns, the newest one large
+// across the top. The blog listing (blog/index.html) and the band of posts on a
+// landing (blog/highlights.html), which puts the large one beside the others.
+.post-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 4vw, 4rem);
+
+  .tile {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.5rem;
+    height: 100%;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tile-media {
+    grid-row: 1 / -1;
+    align-self: start;
+    width: calc(min(100%, 7.9rem * var(--ratio, 1.33)));
+    aspect-ratio: var(--ratio, 1.33);
+    margin: 0;
+    background: none;
+  }
+
+  // Whole: many posts carry album covers and posters.
+  .tile-image {
+    object-fit: contain;
+    object-position: left top;
+  }
+
+  .tile > :not(.tile-media) {
+    grid-column: 2;
+  }
+
+  .tile-title {
+    font-size: 1.25rem;
+  }
+
+  // Two lines are enough to choose by.
+  .tile-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 992px) {
+  // While a search or filter is on, every match has the same size.
+  .post-entries:not(.is-narrowed) .is-lead {
+    grid-column: 1 / -1;
+
+    .tile {
+      // The picture in its own shape, the text right beside it.
+      grid-template-columns: calc(min(58%, 25rem * var(--ratio, 1.5))) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: clamp(2rem, 3.5vw, 3.5rem);
+      padding: 0 0 3rem;
+      border: 0;
+    }
 
     .tile-media {
-      aspect-ratio: 16 / 9;
+      width: auto;
+      aspect-ratio: var(--ratio, 1.5);
     }
 
     .tile-title {
-      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-      line-height: 1.1;
+      margin: 0.75rem 0 1rem;
+      font-size: clamp(2rem, 3.4vw, 3.25rem);
+      line-height: 1.05;
     }
 
     .tile-text {
+      font-size: 1.1rem;
+      -webkit-line-clamp: 5;
+    }
+  }
+
+  // The first beside the large one starts level with its picture.
+  .post-entries.is-band .is-lead + * .tile {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .post-entries.is-band .is-lead {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+
+    .tile {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-content: start; // spare height goes under the text
+      padding: 0;
+    }
+
+    .tile-media {
+      grid-row: auto;
+      width: calc(min(100%, 36rem * var(--ratio, 1.5)));
+      margin-bottom: 1.5rem;
+    }
+
+    .tile > :not(.tile-media) {
+      grid-column: 1;
+    }
+
+    .tile-title {
+      font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+    }
+  }
+}
+
+// The blog listing: one post to a line, the years down the side, each branching
+// off the line down the page (_base.scss).
+.entry-year {
+  display: none;
+}
+
+.by-year {
+  .tile {
+    height: auto; // the year may be above it
+  }
+
+  .entry-year {
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  .starts-year .entry-year {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) {
+  .post-entries.by-year {
+    grid-template-columns: minmax(0, 1fr);
+
+    .listing-item {
+      position: relative;
+      padding-left: 9.5rem;
+    }
+
+    // Space keeps the rows apart. Only a new year gets a line.
+    .tile {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      padding: 1.1rem 0;
+      border: 0;
+    }
+
+    .starts-year:not(.is-lead) {
+      margin-top: 1.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .starts-year:not(.is-lead) .entry-year {
+      top: 2.85rem;
+    }
+
+    .entry-year {
+      position: absolute;
+      top: 1.5rem;
+      left: 0;
+      font-size: 2.75rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: calc(0.5em - 13px);
+        left: calc(-1 * var(--bus-gap));
+        width: calc(var(--bus-gap) - 0.5rem);
+        height: 14px;
+        background: var(--lit);
+        clip-path: $branch;
+      }
+    }
+
+    .is-lead .entry-year {
+      top: 0;
+    }
+
+    .tile-title {
+      font-size: 1.65rem;
+    }
+
+    &:not(.is-narrowed) .is-lead .tile-title {
+      font-size: clamp(2.25rem, 4vw, 4rem);
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  // The band's heading brings a line of its own.
+  .post-entries.is-band .is-lead .tile {
+    padding-top: 0;
+    border-top: 0;
+    background: none;
+  }
+
+  .by-year .starts-year:not(:first-child) .entry-year {
+    margin-top: 1.5rem;
+  }
+
+  .by-year .starts-year .entry-year {
+    margin-bottom: 1rem;
+  }
+
+  .post-entries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post-entries {
+    .tile {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      column-gap: 1rem;
+      padding: 1.1rem 0;
+    }
+
+
+    .tile-title {
       font-size: 1.1rem;
     }
   }
@@ -154,24 +459,34 @@
 
   .search-box {
     height: 3rem;
-    padding: 0 1rem;
+    padding: 0 3rem 0 2.5rem;
+    // A prompt on the left, and the key that gets here on the right.
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' fill='none' stroke='%238f8897' stroke-width='2.5'%3E%3Cpath d='M1 1l7 6-7 6'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%238f8897'%3E%3Cpath d='M.5 .5h21v21H.5zM9 16l4-10'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 1rem center, right 0.9rem center;
+    font-family: var(--mono);
     font-size: 1.05rem;
+
+    @media (hover: none) {
+      padding-right: 1rem;
+      background-size: auto, 0 0; // no keyboard, no key
+    }
   }
 
   // Buttons in the search row match the box's height. Filter chips are
   // .btn too and keep their own size.
   .input-group .btn {
+    color: var(--text);
+    border-color: var(--line);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     height: 3rem;
     padding: 0 1.25rem;
   }
 
-  // The magnifier beside the box is only a label. On a phone the space is
-  // worth more to the search box itself.
-  @media (max-width: 575.98px) {
-    .input-group-text {
-      display: none;
-    }
-  }
 }
 
 .filter-panel {
@@ -181,7 +496,8 @@
   background: var(--surface);
 }
 
-.filter-group + .filter-group {
+// Not after a group that listing.js found useless and hid.
+.filter-group:not([hidden]) + .filter-group {
   margin-top: 1.25rem;
 }
 
@@ -191,9 +507,7 @@
   gap: 0.5rem;
   margin-top: 0.5rem;
 
-  // The filter script swaps Bootstrap color classes on these as they toggle
-  // (info, warning, primary per group). Every group looks the same here:
-  // outlined when off, filled with the accent when on.
+  // Outlined when off, filled with the accent when on.
   label.btn {
     margin: 0;
     border: 1px solid var(--line) !important;
@@ -204,25 +518,114 @@
       border-color: var(--accent) !important;
     }
 
-    &.active {
+    &:has(:checked) {
       border-color: var(--accent) !important;
       background: var(--accent) !important;
       color: #fff !important;
     }
 
+    // Nothing left behind this one with the other choices made.
+    &.is-empty {
+      opacity: 0.4;
+    }
+
+    // How many tiles it leaves.
+    small {
+      margin-left: 0.4rem;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:has(:checked) small {
+      color: inherit;
+    }
+
+    // Hidden but still reachable with Tab, unlike display: none. The chip
+    // around it shows the focus ring.
     input {
-      display: none;
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
     }
   }
 }
 
-// Filter chips shown in the open under the search box (blog projects).
+// The buttons go under the search box on a phone, which leaves it room for
+// its own placeholder.
+@media (max-width: 575.98px) {
+  .filter-bar .search-box {
+    flex-basis: 100%;
+  }
+}
+
+// Filter chips shown in the open under the search box (blog projects). One
+// row that scrolls sideways on a phone, so the posts stay near the top.
 .filter-quick {
   margin-top: 1.25rem;
+
+  @media (max-width: 575.98px) {
+    .filter-options {
+      position: relative; // keeps the chips' hidden checkboxes inside the scroller
+      flex-wrap: nowrap;
+      @include strip;
+      padding-bottom: 0.5rem;
+
+      label.btn {
+        flex: none;
+      }
+    }
+  }
+}
+
+// How many there are on the left, their order on the right.
+.listing-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
 }
 
 .filter-summary {
-  margin: 1rem 0 0;
+  min-height: 1.5em; // its line is there before the script writes in it
+  margin: 0;
   color: var(--text-dim);
   font-size: 0.875rem;
+}
+
+.listing-sort {
+  display: flex;
+  gap: 1.25rem;
+
+  button {
+    padding: 0.35rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--text-dim);
+    font-size: 0.875rem;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+  }
+}
+
+// The letters that were searched for.
+.tile-title mark {
+  padding: 0;
+  background: var(--accent);
+  color: #fff;
 }

@@ -13,15 +13,38 @@ inside a department folder. It is nil on pages outside a department
 A child layout can set `chrome: false` in its front matter to drop the navbar
 and footer (default_nonav.html does this).
 {%- endcomment -%}
-{%- assign section = site.data.sections | where: "id", page.section | first -%}
+{%- comment -%} Guarded because `where` with a nil value matches the first department. {%- endcomment -%}
+{%- assign section = nil -%}
+{%- if page.section -%}
+    {%- assign section = site.data.sections | where: "id", page.section | first -%}
+{%- endif -%}
 
 <html lang="en">
 
 {% include head.html %}
 
 <body {%- if section %} class="section-{{ section.id }}" style="--section-accent: {{ section.accent }};"{% endif %}>
+    {%- comment -%}
+    100vw counts the scrollbar, the page's own width does not. Full-width
+    blocks (.bleed) subtract this to line up with everything else. It runs
+    here because the stylesheet, which reserves the scrollbar's space, has
+    loaded by now and nothing has been painted yet.
+    {%- endcomment %}
+    <script>
+    (function () {
+        var root = document.documentElement;
+        function measureScrollbar() {
+            // The root's own box, not clientWidth, which ignores space that
+            // is reserved (scrollbar-gutter) but has no scrollbar in it yet.
+            root.style.setProperty("--scrollbar", window.innerWidth - root.getBoundingClientRect().width + "px");
+        }
+        measureScrollbar();
+        window.addEventListener("resize", measureScrollbar); // also fires on zoom
+    })();
+    </script>
+    <a class="skip-link" href="#main">Skip to content</a>
     {% unless layout.chrome == false %}{% include navbar.html %}{% endunless %}
-    <main class="page">
+    <main class="page" id="main">
         {{ content }}
     </main>
     {% unless layout.chrome == false %}{% include footer.html %}{% endunless %}

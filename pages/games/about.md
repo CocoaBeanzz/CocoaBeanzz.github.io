@@ -5,7 +5,7 @@ permalink: /games/about/
 weight: 6
 ---
 
-<div class="about-intro">
+<div class="about-intro bleed">
 <div class="about-portrait">
 {% capture portrait_images %}
 /docs/assets/images/site/headshots/headshot-2.jpg
@@ -40,6 +40,10 @@ If your game needs a sound of its own, get in touch.
 
 </div>
 </div>
+
+## Credits
+
+{% include about/credits.html engines="Unity,Unreal,Custom Engine,GameMaker" roles="Audio Programmer,Sound Designer" %}
 
 ## Skills
 

@@ -1,0 +1,219 @@
+// The site map under the navbar (_includes/site-map.html): a line with a drop
+// to each department and a stub to each of its tabs. The route to the current
+// page is lit in white, the route to whatever is pointed at in the accent.
+//
+// Every line is a border of one width, --trace, so the pieces always meet:
+//   .site-map-branch       the horizontal line all branches hang from
+//   .site-map-head         the trunk beside a department's name
+//   li::before             the trunk down to this tab and the stub over to it
+//   li::after              the trunk on to the next tab (none on the last)
+
+// The button beside the logo. Its icon is the map in small.
+.site-map-switch {
+  display: grid;
+  place-items: center;
+  width: 2.75rem; // room for a finger around the icon
+  height: 2.75rem;
+  color: var(--accent-text);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  svg {
+    width: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  &:hover,
+  .site-map[open] & {
+    color: #fff;
+  }
+}
+
+// Hangs under the whole bar, not under the button.
+.site-map-board {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: calc(100vh - 69px);
+  overflow-x: hidden;
+  overflow-y: auto; // on a phone the list is longer than the window
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.site-map-branches {
+  --trace: 1px;
+  --trace-off: rgba(255, 255, 255, 0.28);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: calc(min(100% - 2 * var(--gutter), var(--page-max)));
+  margin: 0 auto;
+  padding: 2rem 0 2.5rem;
+}
+
+.site-map-branch {
+  border-top: var(--trace) solid var(--trace-off);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding: 0.3rem 0 0.3rem 1.75rem;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      border: 0 solid var(--trace-off);
+      border-left-width: var(--trace);
+    }
+
+    // Ends on the middle of the text's line.
+    &::before {
+      top: 0;
+      width: 1.1rem;
+      height: 50%;
+      border-bottom-width: var(--trace);
+    }
+
+    &::after {
+      top: 50%;
+      height: 50%;
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+
+    // How many posts, projects or releases the tab lists.
+    small {
+      margin-left: 0.5rem;
+      color: #85858b;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: var(--text-dim);
+      font-size: 1.15rem;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--accent-text);
+      }
+
+      // The arrow of an outside link, after the text.
+      &.tab-external::before {
+        float: none;
+        margin: 0;
+        content: none;
+      }
+
+      &.tab-external::after {
+        content: "\2197";
+        margin-left: 0.3em;
+      }
+    }
+  }
+}
+
+.site-map-head {
+  display: block;
+  padding: 1.4rem 0 0.6rem 0.9rem;
+  border-left: var(--trace) solid var(--trace-off);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none !important;
+
+  // The parent department (Music), above the name.
+  small {
+    display: block;
+    height: 0;
+    color: var(--text-dim);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    line-height: 1;
+    transform: translateY(-1.05rem);
+  }
+}
+
+@mixin lit-route($color) {
+  border-color: $color;
+}
+
+// The route to the page being viewed: its department's trunk, every tab
+// passed on the way, and the stub.
+.site-map-branch.is-current {
+  .site-map-head,
+  li.is-current::before,
+  li:has(~ li.is-current)::before,
+  li:has(~ li.is-current)::after {
+    @include lit-route(#fff);
+  }
+
+  // Tabs passed on the way: only the trunk is lit, not their stubs.
+  li:has(~ li.is-current)::before {
+    border-bottom-color: var(--trace-off);
+  }
+
+  .site-map-head,
+  li.is-current a {
+    color: #fff;
+  }
+}
+
+// The route to whatever is pointed at. Last, so it wins over the one above.
+.site-map-branch:hover .site-map-head,
+.site-map-branch:focus-within .site-map-head,
+.site-map-branch li:hover::before,
+.site-map-branch li:focus-within::before,
+.site-map-branch li:has(~ li:hover)::before,
+.site-map-branch li:has(~ li:hover)::after,
+.site-map-branch li:has(~ li:focus-within)::before,
+.site-map-branch li:has(~ li:focus-within)::after {
+  @include lit-route(var(--accent-text));
+}
+
+.site-map-branch li:has(~ li:hover)::before,
+.site-map-branch li:has(~ li:focus-within)::before {
+  border-bottom-color: var(--trace-off);
+}
+
+@media (max-width: 991.98px) {
+  .site-map-branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.75rem;
+    padding: 1.5rem 0 2rem;
+  }
+
+  .site-map-head {
+    font-size: clamp(1rem, 4.4vw, 1.35rem);
+  }
+
+  .site-map-branch li {
+    padding-top: 0.45rem; // finger sized
+    padding-bottom: 0.45rem;
+  }
+
+  // The department being viewed comes first, across the full width.
+  .site-map-branch.is-current {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+}

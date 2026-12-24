@@ -1,0 +1,56 @@
+{%- comment -%}
+A department's releases as a row of square covers to flip through, newest
+first, with the middle one's title, a player and a shuffle under it. Expects
+`flow_releases`, oldest first. Behavior: assets/js/deck.js. Styles:
+_sass/_deck.scss.
+
+The player comes from the release's own `soundcloud` or `youtube` (see
+_layouts/release.html) and is only loaded when Play is pressed.
+{%- endcomment -%}
+{%- assign flow_newest = flow_releases | reverse -%}
+{%- assign flow_first = flow_newest | first -%}
+<section class="deck deck-covers band bleed" data-deck data-deck-wrap aria-label="Releases">
+    <ul class="deck-track" tabindex="0">
+        {%- for release in flow_newest %}
+        {%- capture flow_player -%}
+            {%- if release.soundcloud -%}https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/{{ release.soundcloud }}&color=%237c4f9b&auto_play=true&hide_related=true&show_comments=false&show_teaser=false&visual=false
+            {%- elsif release.youtube -%}https://www.youtube.com/embed/{{ release.youtube }}?autoplay=1&rel=0{% if release.youtube_playlist %}&list={{ release.youtube_playlist }}{% endif %}
+            {%- endif -%}
+        {%- endcapture %}
+        <li class="deck-slide{% if forloop.first %} is-current{% endif %}" data-title="{{ release.name | escape }}" data-date="{{ release.released | date_to_long_string }}" data-player="{{ flow_player | escape }}">
+            <a href="{{ release.url | relative_url }}"><img src="{{ release.image | thumb: 960 }}" alt="{{ release.name | escape }}"{% if forloop.index > 4 %} loading="lazy"{% endif %}></a>
+        </li>
+        {%- endfor %}
+    </ul>
+    <div class="deck-now" data-deck-now>
+        <h2 class="deck-title" aria-live="polite"><a href="{{ flow_first.url | relative_url }}">{{ flow_first.name }}</a></h2>
+        <p class="deck-date">{{ flow_first.released | date_to_long_string }}</p>
+    </div>
+    <div class="deck-controls">
+        <button class="deck-step" type="button" data-deck-step="-1" aria-label="Newer release"></button>
+        <button class="deck-play" type="button" data-deck-play>Play</button>
+        <button class="deck-shuffle" type="button" data-deck-shuffle>Shuffle</button>
+        <button class="deck-step is-next" type="button" data-deck-step="1" aria-label="Older release"></button>
+    </div>
+    <div class="deck-player" hidden></div>
+    {%- if flow_newest.size > 7 %}
+    {%- comment -%} The arrow keys do the same job in the row above, so the ticks stay out of the Tab order. {%- endcomment %}
+    <div class="deck-dial{% if flow_newest.size < 30 %} is-sparse{% endif %}" aria-hidden="true">
+        <div class="deck-dial-ticks" data-deck-thumbs data-deck-dial>
+            {%- assign dial_year = "" -%}
+            {%- assign since_label = 9 -%}
+            {%- for release in flow_newest %}
+            {%- assign tick_year = release.released | date: "%Y" -%}
+            {%- assign since_label = since_label | plus: 1 %}
+            <a href="{{ release.url | relative_url }}" tabindex="-1" title="{{ release.name | escape }}"
+               {%- if tick_year != dial_year %} class="is-year"{% endif %}>
+               {%- if tick_year != dial_year %}{% if since_label > 2 or flow_newest.size < 30 %}<span>{{ tick_year }}</span>{% assign since_label = 0 %}{% endif %}{% endif -%}
+            </a>
+            {%- assign dial_year = tick_year -%}
+            {%- endfor %}
+        </div>
+        <span class="deck-dial-needle"></span>
+        <span class="deck-count" data-deck-count></span>
+    </div>
+    {%- endif %}
+</section>

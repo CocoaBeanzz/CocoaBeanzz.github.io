@@ -14,7 +14,10 @@
 #   - A page with `external_url` links there instead of to itself.
 #
 # Result, read by the include as site.data.navigation[<department id>]:
-#   [{ "title" => "Blog", "url" => "/dev/blog/", "external" => false }, ...]
+#   [{ "title" => "Blog", "url" => "/dev/blog/", "external" => false, "count" => 22 }, ...]
+#
+# `count` is how many entries a blog, project, release or show listing holds. Other
+# tabs have none. The site map prints it.
 module Jekyll
   class NavigationGenerator < Generator
     safe true
@@ -44,10 +47,31 @@ module Jekyll
         tabs.sort_by! { |tab| [tab["weight"], tab["title"].to_s] }
       end
 
+      tabs_by_section.each { |section, tabs| add_counts(site, section, tabs) }
       site.data["navigation"] = tabs_by_section
     end
 
     private
+
+    # Same picks as the listings: _includes/blog/index.html for posts,
+    # _includes/projects/features.html for projects and releases.
+    def add_counts(site, section, tabs)
+      here = ->(doc) { (doc.data["sections"] || []).include?(section) }
+      projects = site.collections["projects"].docs.select { |doc| here.(doc) && !doc.data["unlisted"] }
+      releases, others = projects.partition { |doc| doc.data["layout"] == "release" }
+      shows, articles = site.posts.docs.select(&here).partition { |doc| (doc.data["tags"] || []).include?("Shows") }
+      own_releases_tab = tabs.any? { |tab| tab["url"].end_with?("/releases/") }
+
+      tabs.each do |tab|
+        tab["count"] =
+          case tab["url"]
+          when "/#{section}/blog/" then articles.size
+          when "/#{section}/shows/" then shows.size
+          when "/#{section}/releases/" then releases.size
+          when "/#{section}/projects/" then own_releases_tab ? others.size : projects.size
+          end
+      end
+    end
 
     def excluded?(path, exclusions)
       exclusions.any? do |entry|

@@ -17,15 +17,5 @@ $dark-900: #17191a;
   .gist {
     filter: invert(90%) hue-rotate(180deg);
   }
-
-  // Tables
-  table:not(.highlight) {
-    td {
-      border-color: $dark-600;
-    }
-
-    tr:nth-child(even) {
-      background-color: $dark;
-    }
-  }
 }
+

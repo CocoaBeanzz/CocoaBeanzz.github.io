@@ -9,23 +9,28 @@ this file (same pattern as carousel_images and list_items):
     {% capture hero_intro %} ...HTML... {% endcapture %}
     {% include landing/hero.html %}
 
-A <b> at the start of the intro is set large as the headline.
+A <b> at the start of the intro is set large as the headline. An intro with no
+HTML in it is a headline as a whole.
 
 A department with several hero images (a list under `hero` in
 _data/sections.yml) gets a slideshow: every few seconds the next image
-slides in from the right (assets/js/site.js). The first one shows straight
-away and the rest load lazily.
+fades in (assets/js/site.js). The first one shows straight
+away and the rest load lazily. A photo with a depth map drifts with
+parallax (scripts/make_depth.py makes one). A picture without one is taken as
+flat and pans slowly from side to side.
 {%- endcomment -%}
 {%- assign section = site.data.sections | where: "id", page.section | first -%}
 <header class="hero bleed">
     {%- comment -%} The landing's only heading. Hidden because the navbar already names the department. {%- endcomment %}
     <h1 class="sr-only">{{ section.title }}</h1>
-    <div class="hero-frame{% if section.heroes.size > 1 %} hero-slides{% endif %}" data-slideshow data-slideshow-interval="3000">
+    <div class="hero-frame{% if section.heroes.size > 1 %} hero-slides{% endif %}" data-slideshow data-slideshow-interval="8000">
         {%- for hero in section.heroes %}
-        <img class="hero-image{% if forloop.first %} is-showing{% endif %}" src="{{ hero.image | relative_url }}" alt="" style="object-position: {{ hero.position }};"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        {%- assign hero_depth = hero.image | depth %}
+        <img class="hero-image{% if forloop.first %} is-showing{% endif %}{% unless hero_depth %} is-flat{% endunless %}" src="{{ hero.image | thumb: 1920 | relative_url }}" srcset="{{ hero.image | thumb: 1200 | relative_url }} 1200w, {{ hero.image | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""{% if hero_depth %} data-depth="{{ hero_depth | relative_url }}"{% endif %} style="object-position: {{ hero.position }};"{% unless forloop.first %} loading="lazy"{% endunless %}>
         {%- endfor %}
     </div>
+    <script type="module" src="{{ '/assets/js/banner-depth.js' | relative_url }}"></script>
     {%- if hero_intro -%}
-    <div class="hero-intro">{{ hero_intro }}</div>
+    <div class="hero-intro{% unless hero_intro contains '<' %} is-headline{% endunless %}">{{ hero_intro }}</div>
     {%- endif -%}
 </header>

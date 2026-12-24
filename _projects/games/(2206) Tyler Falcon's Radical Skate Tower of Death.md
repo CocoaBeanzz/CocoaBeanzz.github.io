@@ -6,28 +6,11 @@ tags: [Video Game]
 image: https://i1.sndcdn.com/artworks-HHCMstr4iKQHSyzz-7uEWAg-t500x500.jpg
 description: Retrofuturistic skateboarding precision platformer.
 also_in: [cocoabeanz]
+genre: Platformer, Speedrunning, Arcade
+cover: "https://i1.sndcdn.com/artworks-HHCMstr4iKQHSyzz-7uEWAg-t500x500.jpg"
 ---
 
-<div class="project-header" markdown="1">
-# Tyler Falcon's Radical Skate Tower of Death
-(Platformer, Speedrunning, Arcade)
-</div>
-
-{% capture list_items %}
-Videos
-Soundtrack
-Gallery
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="https://i1.sndcdn.com/artworks-HHCMstr4iKQHSyzz-7uEWAg-t500x500.jpg" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 Become the raddest skater in all the land, by conquering Tyler Falcon's ultimate challenge! Flipkick your way through multiple levels in this side-scrolling platformer.
-</div>
-</div>
 
 ## Videos
 {% include elements/video.html id="dCYJHapo2KU" %}

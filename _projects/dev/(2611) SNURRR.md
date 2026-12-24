@@ -6,12 +6,10 @@ tools: [C++, iPlug2, DSP, VST3]
 tags: [Audio, Instrument, Tool]
 image: /docs/assets/images/projects/SNURRR/SNURRR_Main.png
 description: Percussion instrument that can reimagine the spectral profile of anything.
+cover: /docs/assets/images/projects/SNURRR/SNURRR_Main.png
 ---
 
-<div class="project-header" markdown="1">
-<img src="/docs/assets/images/projects/SNURRR/SNURRR_Main.png" width="100%" alt="SNURRR main interface">
 SNURRR is a drum and percussion sound design instrument built around a simple idea. Freeze the tone of a sound, then rebuild the hit around it. A sample can become a sustained spectral texture, a playable additive voice, one layer in a hybrid drum, or the starting point for something unrecognizable.
-</div>
 
 {% capture list_items %}
 Overview

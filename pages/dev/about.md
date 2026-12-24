@@ -18,12 +18,12 @@ is content: the layout and styling come from the includes in
 _includes/about/ and from _sass/_about.scss.
 {%- endcomment -%}
 
-<div class="about-intro">
+<div class="about-intro bleed">
 <div class="about-portrait">
 {% comment %} One image per line. With more than one, they fade from one to the next. {% endcomment %}
 {% capture portrait_images %}
-/docs/assets/images/site/headshots/headshot-1.jpg
 /docs/assets/images/site/headshots/headshot-2.jpg
+/docs/assets/images/site/headshots/headshot-1.jpg
 /docs/assets/images/site/headshots/headshot-3.jpg
 /docs/assets/images/site/headshots/headshot-4.jpg
 /docs/assets/images/site/headshots/headshot-5.jpg

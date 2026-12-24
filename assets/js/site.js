@@ -64,6 +64,7 @@
     if (!lightbox) buildLightbox();
     lightboxSources = sources;
     lightboxIndex = index;
+    lightbox.classList.toggle("is-single", sources.length === 1); // no arrows, no count
     showLightboxImage();
     lightbox.showModal();
   }
@@ -74,6 +75,17 @@
   // Clicking an image opens it in the lightbox. Without this script the strip
   // still scrolls and each image is a plain link to its full-size file.
   // -------------------------------------------------------------------------
+
+  // Pictures in an article (_plugins/article.rb) open the same way. Those side
+  // by side in a row can be stepped through.
+  function initPictureLink(link) {
+    var row = link.closest(".picture-row");
+    var links = row ? Array.prototype.slice.call(row.querySelectorAll(".picture-link")) : [link];
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      openLightbox(links.map(function (other) { return other.getAttribute("href"); }), links.indexOf(link));
+    });
+  }
 
   function initGallery(gallery) {
     var track = gallery.querySelector(".gallery-track");
@@ -124,11 +136,12 @@
     // The markup uses the thumbnail size every video has. Swap in the HD one
     // when it exists. For videos without it YouTube answers with a tiny gray
     // placeholder instead of an error, hence the width check.
+    // A poster of our own (.is-whole) stays.
     var hdThumbnail = new Image();
     hdThumbnail.onload = function () {
       if (hdThumbnail.naturalWidth > 320) thumbnail.src = hdThumbnail.src;
     };
-    hdThumbnail.src = "https://i.ytimg.com/vi/" + videoId + "/maxresdefault.jpg";
+    if (!thumbnail.classList.contains("is-whole")) hdThumbnail.src = "https://i.ytimg.com/vi/" + videoId + "/maxresdefault.jpg";
 
     poster.addEventListener("click", function () {
       var player = document.createElement("iframe");
@@ -141,13 +154,22 @@
     });
   }
 
+  // A Play button elsewhere on the page: data-video-play is the id of a hidden
+  // box with a video in it, which opens and starts.
+  function initVideoPlay(button) {
+    button.addEventListener("click", function () {
+      var box = document.getElementById(button.getAttribute("data-video-play"));
+      var poster = box.querySelector(".video-poster");
+      box.hidden = false;
+      if (poster) poster.click();
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }
+
   // -------------------------------------------------------------------------
   // Slideshows: several images stacked in one frame, shown one at a time.
-  // Used by the About portrait (a fade) and the department landing hero (a
-  // slide). This script only moves two marks along on a timer:
-  //   is-showing   the image on screen
-  //   is-leaving   the one that was on screen just before
-  // What the change looks like is up to each frame's CSS. With one image, or
+  // Used by the About portrait and the department landing hero. This
+  // script only moves the is-showing mark along on a timer. The fade is CSS. With one image, or
   // for visitors who ask their system for reduced motion, the first image
   // simply stays.
   //
@@ -155,35 +177,59 @@
   // milliseconds, or the default below.
   // -------------------------------------------------------------------------
 
-  var SLIDESHOW_INTERVAL_MS = 4500;
+  var SLIDESHOW_INTERVAL_MS = 7000;
 
+  // A hero also gets a bar with one segment per photo. The segment of the
+  // photo on show fills up over its time, and pressing one goes to its photo.
+  // With reduced motion nothing changes by itself, but the segments still work.
   function initSlideshow(frame) {
-    var photos = frame.querySelectorAll("img");
-    var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (photos.length < 2 || prefersReducedMotion) return;
+    var photos = Array.prototype.slice.call(frame.querySelectorAll("img"));
+    if (photos.length < 2) return;
 
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var interval = parseInt(frame.getAttribute("data-slideshow-interval"), 10) || SLIDESHOW_INTERVAL_MS;
+    var hero = frame.closest(".hero");
+    var segments = [];
     var current = 0;
-    var leaving = null; // index of the image still carrying is-leaving
+    var timer = null;
 
-    window.setInterval(function () {
-      var next = (current + 1) % photos.length;
-      // Later images are lazy-loaded. Asking for the next one now means it is
+    function show(next) {
+      // Later images are lazy-loaded. Asking for the one after now means it is
       // ready by the time it comes on screen.
       photos[next].loading = "eager";
-
-      if (leaving !== null) photos[leaving].classList.remove("is-leaving");
+      photos[(next + 1) % photos.length].loading = "eager";
       photos[current].classList.remove("is-showing");
-      photos[current].classList.add("is-leaving");
-      photos[next].classList.remove("is-leaving");
       photos[next].classList.add("is-showing");
-
-      leaving = current;
+      segments.forEach(function (segment, index) {
+        if (index === next) segment.setAttribute("aria-current", "true");
+        else segment.removeAttribute("aria-current");
+      });
       current = next;
-    }, interval);
+      if (still) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { show((current + 1) % photos.length); }, interval);
+    }
+
+    if (hero) {
+      var bar = document.createElement("div");
+      bar.className = "hero-segments";
+      bar.style.setProperty("--time", interval + "ms");
+      segments = photos.map(function (photo, index) {
+        var segment = document.createElement("button");
+        segment.type = "button";
+        segment.setAttribute("aria-label", "Photo " + (index + 1) + " of " + photos.length);
+        segment.addEventListener("click", function () { show(index); });
+        bar.appendChild(segment);
+        return segment;
+      });
+      hero.appendChild(bar);
+    }
+    show(0);
   }
 
+  Array.prototype.forEach.call(document.querySelectorAll("[data-video-play]"), initVideoPlay);
   Array.prototype.forEach.call(document.querySelectorAll("[data-slideshow]"), initSlideshow);
   Array.prototype.forEach.call(document.querySelectorAll("[data-gallery]"), initGallery);
+  Array.prototype.forEach.call(document.querySelectorAll(".picture-link"), initPictureLink);
   Array.prototype.forEach.call(document.querySelectorAll(".video[data-video-id]"), initVideo);
 })();

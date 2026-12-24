@@ -12,6 +12,23 @@ platforms: Windows and Mac (Apple silicon) # always "Mac (Apple silicon)", never
 price_full: "$79"
 price_launch: "$49"             # shown with the full price struck out; remove after launch
 buy_url: "https://kaudio.gumroad.com/l/kouncil"
+free_url: /kouncil/download/
+free_name: Kouncil Lite
+# What the Tools landing says about it (_includes/projects/product-shelf.html).
+# Taken from the sections below, so change both.
+claims:
+  - title: Point at a problem and hear it.
+    text: Find the harsh frequency by ear, read the number, put your EQ cut there. A/B against your reference, level-matched so louder doesn't win.
+    image: /docs/assets/images/projects/kouncil/product/fb_loudness.jpg
+  - title: Profiles built from the greats.
+    text: Per-metric reference ranges and an average spectrum from 3,020 acclaimed masters. Best Match names the closest genre by tonal fit.
+    image: /docs/assets/images/projects/kouncil/product/dlg_profiles.jpg
+  - title: See and hear what streams.
+    text: Eight real encode and decode paths, Bluetooth chains included. True-peak overshoot, transient fidelity, stereo collapse and pre-echo per codec, and you can listen to each.
+    image: /docs/assets/images/projects/kouncil/product/fb_codec.jpg
+  - title: Glue an album together.
+    text: Load the whole EP. Spot the track that jumps out, drag the order around, and audition every transition straight from the sequence chart.
+    image: /docs/assets/images/projects/kouncil/product/fb_compare.jpg
 ---
 {%- assign img = '/docs/assets/images/projects/kouncil/product/' | relative_url -%}
 {%- comment -%}
@@ -224,7 +241,7 @@ assets/js/product.js):
 <section class="kp-human kp-bleed" data-bg="human" data-dim="0.75">
   <div class="kp-human-inner kp-col kp-reveal">
     <figure class="kp-human-photo">
-      <img src="{{ img }}creator_2.jpg" alt="K Presto, who made Kouncil, leaning in front of a mixing console" loading="lazy">
+      <img src="{{ img | append: 'creator_2.jpg' | thumb: 1200 }}" alt="K Presto, who made Kouncil, leaning in front of a mixing console" loading="lazy">
       <figcaption class="kp-human-note">hi! I made this
         <svg viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M110 6 C 96 40, 60 58, 14 60 M14 60 l 14 -10 M14 60 l 15 7"/></svg>
       </figcaption>
@@ -244,7 +261,7 @@ assets/js/product.js):
     </div>
     <dl class="kp-human-list">
       <div><dt><p class="kp-human-sign"><span>Designed and built by</span><img src="{{ img }}signature_k.png" alt="K Presto's signature" loading="lazy" width="80%"></p></dd></div>
-      <div><dd><p class="kp-human-sign"><span>Character design and illustration by</span><img src="{{ img }}signature_uneasylex.png" alt="UneasyLex's signature" loading="lazy" width="80%"></p></dd></div>
+      <div><dd><p class="kp-human-sign"><span>Character design and illustration by</span><img src="{{ img | append: 'signature_uneasylex.png' | thumb: 960 }}" alt="UneasyLex's signature" loading="lazy" width="80%"></p></dd></div>
     </dl>
     {% include product/says.html voice="robot" always="true" text="I'm the only robot here. I'm drawn by hand, and I read from a script." %}
   </div>

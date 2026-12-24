@@ -1,0 +1,64 @@
+{%- comment -%}
+Top of a project page, from its front matter. Used by _layouts/page.html
+for every project that does not open with a .project-header of its own, and
+by elements/project.html when a post shows the project.
+
+    name: "F.I.S.H"
+    full_name: "F.I.S.H. - Fernando's Italian Slice House"   # optional, a longer title for the page
+    logo: /docs/assets/.../logo.png                        # optional, in place of the title
+    genre: Comedy, Physics, Arcade
+    cover: /docs/assets/.../title.png                      # the picture. Left out, `image` is used
+    links:                                                 # buttons
+      - { label: "Free on itch.io", url: "https://..." }
+    steam: 2865360                                         # app id, shows the store widget
+
+Pass embed="true" inside a post, which has its own title and cover.
+{%- endcomment -%}
+{%- assign top = include.project -%}
+{%- assign top_cover = top.cover | default: top.image -%}
+{%- unless include.embed %}
+{%- if top.banner %}
+{%- assign banner_depth = top.banner | depth %}
+<header class="hero bleed project-hero project-top">
+  <div class="hero-frame" id="page-picture"><img class="hero-image is-showing"{% if banner_depth %} data-depth="{{ banner_depth | relative_url }}"{% endif %} src="{{ top.banner | thumb: 1920 }}" srcset="{{ top.banner | thumb: 1200 }} 1200w, {{ top.banner | thumb: 1920 }} 1920w" sizes="100vw" alt=""></div>
+  <script type="module" src="{{ '/assets/js/banner-depth.js' | relative_url }}"></script>
+  <div class="hero-intro"><div>
+{%- else %}
+<header class="post-header project-top{% if top_cover %} has-cover{% endif %}">
+  {%- if top_cover %}
+  <div class="post-picture" id="page-picture"><img src="{{ top_cover | thumb: 960 }}" alt=""></div>
+  {%- endif %}
+  <div class="post-heading">
+{%- endif %}
+    {%- if top.logo %}
+    <h1 class="project-logo"><img src="{{ top.logo | thumb: 960 }}" alt="{{ top.name | escape }}"></h1>
+    {%- else %}
+    {%- assign top_title = top.full_name | default: top.name %}
+    <h1 class="post-title{% if top_title.size > 27 %} is-long{% endif %}"><span>{{ top_title }}</span></h1>
+    {%- endif %}
+    {%- if top.genre %}
+    <p class="project-genre">{{ top.genre }}</p>
+    {%- endif %}
+    {% include projects/spec.html %}
+{%- else %}
+<div class="project-top is-embed">
+    {%- if top.genre %}
+    <p class="project-genre">{{ top.genre }}</p>
+    {%- endif %}
+{%- endunless %}
+    {%- if top.links %}
+    <div class="link-buttons"><p>
+      {%- for link in top.links %}
+      <a href="{{ link.url }}">{{ link.label }}</a>
+      {%- endfor %}
+    </p></div>
+    {%- endif %}
+{%- unless include.embed %}
+  </div>{% if top.banner %}</div>{% endif %}
+</header>
+{%- else %}
+</div>
+{%- endunless %}
+{%- if top.steam %}
+{% include elements/steam-widget.html id=top.steam %}
+{%- endif %}

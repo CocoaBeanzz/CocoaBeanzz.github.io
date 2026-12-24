@@ -1,0 +1,24 @@
+{%- comment -%}
+One row of filter chips in a listing's filter bar. assets/js/listing.js reads
+them, and writes on each chip how many tiles it would leave.
+
+    facet     which data-<facet> of the tiles the chips are compared with
+    label     heading above the chips
+    values    array of labels to offer
+    exclude   array of labels to leave out (optional)
+    match     "all" if a tile must carry every checked label. Otherwise one of
+              them is enough.
+    quick     "true" for chips that stay in view under the search box
+Styles: _sass/_tiles.scss.
+{%- endcomment -%}
+{%- if include.values.size > 0 -%}
+<div class="filter-group{% if include.quick %} filter-quick{% endif %}" data-facet="{{ include.facet }}" data-match="{{ include.match | default: 'any' }}">
+    <div class="eyebrow">{{ include.label }}</div>
+    <div class="filter-options">
+        {%- for value in include.values %}
+        {%- if value == "" or include.exclude contains value %}{% continue %}{% endif %}
+        <label class="btn btn-sm"><input type="checkbox" value="{{ value | downcase | escape }}" autocomplete="off">{{ value }}<small>0</small></label>
+        {%- endfor %}
+    </div>
+</div>
+{%- endif -%}

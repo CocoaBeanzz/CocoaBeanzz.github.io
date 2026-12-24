@@ -1,0 +1,50 @@
+/* Written by tools/build_manual.py from the app's skins and fonts. */
+@font-face { font-family: 'Kouncil Head'; src: url('fonts/LiberationSerif-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Head'; src: url('fonts/LiberationSerif-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kouncil Body'; src: url('fonts/DINish/DINish-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Body'; src: url('fonts/DINish/DINish-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kouncil Data'; src: url('fonts/Iosevka_Term/IosevkaTerm-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Data'; src: url('fonts/Iosevka_Term/IosevkaTerm-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kouncil Speech'; src: url('fonts/KHand-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Speech Listener'; src: url('fonts/Patrick_Hand/PatrickHand-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Speech Casual'; src: url('fonts/Coming_Soon/ComingSoon-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Speech Engineer'; src: url('fonts/Architects_Daughter/ArchitectsDaughter-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Kouncil Speech Robot'; src: url('fonts/Share_Tech/ShareTech-Regular.ttf'); font-weight: 400; }
+:root {
+  /* Kouncil */
+  --bg: #0e0e0e;
+  --panel: #161618;
+  --rule: #424242;
+  --text: #f2f2f2;
+  --muted: #ad9ed3;
+  --accent: #f1ca87;
+  --warn: #ea8b4d;
+  --char-listener: #e39c62;
+  --char-casual: #f1ca87;
+  --char-engineer: #5fc27a;
+  --char-robot: #a988df;
+  --head: 'Kouncil Head', serif;
+  --body: 'Kouncil Body', sans-serif;
+  --data: 'Kouncil Data', monospace;
+  --speech: 'Kouncil Speech', sans-serif;
+  --speech-listener: 'Kouncil Speech Listener', sans-serif;
+  --speech-casual: 'Kouncil Speech Casual', sans-serif;
+  --speech-engineer: 'Kouncil Speech Engineer', sans-serif;
+  --speech-robot: 'Kouncil Speech Robot', sans-serif;
+}
+@media print {
+:root {
+  /* High Contrast Light */
+  --bg: #ffffff;
+  --panel: #efefef;
+  --rule: #8c8c8c;
+  --text: #000000;
+  --muted: #4a4a4a;
+  --accent: #0050b3;
+  --warn: #a34700;
+  --char-listener: #b0006e;
+  --char-casual: #0050b3;
+  --char-engineer: #006b4f;
+  --char-robot: #8a5a00;
+}
+}

@@ -2,6 +2,7 @@
 math: true
 title: "Kouncil: Algorithm Reference"
 date: 2026-10-15
+updated: 2026-11-26
 tags: [Audio Programming, Tech, DSP, Python, Tech Overview]
 project: "Kouncil"
 description: "Every analysis algorithm in Kouncil, the mastering analyzer: loudness, dynamics, spectral, perceptual, stereo, codec simulation and render QC."

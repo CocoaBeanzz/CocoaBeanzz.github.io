@@ -1,0 +1,22 @@
+---
+title: "Title"
+date: 2026-01-31
+tags: [Tech, Audio Programming]
+project: "Project Name"        # optional, the project's `name`
+description: "One sentence for tiles and link previews."
+image: /docs/assets/images/projects/name/cover.png
+color: primary                 # optional, the corner's color: primary, info, success, warning, danger
+also_in: [dev]                 # optional, further departments that list it
+---
+
+Opening paragraph.
+
+## First Section
+
+Text.
+
+![What it shows](/docs/assets/images/projects/name/figure.png "Caption")
+
+## Second Section
+
+https://youtu.be/VIDEO_ID

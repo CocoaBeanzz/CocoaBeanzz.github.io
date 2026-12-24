@@ -40,7 +40,7 @@ Add labels here to hide them from filter options.
 Example:
 {%- assign excluded_project_roles = 'Vocals|DJ|Bass' | split: '|' -%}
 {%- endcomment -%}
-{%- assign excluded_project_tags = '' | split: '|' -%}
+{%- assign excluded_project_tags = 'Highlight' | split: '|' -%}
 {%- assign excluded_project_roles = 'Vocals|DJ|Bass' | split: '|' -%}
 {%- assign excluded_project_tools = '' | split: '|' -%}
 
@@ -65,236 +65,59 @@ Example:
 {%- assign project_tools_all = project_tools_all | split:'|' | uniq | sort -%}
 {%- assign project_roles_all = project_roles_all | split:'|' | uniq | sort -%}
 
-<div class="filter-bar" id="projects-filter-root">
+{%- comment -%} What the summary line and the search box call one item. {%- endcomment -%}
+{%- assign listing_noun = "project" -%}
+{%- if page.title == "Releases" -%}{%- assign listing_noun = "release" -%}{%- endif -%}
+{%- comment -%} A storefront department has no Roles or Tools filters (see hide_role_and_tools in _data/sections.yml). {%- endcomment -%}
+{%- assign listing_section = site.data.sections | where: "id", page.section | first -%}
+
+{%- comment -%}
+A handful of projects is quicker to look at than to search, so six or fewer get
+no bar. Everything the bar does is in assets/js/listing.js.
+{%- endcomment -%}
+{%- if section_projects.size > 6 %}
+<div class="filter-bar" data-listing="projects-grid" data-noun="{{ listing_noun }}">
     <div class="input-group">
-        <input id="project-search-input" type="text" class="form-control search-box" placeholder="Search projects...">
-        <div class="input-group-append">
-            <span class="input-group-text border border-primary bg-primary text-white">
-                <i class="fas fa-search"></i>
-            </span>
-        </div>
-        <div class="input-group-append ml-1">
-            <button class="btn btn-outline-primary" type="button" id="toggle-project-filters" aria-expanded="false" aria-controls="project-filter-panel">
-                <i class="fas fa-filter"></i>
-                Filter labels
-            </button>
-        </div>
-        <div class="input-group-append ml-1">
-            <button class="btn btn-outline-secondary" type="button" id="clear-project-filters" style="display: none;">Clear</button>
-        </div>
+        <input type="text" class="form-control search-box" placeholder="Search {{ listing_noun }}s..." aria-label="Search {{ listing_noun }}s">
+        <button class="btn btn-outline-primary" type="button" data-listing-toggle aria-expanded="false" aria-controls="project-filter-panel">Filter</button>
+        <button class="btn btn-outline-secondary" type="button" data-listing-clear hidden>Clear</button>
     </div>
 
-    <div id="project-filter-panel" class="filter-panel" style="display: none;">
-        <div class="filter-group">
-            <div class="eyebrow">Tags</div>
-            <div class="filter-options">
-                {% assign has_filterable_tags = false %}
-                {% for tag in project_tags %}
-                    {% unless tag == 'Highlight' or excluded_project_tags contains tag %}
-                        {% assign has_filterable_tags = true %}
-                        <label class="btn btn-sm btn-outline-info mb-0">
-                            <input type="checkbox" class="project-tag-filter" value="{{ tag | escape }}" autocomplete="off">
-                            {{ tag }}
-                        </label>
-                    {% endunless %}
-                {% endfor %}
-                {% unless has_filterable_tags %}
-                    <span class="eyebrow">No project tags yet.</span>
-                {% endunless %}
-            </div>
-        </div>
-
-        {%- comment -%} A storefront department has no Roles or Tools filters (see hide_role_and_tools in _data/sections.yml). {%- endcomment -%}
-        {%- assign listing_section = site.data.sections | where: "id", page.section | first -%}
-        {%- unless listing_section.hide_role_and_tools %}
-        <div class="filter-group">
-            <div class="eyebrow">Roles</div>
-            <div class="filter-options">
-                {% assign has_filterable_roles = false %}
-                {% for role in project_roles_all %}
-                    {% if role != blank %}
-                    {% unless excluded_project_roles contains role %}
-                    {% assign has_filterable_roles = true %}
-                    <label class="btn btn-sm btn-outline-warning mb-0">
-                        <input type="checkbox" class="project-role-filter" value="{{ role | escape }}" autocomplete="off">
-                        {{ role }}
-                    </label>
-                    {% endunless %}
-                    {% endif %}
-                {% endfor %}
-                {% unless has_filterable_roles %}
-                    <span class="eyebrow">No project roles available.</span>
-                {% endunless %}
-            </div>
-        </div>
-
-        <div class="filter-group">
-            <div class="eyebrow">Tools</div>
-            <div class="filter-options">
-                {% assign has_filterable_tools = false %}
-                {% for tool in project_tools_all %}
-                    {% if tool != blank %}
-                    {% unless excluded_project_tools contains tool %}
-                    {% assign has_filterable_tools = true %}
-                    <label class="btn btn-sm btn-outline-primary mb-0">
-                        <input type="checkbox" class="project-tool-filter" value="{{ tool | escape }}" autocomplete="off">
-                        {{ tool }}
-                    </label>
-                    {% endunless %}
-                    {% endif %}
-                {% endfor %}
-                {% unless has_filterable_tools %}
-                    <span class="eyebrow">No project tools available.</span>
-                {% endunless %}
-            </div>
-        </div>
-        {%- endunless %}
+    <div id="project-filter-panel" class="filter-panel" hidden>
+        {% include elements/filter-group.html facet="tags" label="Tags" values=project_tags exclude=excluded_project_tags %}
+        {% unless listing_section.hide_role_and_tools %}
+        {% include elements/filter-group.html facet="roles" label="Roles" values=project_roles_all exclude=excluded_project_roles %}
+        {% include elements/filter-group.html facet="tools" label="Tools" values=project_tools_all exclude=excluded_project_tools %}
+        {% endunless %}
     </div>
 
-    <p id="project-filter-summary" class="filter-summary">Showing all projects.</p>
+    <div class="listing-status">
+        <p class="filter-summary" role="status">{{ section_projects.size }} {{ listing_noun }}s</p>
+        {%- if page.square_tiles %}
+        <div class="listing-sort" role="group" aria-label="Sort">
+            <button type="button" data-sort="newest" aria-pressed="true">Newest</button>
+            <button type="button" data-sort="oldest" aria-pressed="false">Oldest</button>
+        </div>
+        {%- endif %}
+    </div>
 </div>
+{%- endif %}
 
-<div class="tile-grid{% if page.square_tiles %} tile-grid-square{% endif %}" id="projects-grid">
+<div class="tile-grid{% if page.square_tiles %} tile-grid-square{% endif %}{% if section_projects.size <= 6 %} tile-grid-few{% endif %}" id="projects-grid">
     {% for project in section_projects reversed %}
         {%- assign project_tags_for_filter = project.tags | join: '|' -%}
         {%- assign project_roles_for_filter = project.role | default: '' | replace: ', ', '|' | replace: ',', '|' -%}
         {%- assign project_tools_for_filter = project.tools | join: '|' -%}
         {%- assign project_search_text = project.name | append: ' ' | append: project.heading | append: ' ' | append: project.role | append: ' ' | append: project.description | append: ' ' | append: project_tags_for_filter | append: ' ' | append: project_tools_for_filter -%}
-        <div class="project-filter-item"
-             data-project-tags="{{ project_tags_for_filter | downcase | escape }}"
-             data-project-roles="{{ project_roles_for_filter | downcase | escape }}"
-             data-project-tools="{{ project_tools_for_filter | downcase | escape }}"
-             data-project-search="{{ project_search_text | downcase | escape }}">
+        <div class="listing-item"
+             data-tags="{{ project_tags_for_filter | downcase | escape }}"
+             data-roles="{{ project_roles_for_filter | downcase | escape }}"
+             data-tools="{{ project_tools_for_filter | downcase | escape }}"
+             data-search="{{ project_search_text | downcase | escape }}">
             {% include projects/project-card.html %}
         </div>
     {% endfor %}
 </div>
-
-<script>
-    (function () {
-        function initProjectFilters() {
-            var searchInput = document.getElementById('project-search-input');
-            var toggleButton = document.getElementById('toggle-project-filters');
-            var filterPanel = document.getElementById('project-filter-panel');
-            var tagInputs = Array.prototype.slice.call(document.querySelectorAll('.project-tag-filter'));
-            var roleInputs = Array.prototype.slice.call(document.querySelectorAll('.project-role-filter'));
-            var toolInputs = Array.prototype.slice.call(document.querySelectorAll('.project-tool-filter'));
-            var clearButton = document.getElementById('clear-project-filters');
-            var summary = document.getElementById('project-filter-summary');
-            var highlightedProjectsSection = document.getElementById('highlighted-projects-section');
-            var cards = Array.prototype.slice.call(document.querySelectorAll('.project-filter-item'));
-
-            if (!searchInput || !toggleButton || !filterPanel || !clearButton || !summary || !cards.length) {
-                return;
-            }
-
-            function updatePillStyles(inputs, activeClass, outlineClass, textClass) {
-                inputs.forEach(function (input) {
-                    var label = input.parentElement;
-                    if (!label) {
-                        return;
-                    }
-
-                    label.classList.toggle('active', input.checked);
-                    label.classList.toggle(activeClass, input.checked);
-                    label.classList.toggle(textClass, input.checked);
-                    label.classList.toggle(outlineClass, !input.checked);
-                });
-            }
-
-            function updateHighlightedProjectsVisibility(hasActiveFilters) {
-                if (!highlightedProjectsSection) {
-                    return;
-                }
-
-                highlightedProjectsSection.style.display = hasActiveFilters ? 'none' : '';
-            }
-
-            function applyFilters() {
-                var searchTerm = searchInput.value.trim().toLowerCase();
-                var selectedTags = tagInputs
-                    .filter(function (input) { return input.checked; })
-                    .map(function (input) { return input.value.toLowerCase(); });
-                var selectedRoles = roleInputs
-                    .filter(function (input) { return input.checked; })
-                    .map(function (input) { return input.value.toLowerCase(); });
-                var selectedTools = toolInputs
-                    .filter(function (input) { return input.checked; })
-                    .map(function (input) { return input.value.toLowerCase(); });
-                var hasFilters = Boolean(searchTerm || selectedTags.length || selectedRoles.length || selectedTools.length);
-                var visibleCount = 0;
-
-                cards.forEach(function (card) {
-                    var cardTags = (card.getAttribute('data-project-tags') || '').split('|').filter(Boolean);
-                    var cardRoles = (card.getAttribute('data-project-roles') || '').split('|').filter(Boolean);
-                    var cardTools = (card.getAttribute('data-project-tools') || '').split('|').filter(Boolean);
-                    var searchableText = (card.getAttribute('data-project-search') || '').toLowerCase();
-                    var matchesSearch = !searchTerm || searchableText.indexOf(searchTerm) !== -1;
-                    var matchesTags = !selectedTags.length || selectedTags.some(function (tag) {
-                        return cardTags.indexOf(tag) !== -1;
-                    });
-                    var matchesRoles = !selectedRoles.length || selectedRoles.some(function (role) {
-                        return cardRoles.indexOf(role) !== -1;
-                    });
-                    var matchesTools = !selectedTools.length || selectedTools.some(function (tool) {
-                        return cardTools.indexOf(tool) !== -1;
-                    });
-                    var isVisible = matchesSearch && matchesTags && matchesRoles && matchesTools;
-
-                    card.style.display = isVisible ? '' : 'none';
-                    if (isVisible) {
-                        visibleCount += 1;
-                    }
-                });
-
-                updatePillStyles(tagInputs, 'btn-info', 'btn-outline-info', 'text-white');
-                updatePillStyles(roleInputs, 'btn-warning', 'btn-outline-warning', 'text-dark');
-                updatePillStyles(toolInputs, 'btn-primary', 'btn-outline-primary', 'text-white');
-
-                if (!hasFilters) {
-                    summary.textContent = 'Showing all ' + cards.length + ' projects.';
-                    clearButton.style.display = 'none';
-                } else {
-                    summary.textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' projects matching filters.';
-                    clearButton.style.display = '';
-                }
-
-                updateHighlightedProjectsVisibility(hasFilters);
-            }
-
-            toggleButton.addEventListener('click', function () {
-                var isHidden = filterPanel.style.display === 'none';
-                filterPanel.style.display = isHidden ? 'block' : 'none';
-                toggleButton.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-            });
-
-            clearButton.addEventListener('click', function () {
-                searchInput.value = '';
-                tagInputs.forEach(function (input) { input.checked = false; });
-                roleInputs.forEach(function (input) { input.checked = false; });
-                toolInputs.forEach(function (input) { input.checked = false; });
-                applyFilters();
-            });
-
-            searchInput.addEventListener('input', applyFilters);
-
-            tagInputs.forEach(function (input) {
-                input.addEventListener('change', applyFilters);
-            });
-            roleInputs.forEach(function (input) {
-                input.addEventListener('change', applyFilters);
-            });
-            toolInputs.forEach(function (input) {
-                input.addEventListener('change', applyFilters);
-            });
-
-            applyFilters();
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initProjectFilters);
-        } else {
-            initProjectFilters();
-        }
-    })();
-</script>
+{%- if section_projects.size > 6 %}
+<script src="{{ '/assets/js/listing.js' | relative_url }}" defer></script>
+{%- endif %}

@@ -1,0 +1,14 @@
+{%- comment -%}
+A project page's data plate: its date (from the "(YYMM)" in the file
+name), the role and the tools. A storefront
+department leaves out role and tools (see hide_role_and_tools in
+_data/sections.yml), and its plate then has nothing to say.
+{%- endcomment -%}
+{%- assign spec_section = site.data.sections | where: "id", page.section | first -%}
+{%- unless spec_section.hide_role_and_tools -%}
+<p class="project-spec">
+  <b>{{ page.made }}</b>
+  {%- if page.role %}<span>{{ page.role }}</span>{% endif -%}
+  {%- if page.tools %}<span>{{ page.tools | join: " / " }}</span>{% endif -%}
+</p>
+{%- endunless -%}

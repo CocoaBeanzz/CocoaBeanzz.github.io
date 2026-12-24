@@ -19,7 +19,7 @@ from markdown, where indented HTML would be read as a code block.
 {%- assign portrait_src = portrait_image | strip -%}
 {%- if portrait_src != "" %}
 {%- comment -%} Only the first photo is described, with the department's `name` (K Preston on Dev, K Presto on music). The rest are the same person, so repeating it would just be noise. {%- endcomment %}
-<img src="{{ portrait_src }}" alt="{% if forloop.first %}{{ portrait_section.name | default: site.author.name }}{% endif %}"{% if forloop.first %} class="is-showing"{% else %} loading="lazy"{% endif %}>
+<img src="{{ portrait_src | thumb: 960 }}" alt="{% if forloop.first %}{{ portrait_section.name | default: site.author.name }}{% endif %}"{% if forloop.first %} class="is-showing"{% else %} loading="lazy"{% endif %}>
 {%- endif -%}
 {%- endfor %}
 </div>

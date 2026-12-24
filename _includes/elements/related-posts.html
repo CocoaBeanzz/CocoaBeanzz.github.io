@@ -3,7 +3,7 @@ Up to four posts sharing tags with this page (chosen by
 _plugins/related_posts.rb). Renders nothing when there are none.
 {%- endcomment -%}
 {%- if page.related_posts.size > 0 -%}
-<section class="band">
+<section class="band" id="related-posts">
     <h2 class="section-heading">Related Posts</h2>
     <div class="tile-grid tile-grid-square tile-grid-row">
         {% for post in page.related_posts limit: 4 %}

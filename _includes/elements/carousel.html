@@ -19,7 +19,7 @@ Older pages also assign `height` before the include. It is no longer used.
 {%- for gallery_image in gallery_images -%}
 {%- assign gallery_src = gallery_image | strip -%}
 {%- if gallery_src != "" %}
-<a class="gallery-item" href="{{ gallery_src }}"><img src="{{ gallery_src }}" alt="" loading="lazy"></a>
+<a class="gallery-item" href="{{ gallery_src }}" aria-label="Image {{ forloop.index }}"><img src="{{ gallery_src | thumb: 960 }}" alt="" loading="lazy"></a>
 {%- endif -%}
 {%- endfor %}
 </div>

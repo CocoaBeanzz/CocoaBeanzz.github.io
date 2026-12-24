@@ -1,0 +1,157 @@
+// The Tools landing (_includes/projects/product-shelf.html).
+
+.shelf {
+  margin-top: var(--band-gap);
+}
+
+.shelf-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  font-size: 1.15rem;
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+}
+
+.shelf-name {
+  margin: 0 0 1.25rem;
+  font-size: clamp(3.25rem, 10vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+
+  a {
+    color: #fff;
+    text-decoration: none !important;
+  }
+}
+
+.shelf-price {
+  color: var(--text-dim);
+
+  b,
+  s,
+  del {
+    font-family: var(--mono);
+  }
+
+  b {
+    color: #fff;
+    font-size: 2.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+}
+
+.shelf-needs {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.shelf-button {
+  @include cut-corner;
+  display: inline-block;
+  margin: 0.75rem 1.75rem 0.5rem 0;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none !important;
+
+  &:hover {
+    background-color: #fff;
+    color: #000;
+  }
+}
+
+.shelf-buy {
+  display: inline-block; // wraps to the next line whole, never mid-name
+  padding: 0.4rem 0;
+}
+
+.shelf-claims {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 4vw, 4rem);
+}
+
+.shelf-claim {
+  color: var(--text-dim);
+  text-decoration: none !important;
+
+  // Whole, since a screenshot's edges carry the app's own labels.
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  h3 {
+    margin: 1rem 0 0.4rem;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  &:hover {
+    color: var(--text);
+
+    h3 {
+      color: var(--accent-text);
+    }
+  }
+}
+
+.shelf-others {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: var(--band-gap);
+}
+
+.shelf-item {
+  color: var(--text);
+  text-decoration: none !important;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  h3 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 0.25rem;
+    color: var(--text-dim);
+  }
+
+  &:hover h3 {
+    color: var(--accent-text);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .shelf-offer,
+  .shelf-claims,
+  .shelf-others {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shelf-button {
+    padding: 0.8rem 1.1rem;
+    font-size: 1rem;
+  }
+}

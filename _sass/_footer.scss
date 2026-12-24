@@ -1,14 +1,9 @@
-// Bottom of every page (_includes/footer.html): links to the four department
-// sites, social accounts, and the credit line.
+// Bottom of every page (_includes/footer.html): links to the department sites,
+// this department's tabs, social accounts, and the credit line.
 
 // Carries the circuit artwork (.circuit-band in _base.scss).
 .site-footer {
-  border-top: 1px solid var(--line);
-
-  // Show the part of the artwork with the music staff.
-  &.circuit-band::before {
-    background-position: center 72%;
-  }
+  border-top: 1px solid var(--bus); // where the line down the page ends
 }
 
 .site-footer-inner {
@@ -22,26 +17,53 @@
   padding: clamp(3rem, 7vw, 5.5rem) 0;
 }
 
-// The family of sites. The one being viewed is marked with the accent.
+// The family of sites, in the same type as the hub's panels. The one being
+// viewed is marked with a line.
 .site-footer-family {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1rem, 4vw, 3rem);
+
+  a {
+    color: var(--text-dim);
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 5.2vw, 2.75rem); // the four fit one line of a phone
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-text);
+    }
+
+    &.active {
+      color: #fff;
+      box-shadow: 0 1px 0 #fff;
+    }
+  }
+}
+
+// The current department's tabs, as in the navbar.
+.site-footer-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
 
   a {
-    color: var(--text-dim);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 500;
     text-decoration: none;
 
     &:hover {
-      color: #fff;
+      color: var(--accent-text);
     }
 
     &.active {
       color: #fff;
-      box-shadow: 0 2px 0 var(--accent);
+      box-shadow: 0 1px 0 #fff;
     }
   }
 }

@@ -1,6 +1,5 @@
 {%- comment -%}
-One group of skills: a title and a plain list of names. Put several of these
-inside <div class="skill-groups"> and they sit in columns.
+One group of skills: a title and a plain list of names, as a row.
 
     {% include about/skills.html title="Languages" source=site.data.languages %}
 
@@ -9,7 +8,7 @@ are shown in file order, so put the strongest first.
 (`percentage` and `color` are left over from the old bar design and are ignored.)
 {%- endcomment -%}
 <section class="skill-group">
-<h3 class="eyebrow">{{ include.title }}</h3>
+<h3 class="skill-title">{{ include.title }}</h3>
 <ul class="skill-list">
 {%- for skill in include.source %}
 <li>{{ skill.name }}</li>

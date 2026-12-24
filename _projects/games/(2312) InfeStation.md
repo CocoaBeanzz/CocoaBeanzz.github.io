@@ -4,14 +4,12 @@ role: Audio Lead, Composer, Sound Designer
 tools: [C#, Unreal 5.2, Wwise, MetaSounds]
 tags: [Video Game]
 image: "/docs/assets/images/projects/infestation/edited/InfeStation_gp_10_edit_crop.png"
+banner: /docs/assets/images/projects/infestation/231203/editor/InfeStation_e_13.png
 description: Horror shooter on a derelict space station.
 also_in: [cocoabeanz, dev]
+genre: Horror, Action, FPS
+cover: "/docs/assets/images/projects/infestation/edited/InfeStation_gp_10_edit.png"
 ---
-
-<div class="project-header" markdown="1">
-# InfeStation
-(Horror, Action, FPS)
-</div>
 
 {% capture list_items %}
 Videos
@@ -21,18 +19,11 @@ Blog Posts
 {% endcapture %}
 {% include elements/list.html title="" type="toc" %}
 
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/infestation/edited/InfeStation_gp_10_edit.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 InfeStation is an action horror game where the player must escape a space station overrun with hostile alien creatures.
 
 Carefully make your way through the Starbright 12 while uncovering the fates of your crewmembers.
 
 Sneak, blast, and complete puzzles until you make it out alive... or die trying.
-</div>
-</div>
 
 ## Videos
 <div class="media-grid">
