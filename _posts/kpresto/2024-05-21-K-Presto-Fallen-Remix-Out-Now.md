@@ -1,6 +1,7 @@
 ---
 title: "K Presto: Fallen Out Now!"
 date: 2024-05-21
+updated: 2024-11-10
 tags: [Composition, Releases]
 project: K Presto
 style: border

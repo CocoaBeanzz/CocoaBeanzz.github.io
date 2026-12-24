@@ -9,7 +9,7 @@ description: "Lush soundscapes from unexpected sources, reimagined in orchestral
 image: "/docs/assets/images/albums/boundaries.jpg"
 ---
 
-# Boundaries
+## Boundaries
 (Electronic, Orchestral, Cinematic)\
 Instruments: Synthesizer, Orchestra
 <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1343142538&color=%235183ab&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>

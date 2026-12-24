@@ -1,24 +1,24 @@
 {%- comment -%}
-Sticky top bar. The logo goes back to the hub (kaud.io). The department name
-next to it goes to that department's landing. The tabs are every page in
-pages/<this department>/, ordered by `weight`, minus the paths listed under
-nav_exclude in _config.yml.
+Sticky top bar. First what belongs to the whole site, the logo (back to the
+hub, kaud.io) and the site map button (site-map.html). Then a slash, the name
+of the department, which goes to its landing, and its tabs. The tabs are every
+page in pages/<this department>/, ordered by `weight`, minus the paths listed
+under nav_exclude in _config.yml. Small screens have them in the site map.
 `section` is set in _layouts/default.html.
 {%- endcomment -%}
 <nav class="navbar navbar-expand-lg site-nav">
     <div class="site-nav-inner">
 
         <a class="site-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}"></a>
-        {%- if section -%}
-        <a class="site-nav-section" href="{{ section.id | prepend: '/' | append: '/' | relative_url }}">{{ section.title }}</a>
-        {%- endif -%}
+        {% include site-map.html %}
 
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-        </button>
+        {%- comment -%} A page outside every department (404, links) has no second zone. {%- endcomment %}
+        {%- if section %}
+        <div class="site-nav-zone">
+        <a class="site-nav-department" href="{{ section.id | prepend: '/' | append: '/' | relative_url }}">{{ section.title }}</a>
 
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav ml-auto">
+        <div class="site-nav-tabs">
+                <div class="navbar-nav">
 
                     {%- comment -%}
                     This department's tabs, worked out once per build by
@@ -34,7 +34,7 @@ nav_exclude in _config.yml.
                             {%- assign active_status = "active" -%}
                         {%- endif -%}
                     {%- endunless %}
-                    <a class="nav-item nav-link {{ active_status }}"
+                    <a class="nav-item nav-link{% if tab.external %} tab-external{% endif %} {{ active_status }}"
                        {%- if tab.external %} href="{{ tab.url }}"{% if site.open_new_tab %} target="_blank"{% endif %}
                        {%- else %} href="{{ tab.url | relative_url }}"
                        {%- endif %}>{{ tab.title }}</a>
@@ -42,6 +42,9 @@ nav_exclude in _config.yml.
 
                 </div>
         </div>
+
+        </div>
+        {%- endif %}
 
     </div>
 </nav>

@@ -52,6 +52,7 @@ module Jekyll
 
       site.collections["projects"].docs.each do |doc|
         doc.data["order"] = order_key(doc)
+        doc.data["made"] = made_label(doc.data["order"])
       end
 
       (site.data["sections"] || []).each { |section| normalize_heroes(section) }
@@ -77,6 +78,16 @@ module Jekyll
       first = section["heroes"].first
       section["hero"] = first && first["image"]
       section["hero_position"] = first && first["position"]
+    end
+
+    # The date in a sort key as people read it: "2401 ..." is "Jan 2024", and
+    # "1700 ...", which has no month, is "2017". Nil for a file with no prefix.
+    def made_label(order)
+      year = 2000 + order[0, 2].to_i
+      month = order[2, 2].to_i
+      return nil if order.start_with?("0000")
+
+      month.between?(1, 12) ? "#{Date::ABBR_MONTHNAMES[month]} #{year}" : year.to_s
     end
 
     # Sortable text for a project file named "(YYMM) Name.md": the number,

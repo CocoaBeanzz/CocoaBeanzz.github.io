@@ -1,0 +1,93 @@
+// On paper: black on white, only the text and its pictures. Browsers leave
+// backgrounds out of a print, so the site's white text would come out blank.
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  // Things to press, play or scroll.
+  .skip-link,
+  .site-nav,
+  .toc-nav,
+  .video,
+  .site-footer,
+  .filter-bar,
+  .link-buttons,
+  .post-neighbors,
+  .related-posts,
+  .copy-button,
+  iframe,
+  video,
+  button {
+    display: none !important;
+  }
+
+  // A project's wide header comes down to its title, and the line is for screens.
+  .project-hero {
+    display: block;
+    height: auto;
+  }
+
+  .project-hero .hero-frame,
+  .hero::after,
+  .hero-intro::before,
+  .page::before,
+  .page::after {
+    display: none !important;
+  }
+
+  .prose {
+    padding-left: 0 !important; // the contents rail's space
+  }
+
+  // Pictures and drawings made for the black page keep it behind them. The
+  // equations are white on nothing.
+  img,
+  svg,
+  canvas {
+    background: #000 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .katex svg {
+    background: none !important; // the bars of square roots
+  }
+
+  // Text runs the whole width of the sheet, and links say where they go.
+  .markdown-body {
+    max-width: none;
+
+    p,
+    ul,
+    ol {
+      max-width: none;
+    }
+
+    p a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.8em;
+      word-break: break-all;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  figure,
+  img,
+  pre,
+  tr {
+    break-inside: avoid;
+  }
+}

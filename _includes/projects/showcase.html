@@ -1,0 +1,54 @@
+{%- comment -%}
+A department's projects as one large screenshot at a time, newest first,
+with a line of thumbnails to jump by under it, then its details and a link to
+`showcase_page`, the tab that lists them all. Expects `showcase_projects`, oldest
+first. Behavior: assets/js/deck.js. Styles: _sass/_deck.scss.
+
+The large picture is the project's `banner`, a wide screenshot. Without one
+its `image` is shown whole, since that may be square cover art or an interface
+that a crop would cut into.
+{%- endcomment -%}
+{%- assign showcase_section = site.data.sections | where: "id", page.section | first -%}
+{%- assign showcase_newest = showcase_projects | reverse -%}
+<section class="deck deck-showcase band bleed" data-deck aria-label="Projects">
+    <div class="deck-window">
+        <ul class="deck-track" tabindex="0">
+            {%- for project in showcase_newest %}
+            <li class="deck-slide{% unless project.banner %} is-whole{% endunless %}{% if forloop.first %} is-current{% endif %}" id="show-{{ forloop.index }}">
+                <a href="{{ project.external_url | default: project.url | relative_url }}" tabindex="-1"><img src="{{ project.banner | default: project.image | thumb: 1200 }}" alt="{{ project.name | escape }}"{% if forloop.index > 2 %} loading="lazy"{% endif %}></a>
+            </li>
+            {%- endfor %}
+        </ul>
+        <span class="deck-frame"></span>
+    </div>
+    <div class="deck-info">
+        <div class="deck-thumbs" data-deck-thumbs>
+            {%- for project in showcase_newest %}
+            <a href="#show-{{ forloop.index }}"><img src="{{ project.banner | default: project.image | thumb: 480 }}" alt="{{ project.name | escape }}" loading="lazy"></a>
+            {%- endfor %}
+        </div>
+        <div class="deck-abouts" data-deck-abouts>
+            {%- for project in showcase_newest %}
+            <a class="deck-about{% if forloop.first %} is-current{% endif %}" href="{{ project.external_url | default: project.url | relative_url }}">
+                <span class="deck-name">{{ project.name }}</span>
+                <span class="deck-text">{{ project.description }}</span>
+                <span class="deck-spec">
+                    {%- if project.genre %}<span>Genre</span><span>{{ project.genre }}</span>{% endif -%}
+                    {%- if showcase_section.hide_role_and_tools != true %}
+                    {%- if project.role %}<span>Role</span><span>{{ project.role }}</span>{% endif -%}
+                    {%- if project.tools %}<span>Tools</span><span>{{ project.tools | join: ", " }}</span>{% endif -%}
+                    {%- endif -%}
+                </span>
+            </a>
+            {%- endfor %}
+        </div>
+        <div class="deck-bar">
+            <span class="deck-count" data-deck-count aria-hidden="true"></span>
+            <button class="deck-step" type="button" data-deck-step="-1" aria-label="Newer project"></button>
+            <button class="deck-step is-next" type="button" data-deck-step="1" aria-label="Older project"></button>
+        </div>
+        {%- if showcase_page %}
+        <a class="more-link deck-more" href="{{ showcase_page.url | relative_url }}">{{ showcase_page.title }}<small>{{ showcase_newest.size }}</small></a>
+        {%- endif %}
+    </div>
+</section>

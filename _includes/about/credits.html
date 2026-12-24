@@ -1,0 +1,30 @@
+{%- comment -%}
+The department's games listed under each engine, then under each job, with a
+link to every game. Counted from the projects themselves, so a new game shows
+up here by itself.
+
+    {% include about/credits.html engines="Unity,Unreal" roles="Sound Designer" %}
+
+Engines are matched against a project's `tools`, jobs against its `role`.
+Output is flush left because this is included from markdown.
+{%- endcomment -%}
+{%- assign credit_projects = site.projects | where_exp: "item", "item.sections contains page.section" | sort: "order" -%}
+{%- assign credit_groups = include.engines | append: "|" | append: include.roles | split: "|" -%}
+<dl class="credits">
+{%- for credit_group in credit_groups %}
+{%- assign group_number = forloop.index %}
+{%- assign credit_names = credit_group | split: "," -%}
+{%- for credit_name in credit_names %}
+<dt>{{ credit_name }}</dt>
+<dd>
+{%- for project in credit_projects reversed -%}
+{%- if project.unlisted -%}{%- continue -%}{%- endif -%}
+{%- if group_number == 1 -%}{%- assign credit_text = project.tools | join: "|" -%}{%- else -%}{%- assign credit_text = project.role -%}{%- endif -%}
+{%- if credit_text contains credit_name %}
+<a href="{{ project.external_url | default: project.url | relative_url }}">{{ project.name }}</a>
+{%- endif -%}
+{%- endfor %}
+</dd>
+{%- endfor %}
+{%- endfor %}
+</dl>

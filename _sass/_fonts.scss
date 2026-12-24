@@ -1,0 +1,24 @@
+// The site's three faces, the same ones Kouncil uses. Served from here, so no
+// page waits on another server. Licenses are next to the files.
+//
+//   --serif  Liberation Serif   titles and names
+//   --sans   DINish             text, navigation, labels, buttons
+//   --mono   Iosevka Term       dates, years, counts, prices, code
+//
+// Each comes in regular (400) and bold (700). A weight between the two shows
+// as whichever is nearer.
+
+$site-fonts: "/docs/assets/fonts/site/";
+
+@font-face { font-family: "Liberation Serif"; font-weight: 400; font-display: swap; src: url("#{$site-fonts}LiberationSerif-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Liberation Serif"; font-weight: 700; font-display: swap; src: url("#{$site-fonts}LiberationSerif-Bold.woff2") format("woff2"); }
+@font-face { font-family: "DINish"; font-weight: 400; font-display: swap; src: url("#{$site-fonts}DINish-Regular.woff2") format("woff2"); }
+@font-face { font-family: "DINish"; font-weight: 700; font-display: swap; src: url("#{$site-fonts}DINish-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Term"; font-weight: 400; font-display: swap; src: url("#{$site-fonts}IosevkaTerm-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Term"; font-weight: 700; font-display: swap; src: url("#{$site-fonts}IosevkaTerm-Bold.woff2") format("woff2"); }
+
+:root {
+  --serif: "Liberation Serif", "Times New Roman", serif;
+  --sans: "DINish", "Iosevka Term", Arial, sans-serif; // DINish has no arrows, Iosevka has
+  --mono: "Iosevka Term", Consolas, Menlo, monospace;
+}

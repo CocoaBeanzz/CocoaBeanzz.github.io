@@ -5,15 +5,9 @@ tools: [C++, JUCE, DSP]
 tags: [Audio, Tool, Highlight]
 image: /docs/assets/images/projects/moorer-reverb/moorer-1.png
 description: Realtime delay-based stereo reverb.
+genre: Software, Effect, Standalone
+cover: "/docs/assets/images/projects/moorer-reverb/moorer-1.png"
 ---
-
-<div class="project-header" markdown="1">
-# Moorer Reverb
-(Software, Effect, Standalone)
-
-Made with
-<img src="/docs/assets/images/projects/moorer-reverb/jucelogo.png" alt="JUCE Logo">
-</div>
 
 {% capture list_items %}
 Principle
@@ -27,19 +21,12 @@ Related Posts
 {% include elements/video.html id="tL_dzKuRlRc" %}
 *Original Track: [CocoaBeanz - Sogni d'oro, cara mia](https://soundcloud.com/cocoabeanz/sogni-doro-cara-mia)*
 
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/moorer-reverb/moorer-1.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 A realtime 6 tap delay and allpass based stereo reverb modeled after <a href="#documents">James A. Moorer's paper</a> for Computer Music Journal titled "About This Reverberation Business."
 
 Built from the ground up using a custom audio processing library. User interface rendered with JUCE.
 
 Made with
-<img src="/docs/assets/images/projects/moorer-reverb/jucelogo.png" alt="JUCE Logo">
-</div>
-</div>
+<img src="/docs/assets/images/projects/moorer-reverb/jucelogo.png" alt="JUCE Logo" style="width:180px;">
 
 ## Principle
 
@@ -48,7 +35,7 @@ Made with
 Moorer's model represents a rectangular room with six walls, each represented by a lowpass comb (delay) filter. 
 Each delay time simulates its respective wall's distance from the source, allowing the emulation of spaces of varying size and proportion.
 
-Each wall's lowpass coefficient corresponds to its high-frequency damping, which in practice is akin to the surface's roughness and affect's the echo's perceived diffusion.
+Each wall's lowpass coefficient corresponds to its high-frequency damping, which in practice is akin to the surface's roughness and affects the echo's perceived diffusion.
 
 The dry/wet mix emulates the listener's proximity to the source.
 
@@ -368,9 +355,5 @@ Each circle illustrates the following parameters of each lowpass comb tap:
 
 ## Documents
 #### James A. Moorer - About This Reverberation Business
-{% assign pdf="/docs/assets/pdfs/projects/moorer-reverb/moorer-paper.pdf" -%}
-<object data="{{pdf}}" type="application/pdf" width="100%" height="1000px">
-    <embed src="{{pdf}}" type="application/pdf">
-        <p>This browser does not support PDFs. Please <a href="{{pdf}}">download the PDF</a> to view it.</p>
-    </embed>
-</object>
+
+/docs/assets/pdfs/projects/moorer-reverb/moorer-paper.pdf

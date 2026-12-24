@@ -31,13 +31,35 @@ embed's place.
 <article class="release">
 
     <header class="release-header">
-        {%- if page.released -%}
-        <span class="eyebrow">{{ page.released | date_to_long_string }}</span>
-        {%- endif -%}
-        <h1 class="release-title">{{ page.name }}</h1>
+        {%- if page.image %}
+        <div class="release-cover"><img src="{{ page.image | thumb: 960 | relative_url }}" alt=""></div>
+        {%- endif %}
+        <div>
+            {%- comment -%} Letters on the longest line: a name takes about two lines, a long one three, and a word is never split. {%- endcomment -%}
+            {%- assign title_lines = 2 -%}
+            {%- if page.name.size > 22 %}{% assign title_lines = 3 %}{% endif -%}
+            {%- assign letters = page.name.size | divided_by: title_lines | plus: 1 -%}
+            {%- assign title_words = page.name | split: " " -%}
+            {%- for word in title_words -%}
+                {%- if word.size > letters %}{% assign letters = word.size %}{% endif -%}
+            {%- endfor %}
+            <h1 class="release-title" style="--letters: {{ letters }}">{{ page.name }}</h1>
+            {%- if page.released %}
+            <p class="release-date">{{ page.released | date_to_long_string }}</p>
+            {%- endif %}
+            {%- if page.youtube %}
+            {%- comment -%} The videos are the cover on a plain background, so it isn't shown again. Play puts the player under this header (assets/js/site.js). {%- endcomment %}
+            <div class="release-actions">
+                <button class="release-play" type="button" data-video-play="release-video">Play</button>
+                {% include elements/release-links.html links=page.links %}
+            </div>
+            {%- endif %}
+        </div>
     </header>
 
     {%- comment -%} Video, links and lyrics. Shared with posts that embed this release. {%- endcomment -%}
-    {% include elements/release.html %}
+    {% include elements/release.html cover_shown=true %}
+
+    {% include projects/neighbors.html %}
 
 </article>

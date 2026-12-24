@@ -4,33 +4,18 @@ role: Composer
 tools: [C#, Unity]
 tags: [Video Game]
 image: /docs/assets/images/projects/vengeance/edits/vengeance-3-crop.png
+banner: /docs/assets/images/projects/vengeance/vengeance-1.png
 description: Latin-American fantasy adventure game.
 also_in: [cocoabeanz]
+genre: Fantasy, Adventure, Platformer
+cover: "/docs/assets/images/projects/vengeance/edits/vengeance-3-square.png"
 ---
 
-<div class="project-header" markdown="1">
-# Vengeance
-(Fantasy, Adventure, Platformer)
-</div>
-
-{% capture list_items %}
-Soundtrack
-Gallery
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/vengeance/edits/vengeance-3-square.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 Vengeance is a 2D platforming story-driven adventure game set in a Latin-American inspired fantasy world.
 
 The player controls Dayana, a sheltered, naive princess who is cast into adventure when her parents are overthrown and murdered by her nefarious aunt. Now exiled from the kingdom, she sets out to reclaim the throne through a path of vengeance, companionship, and betrayal, with the help of a blade possessed by the spirit of the Centipede Knight.
 
 Despite the tragic circumstances, Dayana manages to retain her lighthearted, youthful attitude, often joking around with Centipede Knight throughout her journey.
-</div>
-</div>
 
 ## Soundtrack
 (Latin, Samba, Ambient)\

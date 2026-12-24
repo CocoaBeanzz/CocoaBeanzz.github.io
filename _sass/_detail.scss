@@ -1,0 +1,439 @@
+// Fine detail: the small marks on lines, pictures and buttons that make the
+// site read as an instrument panel. All of it is background painting on
+// elements other files lay out, so deleting a block here (or this file's line
+// in portfolYOU.scss) takes the marks away and moves nothing.
+//
+// Marks are gray and 1px, in --trace or --bus (_base.scss). Purple stays with
+// things that can be pressed. The line along a cut corner is part of the
+// cut-corner mixin in _variables.scss.
+
+// ---------------------------------------------------------------------------
+// Rules
+// ---------------------------------------------------------------------------
+
+// A dividing line gets a bright first stretch and a stop at its far end.
+// Painted over the element's own top border.
+@mixin rule-ends {
+  background:
+    linear-gradient(var(--lit) 0 0) left top / 1.5rem 1px no-repeat border-box,
+    linear-gradient(var(--trace) 0 0) right top / 1px 6px no-repeat border-box;
+}
+
+.post-entries .listing-item:not(.is-lead) .tile,
+.post-entries.is-band > :not(.is-lead) .tile,
+.section-heading + .tour ~ .tour,
+.deck-spec,
+.post-neighbors,
+.markdown-body hr {
+  @include rule-ends;
+}
+
+// The years of a blog listing have their line on the item, not the tile.
+@media (min-width: 992px) {
+  .by-year .starts-year:not(.is-lead) {
+    @include rule-ends;
+  }
+
+  .post-entries.by-year .listing-item .tile,
+  .post-entries.is-band .is-lead + * .tile {
+    background: none; // no line there to mark
+  }
+}
+
+// Section headings: the line starts at a terminal with a short scale after it.
+.page .section-heading,
+.page .markdown-body h2 {
+  &::after {
+    height: 7px;
+    margin-top: calc(0.62em - 3px);
+    background:
+      radial-gradient(circle, transparent 2px, var(--lit) 2.4px 3px, transparent 3.5px) left center / 7px 7px no-repeat,
+      linear-gradient(var(--bus) 0 0) 8px center / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--trace) 0 1px, transparent 1px 6px) 14px bottom / 61px 3px no-repeat;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Pictures
+// ---------------------------------------------------------------------------
+
+// A mark off two opposite corners, like the ones a printer trims to.
+@mixin trim-marks {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  bottom: -5px;
+  left: -5px;
+  background:
+    linear-gradient(var(--trace) 0 0) left top / 9px 1px,
+    linear-gradient(var(--trace) 0 0) left top / 1px 9px,
+    linear-gradient(var(--trace) 0 0) right bottom / 9px 1px,
+    linear-gradient(var(--trace) 0 0) right bottom / 1px 9px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+// Not on pictures shown whole in a wider box, where the box's corners are
+// nowhere near the picture's.
+.tile-media:not(.is-whole)::after,
+.page .video::after,
+.release-cover::after,
+.steam-row .bb_img_ctn::after {
+  @include trim-marks;
+}
+
+// A line leaves from the lower corner of these two, so they have the upper mark
+// alone.
+.release-cover::after,
+.steam-row .bb_img_ctn::after {
+  background-size: 9px 1px, 1px 9px, 0 0, 0 0;
+}
+
+.release-cover,
+.steam-row .bb_img_ctn {
+  position: relative;
+  display: block;
+  align-self: end;
+}
+
+// The band on a listing page keeps a scale along its foot.
+.page-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  width: 60%;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--trace) 0 1px, transparent 1px 12px) right / 100% 100%;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+}
+
+// Four aiming marks on a banner, as in a camera's viewfinder.
+@media (min-width: 992px) {
+  .hero-frame::after {
+    content: "";
+    position: absolute;
+    top: 22%;
+    right: 12%;
+    bottom: 34%;
+    left: 12%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' stroke='%23fff'%3E%3Cpath d='M6.5 0v13M0 6.5h13'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' stroke='%23fff'%3E%3Cpath d='M6.5 0v13M0 6.5h13'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' stroke='%23fff'%3E%3Cpath d='M6.5 0v13M0 6.5h13'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' stroke='%23fff'%3E%3Cpath d='M6.5 0v13M0 6.5h13'/%3E%3C/svg%3E");
+    background-position: left top, right top, left bottom, right bottom;
+    background-repeat: no-repeat;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Controls
+// ---------------------------------------------------------------------------
+
+// Outlined buttons: the outline is brighter at two opposite corners.
+.gallery-button,
+.deck-shuffle,
+.deck-step,
+.filter-bar .btn {
+  background-image:
+    linear-gradient(var(--lit) 0 0),
+    linear-gradient(var(--lit) 0 0),
+    linear-gradient(var(--lit) 0 0),
+    linear-gradient(var(--lit) 0 0);
+  background-origin: border-box;
+  background-position: left top, left top, right bottom, right bottom;
+  background-repeat: no-repeat;
+  background-size: 7px 1px, 1px 7px, 7px 1px, 1px 7px;
+}
+
+// The search field stands on a fine scale.
+.filter-bar .input-group {
+  position: relative;
+  padding-bottom: 7px;
+  background: repeating-linear-gradient(90deg, var(--bus) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat;
+}
+
+// ---------------------------------------------------------------------------
+// Data
+// ---------------------------------------------------------------------------
+
+// Months along the foot of the project timeline. `--month` is a month's width,
+// from assets/js/arrangement.js.
+.arrangement-sheet {
+  background: repeating-linear-gradient(90deg, var(--trace) 0 1px, transparent 1px var(--month, 100%)) left bottom / 100% 5px no-repeat;
+}
+
+// Every tenth line of code.
+.code-numbers b {
+  color: #c9c4d0;
+  font-weight: 400;
+}
+
+// The route runs down a tour's dates, with a node per show as on its map. The
+// one pointed at fills in.
+@media (min-width: 992px) {
+  .show-row {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: calc(4.5rem + 0.25rem); // just past the date column
+    }
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--trace);
+    }
+
+    &::after {
+      top: calc(50% - 3.5px);
+      width: 7px;
+      height: 7px;
+      margin-left: -3px;
+      border: 1px solid var(--lit);
+      border-radius: 50%;
+      background: #000;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      border-color: #fff;
+      background: var(--accent);
+    }
+
+    &:first-child::before {
+      top: 50%;
+    }
+
+    &:last-child::before {
+      bottom: 50%;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Text
+// ---------------------------------------------------------------------------
+
+// A quote's line starts at a terminal.
+.markdown-body blockquote {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: -4px;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--lit);
+    border-radius: 50%;
+  }
+}
+
+// About pages: skills and roles have their line underneath.
+.skill-group,
+.role {
+  background:
+    linear-gradient(var(--lit) 0 0) left bottom / 1.5rem 1px no-repeat border-box,
+    linear-gradient(var(--trace) 0 0) right bottom / 1px 6px no-repeat border-box;
+}
+
+// A picture's caption hangs from its lower left corner.
+.markdown-body figcaption::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.55rem;
+  margin-right: 0.5rem;
+  border: solid var(--trace);
+  border-width: 0 0 1px 1px;
+  vertical-align: 0.3em;
+}
+
+// A mark per project under the showcase's thumbnails, a longer one for each
+// fifth.
+.deck-thumbs {
+  padding-bottom: 12px; // the strip cuts off what hangs out of it
+}
+
+.deck-thumbs > * {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 1px;
+    height: 4px;
+    background: var(--trace);
+  }
+
+  &:nth-child(5n + 1)::after {
+    height: 8px;
+    background: var(--lit);
+  }
+}
+
+// Lists in running text branch off a trace, the way the site map does.
+.markdown-body > ul:not([class]),
+.markdown-body > ul:not([class]) ul,
+.project-embed > ul,
+.markdown-body .row ul:not([class]),
+.markdown-body blockquote ul {
+  padding-left: 1.6rem;
+  list-style: none;
+
+  > li {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: -1.2rem;
+      background: var(--trace);
+    }
+
+    // The trunk, down to the next item. The last one stops at its branch.
+    &::before {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+
+    &:last-child::before {
+      bottom: auto;
+      height: 0.8em;
+    }
+
+    // The branch, with a bright pad at its end.
+    &::after {
+      top: 0.8em;
+      width: 0.75rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--trace) 60%, #fff 60%);
+    }
+  }
+}
+
+// Numbered ones have the number at the end of the branch.
+.markdown-body > ol:not([class]),
+.markdown-body li > ol:not([class]) {
+  padding-left: 2.9rem;
+  list-style: none;
+
+  > li {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -2.5rem;
+      width: 1px;
+      background: var(--trace);
+    }
+
+    &:last-child::before {
+      bottom: auto;
+      height: 0.8em;
+    }
+
+    // list-item is the browser's own count, so start="3" still works.
+    &::after {
+      content: counter(list-item);
+      position: absolute;
+      top: 0;
+      left: -2.5rem;
+      width: 2rem;
+      background: linear-gradient(var(--trace) 0 0) left 0.8em / 0.6rem 1px no-repeat;
+      color: #fff;
+      font-family: var(--mono);
+      text-align: right;
+    }
+  }
+}
+
+// Tables: a tick where each column starts.
+.markdown-body table:not(.highlight) thead th {
+  background: linear-gradient(var(--lit) 0 0) left bottom / 1px 6px no-repeat;
+}
+
+// ---------------------------------------------------------------------------
+// Forms
+// ---------------------------------------------------------------------------
+
+// Fields are bright at two opposite corners, like the outlined buttons.
+.markdown-body form {
+  input,
+  textarea {
+    background-image:
+      linear-gradient(var(--lit) 0 0), linear-gradient(var(--lit) 0 0),
+      linear-gradient(var(--lit) 0 0), linear-gradient(var(--lit) 0 0);
+    background-position: left top, left top, right bottom, right bottom;
+    background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+  }
+
+  input:focus {
+    background-image: none; // the whole outline is lit
+  }
+
+  // The message box counts its lines along the edge, and they scroll with the
+  // text.
+  textarea {
+    line-height: 1.5rem;
+    padding-top: 0.75rem;
+    background-image: repeating-linear-gradient(transparent 0 calc(1.5rem - 1px), var(--trace) calc(1.5rem - 1px) 1.5rem);
+    background-attachment: local;
+    background-position: left 0.75rem;
+    background-size: 5px 100%;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sitewide landing
+// ---------------------------------------------------------------------------
+
+// A scale down the lower stretch of each seam, from the bend to the window's
+// foot. The seams only bend where the panels stand side by side.
+@media (min-width: 768px) {
+  .hub-panel:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--step-after) + var(--step) + 6px);
+    right: calc(var(--step) + 4px);
+    bottom: 0;
+    z-index: 2;
+    width: 9px;
+    background:
+      repeating-linear-gradient(rgba(255, 255, 255, 0.75) 0 1px, transparent 1px 60px) right / 9px 100% no-repeat,
+      repeating-linear-gradient(rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 12px) right / 5px 100% no-repeat;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Footer: the contacts along the edge of a circuit board
+// ---------------------------------------------------------------------------
+
+.site-footer::after {
+  content: "";
+  display: block;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--bus) 0 5px, transparent 5px 11px);
+}

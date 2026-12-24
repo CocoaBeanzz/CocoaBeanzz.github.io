@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 
 {%- comment -%}
-A branching page: one full-height panel per department and nothing else.
+A branching page: one full-height panel per department, with its name and links
+to its tabs (or, for Music, its two halves).
 No navbar, no footer, no scrolling on desktop. Styles are in _sass/_hub.scss.
 
 Used twice. kaud.io shows every department that has no `parent` in
@@ -24,11 +25,28 @@ logo as a way back to kaud.io.
     <a class="site-logo hub-home" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}"></a>
     <main class="hub-panels">
         {% for hub_section in hub_sections %}
-        <a class="hub-panel" href="{{ hub_section.id | prepend: '/' | append: '/' | relative_url }}">
-            <img class="hub-panel-image" src="{{ hub_section.hero | relative_url }}" alt=""
+        {%- assign hub_children = site.data.sections | where: "parent", hub_section.id %}
+        <div class="hub-panel">
+            <img class="hub-panel-image" src="{{ hub_section.hero | thumb: 1920 | relative_url }}" srcset="{{ hub_section.hero | thumb: 1200 | relative_url }} 1200w, {{ hub_section.hero | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""
                  {%- if hub_section.hero_position %} style="object-position: {{ hub_section.hero_position }};"{% endif %}>
-            <span class="hub-panel-title">{{ hub_section.title }}</span>
-        </a>
+            <div class="hub-panel-text">
+                {%- comment -%} The name's link covers the whole panel (_hub.scss). Under it, what is one step further in. {%- endcomment %}
+                <h2><a class="hub-panel-title" href="{{ hub_section.id | prepend: '/' | append: '/' | relative_url }}">{{ hub_section.title }}</a></h2>
+                <ul class="hub-panel-links">
+                    {%- if hub_children.size > 0 -%}
+                    {%- for child in hub_children %}
+                    <li><a href="{{ child.id | prepend: '/' | append: '/' | relative_url }}">{{ child.title }}</a></li>
+                    {%- endfor -%}
+                    {%- else -%}
+                    {%- for tab in site.data.navigation[hub_section.id] %}
+                    {%- unless tab.external %}
+                    <li><a href="{{ tab.url | relative_url }}">{{ tab.title }}</a></li>
+                    {%- endunless -%}
+                    {%- endfor -%}
+                    {%- endif %}
+                </ul>
+            </div>
+        </div>
         {% endfor %}
     </main>
     {% include analytics.html %}

@@ -11,3 +11,88 @@ $text-black: #343a40;
 $text-white: rgba(white, .9);
 
 $rounded-borders: 0px;
+
+// A row that scrolls sideways by swipe, arrows or script, so it needs no bar.
+@mixin strip {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+
+  // Safari before 18.2 only knows this one.
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// A box with lines too long for it, such as code. Its bar is thin and only
+// colored while the box is pointed at or focused.
+@mixin quiet-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: #4a4a50 transparent;
+  }
+}
+
+// A line along the foot of a box that turns up at 45 degrees at its right end.
+// For a ::before or ::after that is as wide as the line should be.
+@mixin leader-line {
+  height: 24px;
+  background: var(--lit);
+  clip-path: polygon(0 100%, 0 calc(100% - 1px), calc(100% - 24px) calc(100% - 1px), calc(100% - 1.4px) 0, 100% 0, calc(100% - 23.6px) 100%);
+}
+
+// A filled shape with its top right corner cut, like the navbar's foot.
+// Buttons and tags that are filled in have it. Outlined ones stay square,
+// since the cut would leave a gap in the outline.
+// Set the fill with background-color. `background` would remove the fine line.
+@mixin cut-corner($cut: 0.8rem) {
+  clip-path: polygon(0 0, calc(100% - #{$cut}) 0, 100% $cut, 100% 100%, 0 100%);
+  // A fine line inside, along the cut. The angle's own corner is the cut one,
+  // so the distance is from there.
+  background-image: linear-gradient(225deg, transparent calc(#{$cut} * 0.707 + 2.5px), rgba(255, 255, 255, 0.5) 0 calc(#{$cut} * 0.707 + 3.5px), transparent 0);
+  background-position: right top;
+  background-repeat: no-repeat;
+  background-size: calc(#{$cut} + 5px) calc(#{$cut} + 5px);
+}
+
+// Four corner brackets just outside a picture. They mean "selected": the tile
+// that is pointed at, the project showing in the showcase. Goes on a positioned element without overflow: hidden.
+@mixin corner-brackets($gap: 0.6rem, $length: 1.5rem) {
+  &::before {
+    content: "";
+    position: absolute;
+    top: -$gap;
+    right: -$gap;
+    bottom: -$gap;
+    left: -$gap;
+    // Each corner is a horizontal and a vertical stroke.
+    background:
+      linear-gradient(var(--bracket) 0 0) left top / $length 1px,
+      linear-gradient(var(--bracket) 0 0) left top / 1px $length,
+      linear-gradient(var(--bracket) 0 0) right top / $length 1px,
+      linear-gradient(var(--bracket) 0 0) right top / 1px $length,
+      linear-gradient(var(--bracket) 0 0) left bottom / $length 1px,
+      linear-gradient(var(--bracket) 0 0) left bottom / 1px $length,
+      linear-gradient(var(--bracket) 0 0) right bottom / $length 1px,
+      linear-gradient(var(--bracket) 0 0) right bottom / 1px $length;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+}
+
+// A branch off a line: down at 45 degrees, then across. For a box 14px high.
+$branch: polygon(0 0, 1px 0, 12.5px 11.5px, 100% 11.5px, 100% 12.5px, 12px 12.5px, 0 1px);
+
+// Off screen but still read out.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+

@@ -2,23 +2,21 @@
 One post as a tile: image, project and date, title, description.
 Expects `post`. Used by the blog listing, landing highlights, related posts
 and project pages. Styles: _sass/_tiles.scss.
-
-The post's `color` front matter (primary, success, info, warning, danger,
-secondary) tints the bar over the image and the project name, so posts about
-the same thing read as a set.
 {%- endcomment -%}
-<a class="tile tile-post tile-color-{{ post.color | default: 'none' }}" href="{{ post.external_url | default: post.url | relative_url }}"
+<a class="tile"{% if post.image %} style="--ratio: {{ post.image | ratio }}"{% endif %} href="{{ post.external_url | default: post.url | relative_url }}"
    {%- if post.external_url and site.open_new_tab %} target="_blank"{% endif %}>
     <div class="tile-media">
         {%- if post.image -%}
-        <img class="tile-image" src="{{ post.image }}" alt="" loading="lazy">
+        <img class="tile-image" src="{{ post.image | thumb: 960 }}" alt="" loading="lazy">
         {%- endif -%}
     </div>
     <span class="eyebrow">
         {%- if post.project -%}<span class="tile-project">{{ post.project }}</span>{%- endif -%}
-        {{ post.date | date_to_long_string }}
+        <span class="tile-date">{{ post.date | date_to_string }}</span>
+        {%- assign card_minutes = post.content | strip_html | number_of_words | divided_by: 200 -%}
+        {%- if card_minutes > 1 %}<span class="tile-date">{{ card_minutes }} min</span>{% endif %}
     </span>
-    <h3 class="tile-title">{{ post.title }}</h3>
+    <h3 class="tile-title"><span>{{ post.title }}</span></h3>
     <p class="tile-text">
         {%- if post.description -%}
         {{ post.description }}

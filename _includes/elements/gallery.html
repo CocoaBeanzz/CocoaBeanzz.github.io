@@ -1,0 +1,12 @@
+{%- comment -%}
+The image strip (elements/carousel.html) filled with every picture in a
+folder, in the order of their names (2 before 10):
+
+    {% include elements/gallery.html folder="/docs/assets/images/projects/fish" %}
+
+Subfolders are left out. To pick and order pictures by hand, use the
+carousel itself.
+{%- endcomment -%}
+{%- assign carousel_images = include.folder | images_in | join: "
+" -%}
+{% include elements/carousel.html %}

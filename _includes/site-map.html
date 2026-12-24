@@ -1,0 +1,37 @@
+{%- comment -%}
+The whole site as a schematic, opened from the button beside the logo.
+One branch per department that has tabs, each branch listing them, so any
+page is one press away from any other. On phones it is also the menu.
+
+A <details>, so it opens without a script. assets/js/site-map.js closes it on
+Escape or a press outside. Styles: _sass/_nav-map.scss.
+`section` is set in _layouts/default.html, the tabs by _plugins/navigation.rb.
+{%- endcomment -%}
+<details class="site-map">
+    <summary class="site-map-switch" aria-label="Site map" title="Site map">
+        {%- comment -%} A trunk with three branches, each ending in a pad: the map itself, small. {%- endcomment %}
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 1V17L8 21H17M4 1L8 5H17M4 9L8 13H17"/><path d="M19 3h4v4h-4zM19 11h4v4h-4zM19 19h4v4h-4z"/></svg>
+    </summary>
+    <nav class="site-map-board" aria-label="Site map">
+        <div class="site-map-branches">
+        {%- for branch in site.data.sections -%}
+        {%- assign branch_children = site.data.sections | where: "parent", branch.id -%}
+        {%- if branch_children.size == 0 %}
+        {%- assign branch_url = branch.id | prepend: "/" | append: "/" %}
+        <div class="site-map-branch{% if branch.id == section.id %} is-current{% endif %}">
+            <a class="site-map-head" href="{{ branch_url | relative_url }}">
+                {%- if branch.parent %}<small>{{ site.data.sections | where: "id", branch.parent | map: "title" | first }}</small>{% endif -%}
+                {{ branch.title }}</a>
+            <ul>
+                {%- for tab in site.data.navigation[branch.id] %}
+                <li{% unless tab.external %}{% if page.url contains tab.url %} class="is-current"{% endif %}{% endunless %}>
+                    <a {% if tab.external %}class="tab-external" href="{{ tab.url }}"{% if site.open_new_tab %} target="_blank"{% endif %}{% else %}href="{{ tab.url | relative_url }}"{% endif %}>{{ tab.title }}</a>{% if tab.count %}<small>{{ tab.count }}</small>{% endif %}
+                </li>
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- endif -%}
+        {%- endfor %}
+        </div>
+    </nav>
+</details>

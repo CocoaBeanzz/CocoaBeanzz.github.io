@@ -9,7 +9,7 @@ description: "2-minute compilation of my game soundtrack highlights."
 image: "/docs/assets/images/site/231103-headshot-5-square.jpg"
 ---
 
-# Game Soundtrack Demo Reel
+## Game Soundtrack Demo Reel
 (Electronic, Orchestral, Cinematic, Latin, Jazz, Progressive Rock)\
 Instruments: Synthesizer, Orchestra, Vocals, Drums, Guitar, Flute, Piano, Clarinet, Bass Guitar
 <iframe width="100%" height="130" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1664435403&color=%238500ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>

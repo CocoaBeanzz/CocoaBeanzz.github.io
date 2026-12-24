@@ -4,14 +4,17 @@
 // Visual rules the rest of the stylesheet follows:
 //   1. Dark canvas, image-led. Photos and screenshots carry the color.
 //   2. Sharp corners everywhere. No rounded cards, no pills.
-//   3. One accent per department (--accent), used for links, active states
+//   3. One accent (--accent). It means "press this" or "this is selected":
+//      links, buttons, hover, the picked thumbnail. Lines and labels are gray.
 //      and the primary action. Never for decoration.
 //   4. Things are separated by space and a hairline, not by boxes.
 
 :root {
   --bg: #000;                             // page canvas. Matches the black of the circuit artwork.
   --surface: #151518;                     // inputs, panels, image backing
-  --line: rgba(255, 255, 255, 0.14);      // hairline dividers and outlines
+  --line: rgba(255, 255, 255, 0.14);      // hairline dividers
+  --line-strong: rgba(255, 255, 255, 0.34); // outlines of things to press, traces beside headings
+  --bracket: rgba(255, 255, 255, 0.7);    // corner brackets around pictures
   --text: rgba(255, 255, 255, 0.92);
   --text-dim: rgba(255, 255, 255, 0.62);  // secondary text: labels, dates, descriptions
 
@@ -22,12 +25,22 @@
   // lightened mix of it.
   --accent-text: color-mix(in srgb, var(--accent) 55%, white);
 
+ // The circuit line down the left margin of every page, and how far left of
+  // the content it runs. See "The line down the page" below.
+  --bus: rgba(255, 255, 255, 0.16);
+  // Every line that is structure: 1px, one of two strengths.
+  --trace: rgba(255, 255, 255, 0.3);
+  --lit: rgba(255, 255, 255, 0.8);        // the part that has been passed
+  --bus-gap: 1.75rem;
+
   --page-max: 1280px;                     // widest the content column gets
   --gutter: clamp(1rem, 4vw, 3rem);       // space between the column and the window edge
   --band-gap: clamp(3.5rem, 8vw, 7rem);   // vertical space between page sections
 }
 
 html {
+  color-scheme: dark; // scrollbars and form controls the page doesn't style
+  scrollbar-color: #4a4a50 var(--bg);
   scrollbar-gutter: stable; // no sideways jump between short and long pages
   // With html's overflow set, body's own clip (below) stays on body instead
   // of being handed to the viewport. Handed to the viewport it clipped
@@ -48,8 +61,49 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--text);
-  font-family: "Poppins", sans-serif;
+  font-family: var(--sans);
+  font-size: 1.0625rem; // DINish runs small and narrow
   line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif);
+}
+
+// Embedded players (Steam, SoundCloud, YouTube) are written for a light
+// page. Told the page is dark, the browser paints white behind any part of
+// them that is see-through.
+iframe {
+  color-scheme: light;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+// Keyboard focus, the same on everything. Bootstrap's own glow is turned off
+// further down. Mouse clicks don't trigger :focus-visible on links and buttons.
+:focus-visible {
+  outline: 2px solid var(--accent-text) !important;
+  outline-offset: 3px;
+}
+
+// First Tab stop on every page. Off screen until focused.
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: var(--gutter);
+  z-index: 1040; // over the navbar
+  padding: 0.6rem 1.25rem;
+  transform: translateY(-200%);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+
+  &:focus {
+    transform: none;
+  }
 }
 
 a {
@@ -72,52 +126,67 @@ body::before {
   width: 100vw;
   height: 100vh;
   background: var(--bg) url('/docs/assets/images/site/background.png') center / cover no-repeat;
+  opacity: 0.4;
+  // Only toward the window's edges, never behind what is being read.
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 42% 50%, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 75% 85% at 42% 50%, transparent 45%, #000 100%);
 }
 
-// The same artwork at full strength and tinted with the department accent.
-// Used behind page titles and the footer. Two stacked layers do the tint:
-// the artwork brightened from near-black gray to mid gray, then a sheet of
-// the accent color multiplied over it, which leaves black as black and turns
-// the lines the accent's hue.
+// The same artwork behind the footer.
 .circuit-band {
   position: relative;
-  isolation: isolate; // keeps the blend inside this element
+  isolation: isolate; // keeps the artwork above the page's own background
   background: #000;
 
-  &::before,
-  &::after {
+  &::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
-  }
-
-  &::before {
-    z-index: -2;
-    // Drawn at its natural size and anchored right, not stretched to cover:
-    // a short wide band would otherwise zoom in on a few thick lines.
-    background: url('/docs/assets/images/site/background.png') right 38% / 1440px auto no-repeat;
-    filter: brightness(6);
-  }
-
-  &::after {
-    z-index: -1;
-    background: var(--accent);
-    mix-blend-mode: multiply;
+    background: url('/docs/assets/images/site/background.png') center 72% / calc(max(100%, 1440px)) auto no-repeat;
+    opacity: 0.3; // links sit on it
   }
 }
 
 // Band holding a listing page's title (_includes/elements/page-header.html).
 .page-header {
   margin-bottom: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--line);
+  position: relative;
 }
 
 .page-header-inner {
   width: calc(min(100% - 2 * var(--gutter), var(--page-max)));
   margin: 0 auto;
+}
+
+// The department's photo, cut in from the right along a trace.
+.page-header-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(13rem 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 2rem));
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+  }
+
+  @media (max-width: 575.98px) {
+    width: 72%;
+    clip-path: polygon(6rem 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 1rem));
+  }
+}
+
+.page-header .page-title {
+  position: relative;
 }
 
 // The centered content column. Everything a page renders sits inside it.
@@ -128,10 +197,87 @@ body::before {
   padding-bottom: var(--band-gap);
 }
 
+// ---------------------------------------------------------------------------
+// The line down the page
+// A circuit trace in the left margin from the navbar to the footer. Section
+// headings branch off it, and so does the contents list of an article
+// (.toc-nav in _markdown.scss). The part already read is lit.
+// ---------------------------------------------------------------------------
+
+@media (min-width: 768px) {
+  .page {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(-1 * var(--bus-gap));
+      z-index: -1; // under photos and bands that cross it
+      width: 1px;
+      background: var(--bus);
+    }
+
+    // The line, with marks every 24px and a longer one every 120.
+    &::before {
+      width: 9px;
+      background:
+        linear-gradient(var(--bus), var(--bus)) left / 1px 100% no-repeat,
+        repeating-linear-gradient(var(--trace) 0 1px, transparent 1px 120px) left / 9px 100% no-repeat,
+        repeating-linear-gradient(var(--bus) 0 1px, transparent 1px 24px) left / 5px 100% no-repeat;
+    }
+
+    &::after {
+      display: none; // needs the scroll position, see below
+      background: var(--lit);
+      transform-origin: top;
+    }
+
+    // Product pages have a look of their own.
+    &:has(> .kp)::before,
+    &:has(> .kp)::after {
+      display: none;
+    }
+  }
+
+  // From the line down at 45 degrees, then over to the first line of the text.
+  .section-heading,
+  .markdown-body h2 {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(0.55em - 13px);
+      left: calc(-1 * var(--bus-gap));
+      width: calc(var(--bus-gap) - 0.5rem);
+      height: 14px;
+      background: var(--lit);
+      clip-path: $branch;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .page::after {
+      display: block;
+      animation: line-lights linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes line-lights {
+  from { transform: scaleY(0); }
+}
+
 // Breaks an element out of .page to span the whole window.
 .bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  // --scrollbar is measured in _layouts/default.html
+  --window: calc(100vw - var(--scrollbar, 0px));
+  width: var(--window);
+  margin-left: calc(50% - var(--window) / 2);
 }
 
 // One section of a page. Bands stack with generous space between them.
@@ -142,20 +288,19 @@ body::before {
 // Name of a tab page (Showcase, Blog, Shows), set large at the top.
 .page-title {
   margin: 0;
-  padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2rem, 5vw, 4rem);
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(3rem, 9vw, 7.5rem);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.02em;
 }
 
 // Heading of a band.
 .section-heading {
   margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  font-weight: 600;
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.01em;
 
   a {
     color: inherit;
@@ -163,14 +308,47 @@ body::before {
   }
 }
 
+// A faint line from the end of a section's heading to the edge of the page's
+// column. It starts where the text ends, whatever its length, and the heading
+// cuts off the rest. `clip` also keeps the line out of the page's width, which
+// would let a phone scroll sideways.
+.page .section-heading,
+.page .markdown-body h2 {
+  position: relative;
+  overflow-x: clip;
+
+  // Room inside the cut for the branch, which hangs out on the left.
+  @media (min-width: 768px) {
+    margin-left: calc(-1 * var(--bus-gap));
+    padding-left: var(--bus-gap);
+
+    &::before {
+      left: 0;
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 100vw;
+    height: 1px;
+    margin: 0.62em 0 0 1.25rem;
+    background: var(--bus);
+  }
+}
+
+// Lyrics are centered, so a line on one side would tip them over.
+.page .release-lyrics .section-heading::after {
+  display: none;
+}
+
 // Small uppercase label above or beside a title (role, date, filter group).
 .eyebrow {
   display: block;
   color: var(--text-dim);
-  font-size: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 // Large text link that leads on to a full listing ("Showcase", "Blog").
@@ -181,9 +359,19 @@ body::before {
   padding-bottom: 0.15rem;
   border-bottom: 2px solid var(--accent);
   color: var(--text);
+  font-family: var(--sans);
   font-size: 1.25rem;
   font-weight: 600;
   text-decoration: none !important;
+
+  // How many there are.
+  small {
+    margin-left: 0.4rem;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.8em;
+    font-weight: 400;
+  }
 
   &::after {
     content: "\2192"; // rightwards arrow
@@ -197,6 +385,12 @@ body::before {
   }
 }
 
+// The same link centered under a deck.
+.more-row {
+  margin: 0;
+  text-align: center;
+}
+
 // Loud on purpose. See _includes/elements/placeholder.html.
 .copy-placeholder {
   margin: 2rem 0;
@@ -204,7 +398,7 @@ body::before {
   border: 3px dashed #ffcc00;
   background: rgba(255, 204, 0, 0.12);
   color: #ffcc00;
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -249,6 +443,16 @@ body::before {
 .btn-outline-primary {
   border-color: var(--line);
   color: var(--text);
+}
+
+.btn {
+  font-family: var(--sans);
+}
+
+.btn-primary {
+  @include cut-corner;
+  padding: 0.65rem 1.6rem 0.65rem 1.2rem;
+  font-weight: 600;
 }
 
 .btn:focus,
@@ -305,4 +509,50 @@ body::before {
   * {
     transition: none !important;
   }
+}
+
+// Going from one department to another, the new page wipes in behind an edge
+// with the same 45 degree step as the traces, a line of accent ahead of it. The
+// navbar stays put. Pages within a department simply load. The choice between
+// the two is made in assets/js/transitions.js.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+// The line is this color showing between the two pages.
+::view-transition {
+  background: var(--accent);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: trace-wipe-in 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+::view-transition-old(root) {
+  animation-name: trace-wipe-out;
+}
+
+@keyframes trace-wipe-in {
+  from { clip-path: polygon(0 0, 0 0, 0 40%, -20vh 60%, -20vh 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 120vw 0, 120vw 40%, calc(120vw - 20vh) 60%, calc(120vw - 20vh) 100%, 0 100%); }
+}
+
+@keyframes trace-wipe-out {
+  from { clip-path: polygon(300vw 0, 10px 0, 10px 40%, calc(10px - 20vh) 60%, calc(10px - 20vh) 100%, 300vw 100%); }
+  to { clip-path: polygon(300vw 0, calc(120vw + 10px) 0, calc(120vw + 10px) 40%, calc(120vw + 10px - 20vh) 60%, calc(120vw + 10px - 20vh) 100%, 300vw 100%); }
+}
+
+// Titles that need two lines get two of about the same length.
+h1, h2, h3,
+.deck-title,
+.deck-name {
+  text-wrap: balance;
 }

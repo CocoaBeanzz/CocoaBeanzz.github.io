@@ -1,0 +1,26 @@
+{%- comment -%}
+An RSS feed of a department's newest posts, for pages/<department>/feed.xml.
+Those files are only front matter. The department comes from their folder, as
+for every page. Announced to feed readers by _includes/head.html.
+{%- endcomment -%}
+{%- assign section = site.data.sections | where: "id", page.section | first -%}
+{%- assign feed_posts = site.posts | where_exp: "post", "post.sections contains page.section" -%}
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ section.name | xml_escape }}{% if section.name == site.title %} {{ section.title | xml_escape }}{% endif %}</title>
+<link>{{ page.section | prepend: "/" | append: "/blog/" | absolute_url }}</link>
+<atom:link href="{{ page.url | absolute_url }}" rel="self" type="application/rss+xml"/>
+<description>{{ site.description | strip_html | strip_newlines | xml_escape }}</description>
+{%- for post in feed_posts limit: 20 %}
+{%- assign post_address = post.external_url | default: post.url | absolute_url | xml_escape %}
+<item>
+<title>{{ post.title | xml_escape }}</title>
+<link>{{ post_address }}</link>
+<guid>{{ post_address }}</guid>
+<pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+<description>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 300 | xml_escape }}</description>
+</item>
+{%- endfor %}
+</channel>
+</rss>

@@ -5,8 +5,108 @@
 // text stay a comfortable length, wide enough for side-by-side figures.
 .prose {
   max-width: 1040px;
-  margin: clamp(2rem, 5vw, 4rem) auto 0;
-  font-size: 1.05rem;
+  margin: clamp(2rem, 5vw, 4rem) 0 0; // on the page's left edge, by its line
+  font-size: 1.125rem;
+
+  // .bleed assumes a centered parent. This one starts at the page's left edge.
+  > .bleed {
+    margin-left: calc(-1 * max(var(--gutter), (var(--window) - var(--page-max)) / 2) - var(--rail, 0px));
+  }
+}
+
+// Running text keeps to about 80 characters a line. Pictures, tables, code
+// and anything else in the column still use its full width.
+.prose > p:not(:has(img, iframe, video)),
+.prose > ul:not([class]), // lists with a class (timeline, tags) lay themselves out
+.prose > ol:not([class]),
+.prose > blockquote,
+.project-embed > p:not(:has(img, iframe, video)),
+.project-embed > ul {
+  max-width: 46rem;
+}
+
+// A clip typed into a page keeps its shape at any width. Many have their size
+// in pixels in the markup, which would run off a phone.
+.prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// A game's description from Steam (_plugins/article.rb): clip and text side by
+// side, changing sides every row. A line from the foot of each clip runs under
+// its text to the edge of the page.
+.prose:has(.steam-rows) {
+  max-width: none;
+}
+
+.steam-rows {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5.5rem);
+  margin-top: 2rem;
+}
+
+.page .markdown-body .steam-row {
+  h2 {
+    margin: 0 0 0.75rem;
+    padding-left: 0;
+
+    &::before,
+    &::after {
+      display: none; // the row's own line does this
+    }
+  }
+
+  p {
+    max-width: 34rem;
+    margin: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .steam-row:has(.bb_img_ctn) {
+    --column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--column-gap);
+
+    > div {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 1.5rem;
+
+      &::after {
+        @include leader-line;
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: calc(-1 * var(--column-gap));
+        width: calc(100% + var(--column-gap));
+      }
+    }
+
+    &:nth-child(even) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+      > div {
+        grid-row: 1;
+        grid-column: 1;
+
+        &::after {
+          left: 0;
+          transform: scaleX(-1);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .steam-row > div {
+    margin-top: 1.25rem;
+  }
 }
 
 // KaTeX draws math at 1.21em by default, which sets inline formulas visibly
@@ -23,14 +123,103 @@ body .katex-display > .katex { font-size: 1.21em; }
 // ---------------------------------------------------------------------------
 
 .post-header {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+
+  &.has-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start; // the title would move down when the picture arrives
+  }
+}
+
+.post-picture {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+
+  // Whole, in its own shape: covers are square, screenshots are wide.
+  img,
+  .markdown-body & img {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    margin: 0;
+    object-fit: contain;
+  }
+}
+
+.post-heading {
+  position: relative;
+  z-index: 1;
+
+  .has-cover & {
+    grid-row: 1;
+    grid-column: 1;
+    padding-right: 2rem;
+  }
 }
 
 .markdown-body .post-title {
-  margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.4rem, 5.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+
+  // Over 27 characters (set in the header includes). At full size only a word
+  // or two would fit on a line beside the picture.
+  &.is-long {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+}
+
+// A project with a wide screenshot (`banner`) opens on it, across the window,
+// with its title where a landing has its intro (.hero in _landing.scss).
+.project-hero {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+
+  .post-title {
+    margin-bottom: 0.6rem;
+  }
+
+  .project-genre {
+    margin: 0 0 0.75rem;
+  }
+
+  .project-spec {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .markdown-body & .hero-image {
+    position: absolute;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+}
+
+.prose:has(> .project-hero) {
+  margin-top: 0; // the picture starts at the navbar
+}
+
+@media (max-width: 767.98px) {
+  .post-header.has-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-picture {
+    grid-column: 1;
+  }
+
+  .has-cover .post-heading {
+    grid-row: 2;
+    margin-top: 1.75rem;
+    padding-right: 0;
+  }
+
 }
 
 .post-metadata {
@@ -41,6 +230,24 @@ body .katex-display > .katex { font-size: 1.21em; }
   margin: 0;
   color: var(--text-dim);
   font-size: 0.9rem;
+
+  + .post-metadata {
+    margin-top: 0.75rem;
+  }
+
+  > span {
+    font-family: var(--mono);
+  }
+}
+
+.markdown-body .post-project {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 .markdown-body .post-tag {
@@ -67,25 +274,25 @@ body .katex-display > .katex { font-size: 1.21em; }
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 700;
     line-height: 1.02;
-    letter-spacing: -0.02em;
+  }
+
+  > h1 + p {
+    margin-top: 1.25rem;
   }
 
   // A second-level heading starts a new part of the page (Videos, Soundtrack,
   // Gallery ...), so it gets a rule and room above it.
   h2 {
     margin: clamp(3rem, 6vw, 4.5rem) 0 1.25rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
     font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     font-weight: 600;
     line-height: 1.1;
-    letter-spacing: -0.01em;
   }
 
   h3 {
-    margin: 2.5rem 0 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 600;
+    margin: 2.75rem 0 0.75rem;
+    font-size: 1.75rem;
+    font-weight: 700;
   }
 
   h4,
@@ -144,7 +351,7 @@ body .katex-display > .katex { font-size: 1.21em; }
   blockquote {
     margin: 2rem 0;
     padding: 0.25rem 0 0.25rem 1.25rem;
-    border-left: 3px solid var(--accent);
+    border-left: 1px solid var(--lit);
     color: var(--text-dim);
     font-size: 1.15rem;
   }
@@ -155,9 +362,22 @@ body .katex-display > .katex { font-size: 1.21em; }
     margin-bottom: 1.6em;
     padding: 1em 1.5em;
     overflow: auto;
-    font-family: monospace;
+    @include quiet-scrollbar;
+    font-family: var(--mono);
     font-size: 14px;
     line-height: 20px;
+  }
+
+  // highlight.js gives the code its own padding and background. Without this
+  // it sits in a second, lighter frame.
+  // The highlighter scrolls the code itself, not the box around it.
+  pre > code.hljs {
+    @include quiet-scrollbar;
+  }
+
+  pre:has(> code.hljs) {
+    padding: 0;
+    background: none;
   }
 
   code.highlighter-rouge {
@@ -178,18 +398,31 @@ body .katex-display > .katex { font-size: 1.21em; }
     display: block;
     margin: 1rem 0;
     overflow-x: auto;
+    @include quiet-scrollbar;
 
     td,
     th {
-      padding: 8px 16px;
-      border: 1px solid var(--line);
+      padding: 0.6rem 2rem 0.6rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
     }
 
     th {
-      background-color: var(--accent);
       color: #fff;
-      font-weight: 500;
+      font-weight: 600;
       text-align: left;
+    }
+
+    thead th {
+      border-bottom: 1px solid var(--trace);
+      vertical-align: bottom;
+    }
+
+    @media (max-width: 575.98px) {
+      td,
+      th {
+        padding-right: 1rem;
+      }
     }
   }
 
@@ -204,7 +437,63 @@ body .katex-display > .katex { font-size: 1.21em; }
     > .col {
       flex: 1 1 280px;
       min-width: 0; // lets wide content (code, figures) shrink with the column
+
+      // Pages set column shares inline (style="max-width:35%"). Those are for
+      // two columns side by side. Once stacked on a phone they would leave a
+      // thumbnail-sized video, so every column takes the full width there.
+      @media (max-width: 575.98px) {
+        flex-basis: 100%;
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
     }
+
+    // Four stay level: all in a line, or two and two where that is too tight.
+    @media (min-width: 576px) {
+      &:has(> .col:nth-child(4):last-child) > .col {
+        flex-basis: 40%;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      &:has(> .col:nth-child(4):last-child) > .col {
+        flex-basis: 20%;
+      }
+    }
+
+    // Bootstrap hangs a row 15px out on both sides and its columns pad that
+    // back in. Some pages put figures or paragraphs straight into a row with
+    // no column, so that row must not hang out or its content would poke past
+    // the text edge. (Written as "with columns" because Jekyll's old Sass
+    // silently drops the condition from the :not(:has()) form.)
+    margin-right: 0;
+    margin-left: 0;
+
+    &:has(> .col) {
+      margin-right: -15px;
+      margin-left: -15px;
+
+      // Already inside the outdent, so a second one would go off screen.
+      > .row {
+        margin-right: 0;
+        margin-left: 0;
+      }
+    }
+
+    > p {
+      flex: 0 0 100%;
+      margin-bottom: 0; // row-gap already separates them
+    }
+
+    > .row {
+      flex: 1 1 100%;
+    }
+  }
+
+  // A column placed straight inside a column would be padded twice.
+  .col > .col {
+    padding-right: 0;
+    padding-left: 0;
   }
 
   // Line under a figure ("Fig. 1: ..."). Marked in the page with
@@ -219,19 +508,19 @@ body .katex-display > .katex { font-size: 1.21em; }
   // Forms written straight into a page (the contact page). Dark fields with
   // a hairline outline so they read as inputs on the dark canvas.
   form {
-    max-width: 720px;
+    max-width: 46rem; // same as the running text
 
     label {
-      margin: 1rem 0 0.25rem;
+      display: block;
+      margin: 1.25rem 0 0.35rem;
       color: var(--text-dim);
       font-size: 0.9rem;
     }
 
     input,
     textarea {
-      // The page sets its own widths inline; this only caps them on phones.
-      max-width: 100%;
-      min-width: calc(min(100%, 320px));
+      display: block;
+      width: 100%;
       padding: 0.6rem 0.9rem;
       border: 1px solid var(--line);
       border-radius: 0;
@@ -244,11 +533,17 @@ body .katex-display > .katex { font-size: 1.21em; }
       }
     }
 
+    // An address never needs the full line.
+    input[type="email"] {
+      max-width: 22rem;
+    }
+
     button[type="submit"] {
-      margin-top: 1rem;
-      padding: 0.7rem 2rem;
+      margin: 1.25rem 0;
+      padding: 0.7rem 2.5rem 0.7rem 2rem;
       border: none;
-      background: var(--accent);
+      background-color: var(--accent);
+      @include cut-corner(14px);
       color: #fff;
       font-weight: 600;
 
@@ -315,13 +610,16 @@ body .katex-display > .katex { font-size: 1.21em; }
 
 .toc-nav {
   position: sticky;
-  top: 69px; // height of .site-nav
+  top: 53px; // height of .site-nav less its notch, which it closes
   z-index: 1020; // under the navbar's menu, over the page
   display: flex;
   gap: 2rem;
   margin: 0 0 2.5rem;
-  padding: 0.9rem 0;
-  overflow-x: auto;
+  padding: 1.6rem 3rem 0.9rem 0; // the last entry clears the fade
+  @include strip;
+  // Fades out at the right, where there may be more.
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 3rem);
+  mask-image: linear-gradient(to left, transparent, #000 3rem);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--bg);
@@ -329,14 +627,89 @@ body .katex-display > .katex { font-size: 1.21em; }
 
   a {
     color: var(--text-dim);
-    font-size: 0.85rem;
+    font-family: var(--sans);
+    font-size: 1rem;
     font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     text-decoration: none;
 
-    &:hover {
+    &:hover,
+    &[aria-current] {
       color: #fff;
+    }
+
+    // Set by assets/js/contents.js on the section being read.
+    &[aria-current] {
+      box-shadow: 0 1px 0 #fff;
+    }
+  }
+}
+
+// With room for it, the contents bar becomes a rail beside the text, each
+// section a branch off the line down the page. contents.js moves it to the top
+// of the article and says how many entries it has (--entries), from which each
+// one gets its share of the window, so the whole list is in view. A list too
+// long even for that scrolls along with the reader.
+@media (min-width: 1200px) {
+  .prose:has(> .toc-nav) {
+    --rail: 15rem;
+    max-width: none;
+    padding-left: var(--rail);
+
+    // The rail has the branches here.
+    > h2::before {
+      display: none;
+    }
+  }
+
+  .prose > .toc-nav {
+    --room: calc(100vh - 69px - 5rem);
+    --row: calc(max(1.2rem, min(2.1rem, var(--room) / var(--entries, 12))));
+    top: calc(69px + 2.5rem);
+    float: left; // with the margins below it takes no room from the text
+    display: block;
+    width: 14rem;
+    max-height: var(--room);
+    margin: 0 calc(var(--rail) + var(--bus-gap) - 14rem) 0 calc(-1 * var(--rail) - var(--bus-gap));
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    border: 0;
+    background: none;
+
+    a {
+      position: relative;
+      display: block;
+      height: var(--row);
+      padding-left: 1.75rem;
+      overflow: hidden;
+      font-size: calc(min(1rem, var(--row) * 0.72));
+      line-height: var(--row);
+      text-overflow: ellipsis;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: calc(50% - 12px);
+        left: 0;
+        width: 1.25rem;
+        height: 14px;
+        background: var(--trace);
+        clip-path: $branch;
+      }
+
+      &:hover {
+        color: var(--accent-text);
+      }
+
+      &[aria-current] {
+        box-shadow: none;
+
+        &::before {
+          background: #fff;
+        }
+      }
     }
   }
 }
@@ -344,6 +717,136 @@ body .katex-display > .katex { font-size: 1.21em; }
 // ---------------------------------------------------------------------------
 // Project intro: the title image beside the project's description.
 // ---------------------------------------------------------------------------
+
+// Project header built from front matter (_includes/projects/header.html). The
+// layout is the post header's.
+.project-top {
+  .project-genre {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 1.15rem;
+  }
+
+  .project-spec {
+    margin: 1rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .link-buttons {
+    margin: 1.25rem 0 0;
+  }
+
+  &.is-embed {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.project-logo {
+  margin: 0 0 0.75rem;
+
+  .markdown-body & img {
+    max-width: calc(min(100%, 520px));
+    margin: 0;
+  }
+}
+
+// Picture and text side by side (_includes/elements/beside.html).
+.beside {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  margin: 2.5rem 0;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &.is-flipped .beside-media {
+    @media (min-width: 768px) {
+      order: 1;
+    }
+  }
+
+  .video,
+  .beside-text > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.markdown-body .beside-media img {
+  width: 100%;
+  margin: 0;
+}
+
+// Pictures typed on consecutive lines, and captions (_plugins/article.rb).
+.picture-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(min(100%, 240px)), 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+
+  figure {
+    margin: 0;
+  }
+}
+
+.markdown-body figure img:not(.emoji) {
+  display: block;
+  margin: 0 auto;
+}
+
+.markdown-body .picture-row img:not(.emoji) {
+  width: 100%;
+}
+
+.markdown-body figcaption {
+  margin-top: 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.article-video {
+  display: block;
+  width: 100%;
+  margin: 2rem 0;
+}
+
+// A PDF shown in the page (elements/file-viewer.html).
+.paper {
+  display: block;
+  width: 100%;
+  height: calc(min(1000px, 88vh));
+}
+
+// Whose work it is: a small logo with a line of text beside it.
+.markdown-body .credit-line p {
+  // Not a flex row, which would split the text at every link.
+  position: relative;
+  min-height: 5rem;
+  padding-left: 8.25rem;
+  align-content: center;
+
+  img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 7rem;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+
+// A remark set apart. In markdown, {: .note} on the line under a paragraph.
+.markdown-body .note {
+  max-width: 46rem;
+  margin: 2rem 0;
+  padding: 1rem 1.5rem 1rem 1.25rem;
+  @include cut-corner(1.2rem);
+  background: #221d28;
+}
 
 .project-intro {
   display: grid;
@@ -394,14 +897,15 @@ body .katex-display > .katex { font-size: 1.21em; }
   }
 
   a {
-    padding: 0.65rem 1.4rem;
-    border: 1px solid var(--line);
+    padding: 0.65rem 1.6rem 0.65rem 1.2rem;
+    background: #221d28;
+    @include cut-corner;
     color: var(--text);
+    font-family: var(--sans);
     font-weight: 600;
     text-decoration: none;
 
     &:hover {
-      border-color: var(--accent);
       background: var(--accent);
       color: #fff;
     }
@@ -450,6 +954,10 @@ body .katex-display > .katex { font-size: 1.21em; }
     margin: 0;
     object-fit: cover;
     transition: transform 400ms ease;
+
+    &.is-whole {
+      object-fit: contain;
+    }
   }
 
   &:hover img {
@@ -495,8 +1003,10 @@ body .katex-display > .katex { font-size: 1.21em; }
   }
 }
 
+// 646px is the width Steam draws it for.
 .steam-widget {
   width: 100%;
+  max-width: 646px;
   height: 190px;
   margin: 1.5rem 0;
 }
@@ -514,10 +1024,8 @@ body .katex-display > .katex { font-size: 1.21em; }
 .gallery-track {
   display: flex;
   gap: 0.5rem;
-  overflow-x: auto;
+  @include strip;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
 }
 
 .gallery-item {
@@ -663,22 +1171,106 @@ body .katex-display > .katex { font-size: 1.21em; }
 // Title, the embed as the centerpiece, where to listen, then lyrics.
 // ---------------------------------------------------------------------------
 
-.release {
-  max-width: 1040px;
-  margin: clamp(2rem, 5vw, 4rem) auto 0;
+// The artwork, whole, beside the title.
+.release-header {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  --column-gap: clamp(1.5rem, 5vw, 4rem);
+  gap: var(--column-gap);
+  margin: clamp(2rem, 5vw, 4rem) 0;
+
+  // A line from the foot of the cover, under the title, and up at 45 degrees.
+  > :last-child {
+    position: relative;
+    padding-bottom: 1.5rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: calc(-1 * var(--column-gap));
+      width: calc(100% + var(--column-gap));
+      @include leader-line;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    --column-gap: 0px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
 }
 
-.release-header {
-  margin-bottom: 1.5rem;
-  text-align: center;
+.release-cover {
+  position: relative;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+// As large as its longest line allows (`--letters`, from _layouts/release.html),
+// so a short name fills the width beside the cover.
+.release-header > :last-child {
+  container-type: inline-size;
 }
 
 .release-title {
-  margin: 0.5rem 0 0;
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  margin: 0;
+  font-size: clamp(2.25rem, calc(142cqi / var(--letters)), 11rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 0.95;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.release-date {
+  margin: 1rem 0 0;
+  color: var(--text-dim);
+  font-family: var(--mono);
+}
+
+// What to do with it: Play, then where else to listen.
+.release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+
+  .link-buttons {
+    margin: 0;
+
+    p {
+      justify-content: flex-start;
+    }
+  }
+}
+
+.release-play {
+  @include cut-corner;
+  padding: 0.65rem 2rem;
+  border: 0;
+  background-color: var(--accent);
+  color: #fff;
+  font-family: var(--sans);
+  font-weight: 700;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.75em;
+    margin-right: 0.6em;
+    background-color: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  &:hover {
+    background-color: #fff;
+    color: #000;
+  }
 }
 
 .release-centerpiece .video {
@@ -707,6 +1299,18 @@ body .katex-display > .katex { font-size: 1.21em; }
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   border: 0;
+
+  &.is-bar {
+    width: 100%;
+    height: 166px;
+    aspect-ratio: auto;
+  }
+}
+
+.section-kpresto .release > .release-body .lyrics {
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 // Description under a release (a release with `body: notes`). Set as
@@ -770,7 +1374,7 @@ body .katex-display > .katex { font-size: 1.21em; }
   h2,
   h3 {
     margin: 3.5rem 0 1.25rem;
-    color: var(--accent-text);
+    color: var(--text-dim);
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -804,7 +1408,7 @@ body .katex-display > .katex { font-size: 1.21em; }
     padding: 0.45rem 0.7rem;
     border: 1px solid var(--line);
     border-radius: 0;
-    background: var(--surface);
+    background-color: #000;
     color: var(--text);
     font-size: 0.95rem;
 
@@ -814,21 +1418,36 @@ body .katex-display > .katex { font-size: 1.21em; }
     }
   }
 
-  .kl-search { flex: 1 1 16rem; min-width: 0; }
-  select { flex: 0 1 auto; max-width: 100%; }
+  // The same prompt as the site's other search fields.
+  .kl-search {
+    flex: 1 1 16rem;
+    min-width: 0;
+    padding-left: 2rem;
+    background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' fill='none' stroke='%238f8897' stroke-width='2.5'%3E%3Cpath d='M1 1l7 6-7 6'/%3E%3C/svg%3E") 0.75rem center no-repeat;
+    font-family: var(--mono);
+  }
+
+  select {
+    flex: 0 1 auto;
+    max-width: 100%;
+    padding-right: 2rem;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238f8897' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 0.7rem center no-repeat;
+  }
 
   .kl-count {
     margin-left: auto;
     color: var(--text-dim);
+    font-family: var(--mono);
     font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
   }
 
   .kl-scroll {
     max-height: 70vh;
     overflow: auto;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    @include quiet-scrollbar;
+    border-bottom: 1px solid var(--trace);
   }
 
   table.kl-table {
@@ -853,8 +1472,27 @@ body .katex-display > .katex { font-size: 1.21em; }
       top: 0;
       z-index: 1;
       padding: 0;
-      background: var(--accent);
+      border: 0;
+      // The line and the tick where the column starts are painted, because a
+      // collapsed border doesn't stay with a pinned header.
+      background:
+        linear-gradient(var(--lit) 0 0) left bottom / 1px 6px no-repeat,
+        linear-gradient(var(--trace) 0 0) left bottom / 100% 1px no-repeat,
+        #000;
+      color: var(--text-dim);
       white-space: nowrap;
+
+      // The column it is sorted by.
+      &[aria-sort] {
+        background:
+          linear-gradient(var(--accent) 0 0) left bottom / 100% 2px no-repeat,
+          #000;
+        color: #fff;
+      }
+
+      button:hover {
+        color: #fff;
+      }
 
       // Sort controls fill the whole header cell so the target is the cell.
       button {
@@ -877,12 +1515,188 @@ body .katex-display > .katex { font-size: 1.21em; }
     tbody tr { background: none; }
 
     .kl-artist { color: var(--text-dim); font-size: 0.85rem; }
-    .kl-year { font-variant-numeric: tabular-nums; }
+    .kl-year { font-family: var(--mono); }
     .kl-evidence { color: var(--text-dim); min-width: 16rem; }
   }
 
   .kl-empty {
     margin: 1rem 0.75rem;
     color: var(--text-dim);
+  }
+}
+
+
+// ---------------------------------------------------------------------------
+// Tag pages (_includes/blog/tags.html): one dated line per post
+// ---------------------------------------------------------------------------
+
+// The bar above the first group already ends in a rule.
+.markdown-body .toc-nav + .tag-group h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tag-posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // Scoped under .markdown-body so the underlined link style does not apply:
+  // on a page that is nothing but links it only adds lines.
+  .markdown-body & a {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.35rem 0;
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0.6rem 0;
+    }
+
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent-text);
+    }
+  }
+
+  time {
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.9rem;
+  }
+}
+
+.toc-nav small {
+  margin-left: 0.2rem;
+  color: var(--text-dim);
+  font-family: var(--mono);
+}
+
+// ---------------------------------------------------------------------------
+// Links page (pages/links.md)
+// ---------------------------------------------------------------------------
+
+.links-page {
+  max-width: 480px;
+  margin: 0 auto;
+
+  // Wide screens: the photo stays put beside the links.
+  @media (min-width: 992px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    max-width: 1000px;
+  }
+
+  h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0 0 4px;
+  }
+
+  // Every destination is a solid row with its arrow, the store included,
+  // which is a heading of its own.
+  h2 a,
+  li a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 1.1rem;
+    @include cut-corner(0.9rem);
+    background: #221d28;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+      content: "\2192";
+      color: var(--accent-text);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--accent);
+
+      &::after {
+        color: #fff;
+      }
+    }
+  }
+
+  h2 a {
+    background: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    &:hover,
+    &:focus-visible {
+      background: #fff;
+      color: #000;
+
+      &::after {
+        color: #000;
+      }
+    }
+  }
+}
+
+// The wordmark lies over the bottom of the photo on a black strip.
+.links-photo {
+  display: flex;
+  flex-direction: column-reverse;
+  margin-bottom: 1.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+
+  img:first-child {
+    position: relative;
+    width: 82%;
+    margin-top: -3.5rem;
+    padding: 0.9rem 1.2rem 0 0;
+    background: #000;
+  }
+
+  @media (min-width: 992px) {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
+
+// The shop card of a product (Ko-fi, through iframely).
+.markdown-body .iframely-embed {
+  margin: 1.5rem 0;
+}
+
+// A picture that opens in full (_plugins/article.rb).
+.markdown-body .picture-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.lightbox.is-single {
+  .gallery-prev,
+  .gallery-next,
+  .lightbox-count {
+    display: none;
   }
 }

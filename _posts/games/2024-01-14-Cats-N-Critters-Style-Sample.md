@@ -15,8 +15,8 @@ Instruments: Orchestra
 
 This is the first sketch of the musical style for the upcoming dungeon-crawling party game Cats N Critters.
 
-<div class="row" markdown="1">
 ## Music Pillars
+
 <div class="row" markdown="1">
 <div class="col" markdown="1">
 ##### Bordering the Theater of the Mind
@@ -42,10 +42,9 @@ The style spans Baroque (circa 1700) and Romantic (circa 1850) genres, avoiding 
 The game’s sound invites new players and captivates them with twists and turns of continuous variation.
 </div>
 </div>
-</div>
 
-<div class="row" markdown="1">
 ## Thematic Guidelines
+
 <div class="row" markdown="1">
 <div class="col" markdown="1" style="min-width:45%; max-width:45%;">
 #### Core Style Elements (The "Do"s)
@@ -66,7 +65,6 @@ The game’s sound invites new players and captivates them with twists and turns
 -	Blues scale
 </div>
 
-</div>
 </div>
 
 ## Instrumentation

@@ -1,7 +1,8 @@
 {%- comment -%}
 The Shows tab. A show is any post in this department tagged Shows.
 Shows dated today or later are "upcoming" and get the large row, soonest
-first. Everything else is listed newest first as compact rows.
+first. Everything else is listed newest first. Both are laid out by
+tour-list.html.
 {%- endcomment -%}
 {%- assign shows = site.posts | where_exp: "item", "item.sections contains page.section" | where_exp: "post", "post.tags contains 'Shows'" -%}
 {%- assign today = site.time | date: "%Y%m%d" -%}
@@ -19,18 +20,16 @@ first. Everything else is listed newest first as compact rows.
 
 {%- if upcoming_shows.size > 0 -%}
 <section class="band">
-    <h2 class="section-heading">Upcoming Shows:</h2>
-    {% for post in upcoming_shows reversed %}
-        {% include shows/show-row.html details="true" upcoming="true" %}
-    {% endfor %}
+    <h2 class="section-heading">Upcoming Shows</h2>
+    {% assign show_list = upcoming_shows | reverse %}
+    {% include shows/tour-list.html upcoming="true" %}
 </section>
 {%- endif -%}
 
 {%- if past_shows.size > 0 -%}
 <section class="band">
-    <h2 class="section-heading">Past Shows:</h2>
-    {% for post in past_shows %}
-        {% include shows/show-row.html details="true" %}
-    {% endfor %}
+    <h2 class="section-heading">Past Shows</h2>
+    {% assign show_list = past_shows %}
+    {% include shows/tour-list.html %}
 </section>
 {%- endif -%}

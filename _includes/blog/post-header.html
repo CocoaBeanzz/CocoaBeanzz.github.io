@@ -1,0 +1,45 @@
+{%- comment -%}
+Top of a post: its cover, the title set over it in strips, then date, read
+time, the project it is about and its tags. Used by _layouts/page.html.
+
+The cover is left out when the post already shows the same image itself.
+Each tag links to its entry on the department's tag page. "Highlight" is a
+sorting flag, not a topic, so it is not shown.
+{%- endcomment -%}
+{%- assign show_cover = false -%}
+{%- if page.image -%}
+    {%- unless content contains page.image -%}{%- assign show_cover = true -%}{%- endunless -%}
+{%- endif -%}
+{%- assign read_minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+<header class="post-header{% if show_cover %} has-cover{% endif %}">
+  {%- if show_cover %}
+  <div class="post-picture" id="page-picture"><img src="{{ page.image | thumb: 960 }}" alt=""></div>
+  {%- endif %}
+  <div class="post-heading">
+    <h1 class="post-title{% if page.title.size > 27 %} is-long{% endif %}"><span>{{ page.title }}</span></h1>
+    <p class="post-metadata">
+      {%- comment -%}
+      "updated" is optional front matter (YYYY-MM-DD) for posts whose
+      content changed after they went live, like a show recap added after
+      the announcement. Site-wide formatting passes don't count. It sits in
+      the same span as the date so the flex gap never splits the pair.
+      {%- endcomment %}
+      <span>{{ page.date | date_to_long_string }}
+        {%- if page.updated %} (Updated: {{ page.updated | date_to_long_string }}){% endif -%}
+      </span>
+      <span>{{ read_minutes }} min</span>
+      {%- assign post_project = site.projects | where: "name", page.project | first -%}
+      {%- if page.project and post_project %}
+      <a class="post-project" href="{{ post_project.external_url | default: post_project.url | relative_url }}">{{ page.project }}</a>
+      {%- endif %}
+    </p>
+    <p class="post-metadata">
+      {%- for tag in page.tags -%}
+        {%- unless tag == "Highlight" -%}
+        {%- assign tag_anchor = tag | slugify %}
+      <a class="post-tag" href="{{ page.section | prepend: '/' | append: '/blog/tags#' | append: tag_anchor | relative_url }}">{{ tag }}</a>
+        {%- endunless -%}
+      {%- endfor %}
+    </p>
+  </div>
+</header>

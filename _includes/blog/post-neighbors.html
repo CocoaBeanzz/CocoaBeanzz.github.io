@@ -1,0 +1,29 @@
+{%- comment -%}
+Links to the posts before and after this one in its own department.
+Show announcements are only neighbors to each other, since they have a tab of
+their own and are not in the blog listing.
+{%- endcomment -%}
+{%- assign is_show = false -%}{%- if page.tags contains "Shows" -%}{%- assign is_show = true -%}{%- endif -%}
+{%- assign newer = nil -%}{%- assign older = nil -%}{%- assign passed = false -%}
+{%- for candidate in site.posts -%}
+    {%- unless candidate.sections contains page.section -%}{%- continue -%}{%- endunless -%}
+    {%- assign candidate_is_show = false -%}{%- if candidate.tags contains "Shows" -%}{%- assign candidate_is_show = true -%}{%- endif -%}
+    {%- if candidate_is_show != is_show -%}{%- continue -%}{%- endif -%}
+    {%- if candidate.url == page.url -%}
+        {%- assign passed = true -%}
+    {%- elsif passed -%}
+        {%- assign older = candidate -%}{%- break -%}
+    {%- else -%}
+        {%- assign newer = candidate -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- if newer or older %}
+<nav class="post-neighbors" aria-label="More posts">
+  {%- if older %}
+  <a class="is-older" href="{{ older.url | relative_url }}" rel="prev"><time>{{ older.date | date_to_string }}</time><span>{{ older.title }}</span></a>
+  {%- endif %}
+  {%- if newer %}
+  <a class="is-newer" href="{{ newer.url | relative_url }}" rel="next"><time>{{ newer.date | date_to_string }}</time><span>{{ newer.title }}</span></a>
+  {%- endif %}
+</nav>
+{%- endif -%}

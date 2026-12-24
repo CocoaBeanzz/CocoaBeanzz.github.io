@@ -4,31 +4,16 @@ role: Composer
 tools: [C#, Unity]
 tags: [Video Game, Highlight]
 image: "/docs/assets/images/projects/were-tethered-together/edited/wtt-1-crop.png"
+banner: /docs/assets/images/projects/were-tethered-together/wtt-8.png
 description: Charming and creepy atmospheric puzzle platformer.
 also_in: [cocoabeanz]
+genre: Platformer, Puzzle, Horror
+cover: "/docs/assets/images/projects/were-tethered-together/edited/wtt-1-crop.png"
+links:
+  - { label: "Available for Free on Steam", url: "https://store.steampowered.com/app/2578110/Were_Tethered_Together/" }
+steam: 2578110
 ---
 
-<div class="project-header" markdown="1">
-# We're Tethered Together
-(Platformer, Puzzle, Horror)
-
-[Available for Free on Steam](https://store.steampowered.com/app/2578110/Were_Tethered_Together/)
-</div>
-
-{% capture list_items %}
-Videos
-Soundtrack
-Gallery
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-{% include elements/steam-widget.html id="2578110" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/were-tethered-together/edited/wtt-1-crop.png" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 Cast into an ancient crypt, survive the horrors that dwell below, and ascend from despair with your unexpected companion in this 2D puzzle platformer. Take risks to evade the petrifying gaze from beyond the dark.
 
 Offered as sacrifice, you play as a character desperately seeking escape from a dark presence lurking within the catacombs. Trapped below, danger lurks in a world frozen by fear.
@@ -38,8 +23,6 @@ With the help of a mysterious guide, you're not alone on your journey. To surviv
 Originally created as a submission for the Brackey's Game Jam 2022 and ranked 14th place, "We're Tethered Together" has been redeveloped from the ground up.
 
 Will you escape... or become another offering?
-</div>
-</div>
 
 ## Videos
 <div class="media-grid">

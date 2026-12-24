@@ -1,0 +1,14 @@
+{%- comment -%}
+Where to listen to a release: a button per entry of its `links`.
+Expects links=release.links. Used by _layouts/release.html and
+elements/release.html.
+{%- endcomment -%}
+{%- if include.links %}
+<nav class="link-buttons release-links">
+<p>
+{%- for link in include.links %}
+<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+{%- endfor %}
+</p>
+</nav>
+{%- endif -%}

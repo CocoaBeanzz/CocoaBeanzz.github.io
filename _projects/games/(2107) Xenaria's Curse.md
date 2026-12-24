@@ -6,26 +6,11 @@ tags: [Video Game]
 image: /docs/assets/images/projects/xenarias-curse/edits/album-crop.jpg
 description: Wave defense arcade shooter.
 also_in: [cocoabeanz]
+genre: Arcade, Bullet Hell
+cover: "/docs/assets/images/projects/xenarias-curse/edits/album-crop.jpg"
 ---
 
-<div class="project-header" markdown="1">
-# Xenaria's Curse
-(Arcade, Bullet Hell)
-</div>
-
-{% capture list_items %}
-Soundtrack
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/xenarias-curse/edits/album-crop.jpg" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 A pirate wizard fends off waves of possessed souls to ascend the mountain and escape Xenaria's Curse.
-</div>
-</div>
 
 ## Soundtrack
 (Chiptune, Electronic)\

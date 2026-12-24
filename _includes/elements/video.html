@@ -6,6 +6,10 @@ videos stays fast.
     {% include elements/video.html id="YouTubeVideoId" %}
     {% include elements/video.html id="YouTubeVideoId" list="PlaylistId" %}
 
+    {% include elements/video.html id="YouTubeVideoId" poster="/docs/assets/images/..." %}
+
+`poster` shows that picture, whole, in place of YouTube's thumbnail.
+
 An id written the old way, with the playlist attached ("VideoId&list=..."),
 also works: the part after & is passed to the player and kept out of the
 thumbnail address.
@@ -18,7 +22,7 @@ thumbnail address.
 {%- endif -%}
 <div class="video" data-video-id="{{ video_id }}"{% if video_params != "" %} data-video-params="{{ video_params }}"{% endif %}>
 <button class="video-poster" type="button" aria-label="Play video">
-<img src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" alt="" loading="lazy">
+{% if include.poster %}<img class="is-whole" src="{{ include.poster | thumb: 960 }}" alt="" loading="lazy">{% else %}<img src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg" alt="" loading="lazy">{% endif %}
 <span class="video-play"></span>
 </button>
 </div>

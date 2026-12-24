@@ -1,90 +1,401 @@
-// Show listings (_includes/shows/show-row.html): one show per line with its
-// poster thumbnail, date, title and venue.
+// Show listings (_includes/shows/tour-list.html), set like a tour poster:
+// the tour's name once on the left, its dates down the right with the city
+// as the largest thing on each line.
 
-.show-row {
+.tour {
   display: grid;
-  grid-template-columns: 64px 11rem 1fr auto;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.75rem 0.75rem 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
-  text-decoration: none !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  // The name's row hugs it, so the route starts right underneath.
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
 
-  &:first-of-type {
-    border-top: 1px solid var(--line);
+// The heading brings its own line.
+.section-heading + .tour {
+  padding-top: 0;
+  border-top: 0;
+}
+
+// On a wide window every tour keeps nearly half the page for its name and the
+// map of its route, and the venue goes under its city.
+@media (min-width: 992px) {
+  .tour:not(.tour-upcoming) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    column-gap: 5rem;
+
+    .tour-name {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .tour-year {
+      font-family: var(--mono);
+      font-size: 1rem;
+    }
+
+    .show-row {
+      grid-template-columns: 4.5rem minmax(0, 1fr) 56px;
+      gap: 0 1.25rem;
+    }
+
+    .show-row-city {
+      align-self: end;
+    }
+
+    .show-row-date,
+    .show-row-image {
+      grid-row: 1 / span 2;
+    }
+
+    .show-row-venue {
+      grid-row: 2;
+      grid-column: 2;
+      align-self: start;
+      color: var(--text-dim);
+    }
+
+    .show-row-image {
+      grid-column: 3;
+    }
   }
-
-  &:hover {
-    background: var(--surface);
-    color: var(--text);
-  }
 }
 
-.show-row-image {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-}
-
-.show-row-date,
-.show-row-location {
-  color: var(--text-dim);
-  font-size: 0.9rem;
-}
-
-.show-row-title {
-  font-size: 1.1rem;
+// Stays in view beside its own dates, so row 20 of a long tour still says
+// which tour it was.
+.tour-name {
+  position: sticky;
+  top: calc(69px + 1.25rem); // navbar height plus breathing room
+  align-self: start;
+  margin: 0;
+  padding-top: 0.6rem; // sits on the first row's city line
+  font-size: 1.15rem;
   font-weight: 600;
+  line-height: 1.3;
 }
 
-.show-row-description {
+.tour-year {
   display: block;
   color: var(--text-dim);
-  font-size: 0.9rem;
   font-weight: 400;
 }
 
-// Upcoming shows: same row, bigger, so they outrank the archive below them.
-.show-row-upcoming {
-  grid-template-columns: 128px 11rem 1fr auto;
-  padding: 1.25rem 1.25rem 1.25rem 0;
+.show-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 5fr) minmax(0, 4fr) 56px;
+  align-items: center;
+  gap: 0 1.25rem;
+  padding: 0.4rem 0;
+  color: var(--text);
+  text-decoration: none !important;
 
-  .show-row-image {
-    width: 128px;
-    height: 128px;
+  // The city lights up in the accent, and the photo, which rests in gray,
+  // comes up in color.
+  &:hover,
+  &:focus-visible {
+    color: var(--text);
+
+    .show-row-city {
+      color: var(--accent-text);
+    }
+
+    .show-row-image {
+      filter: none;
+    }
   }
+}
 
-  .show-row-title {
-    font-size: clamp(1.25rem, 2.2vw, 1.9rem);
-    line-height: 1.15;
+.show-row-date {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.show-row-city {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.show-row-venue {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.show-row-note {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.show-row-image {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+// Shows still to come: bigger, in color, date in the accent.
+.tour-upcoming {
+  .show-row {
+    grid-template-columns: 5.5rem minmax(0, 5fr) minmax(0, 4fr) 112px;
+    padding: 0.75rem 0;
   }
 
   .show-row-date {
     color: var(--accent-text);
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 600;
+  }
+
+  .show-row-city {
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+  }
+
+  .show-row-image {
+    width: 112px;
+    height: 112px;
+    filter: none;
+  }
+}
+
+// Tablets and down: the name goes on one line above its dates, the year
+// beside it, so the rows get the full width.
+@media (max-width: 991.98px) {
+  .tour {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tour-name {
+    position: static;
+    padding: 0 0 0.75rem;
+  }
+
+  .tour-year {
+    display: inline;
   }
 }
 
 @media (max-width: 767.98px) {
-  // Thumbnail on the left, the text fields stacked beside it.
+  // Date, then city over venue, then the photo.
   .show-row,
-  .show-row-upcoming {
-    grid-template-columns: 64px 1fr;
-    column-gap: 1rem;
-    row-gap: 0;
+  .tour-upcoming .show-row {
+    grid-template-columns: 3.75rem minmax(0, 1fr) 56px;
+    gap: 0 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .show-row-date {
+    font-size: 0.9rem;
+  }
+
+  .show-row-venue {
+    grid-column: 2;
+    grid-row: 2;
+    color: var(--text-dim);
+  }
+
+  // City and venue already make two lines per show.
+  .show-row-note {
+    display: none;
   }
 
   .show-row-image,
-  .show-row-upcoming .show-row-image {
-    grid-row: span 3;
-    width: 64px;
-    height: 64px;
+  .tour-upcoming .show-row-image {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+// The route of a tour (_plugins/tour_route.rb, moved by
+// assets/js/tour-route.js). Shares the left column with the tour's name.
+.tour-route {
+  position: sticky;
+  top: 12.5rem; // under the name, which sticks above it
+  grid-column: 1;
+  align-self: start;
+  width: 100%;
+  margin-top: 1.25rem;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--lit);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+  }
+}
+
+.tour-route-under path {
+  stroke: #4a4a4f;
+}
+
+.tour-route-nodes circle {
+  fill: var(--bg);
+  stroke: #77777d;
+  stroke-width: 1.4;
+
+  &.is-passed {
+    stroke: var(--lit);
+  }
+}
+
+// Latitude and longitude.
+.tour-route .tour-route-grid {
+  path {
+    stroke: rgba(255, 255, 255, 0.11);
+    stroke-width: 0.5;
   }
 
-  // Date, title and venue already make three lines per show on a phone.
-  .show-row:not(.show-row-upcoming) .show-row-description {
-    display: none;
+  .tour-route-marks {
+    stroke: rgba(255, 255, 255, 0.4);
+  }
+
+  text {
+    fill: #85858b;
+    font-family: var(--mono);
+    font-size: 6.5px;
+  }
+}
+
+.tour-route .tour-route-cross {
+  stroke: var(--trace);
+  stroke-width: 0.5;
+}
+
+.tour-route-place {
+  fill: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  stroke: var(--bg);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+.tour-route-signal {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.tour-route-label {
+  fill: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  // A black outline keeps the name readable where it crosses the route.
+  stroke: var(--bg);
+  stroke-width: 4;
+  paint-order: stroke;
+}
+
+// The name, the route under it, and the dates beside both.
+.tour-dates {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+@media (max-width: 991.98px) {
+  .tour-dates {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  // Stays under the navbar while the dates run past below it.
+  .tour-route {
+    top: 58px;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 0 1rem;
+    background: var(--bg);
+  }
+}
+
+// The same route on the page of one show (shows/tour-stop.html): lit up to
+// that stop, every city a link that says its name.
+.markdown-body .tour-stop {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin: 4rem 0 0;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: #4a4a4f;
+    stroke-width: 2;
+  }
+
+  .tour-stop-behind path {
+    stroke: var(--lit);
+  }
+
+  circle {
+    fill: var(--bg);
+    stroke: #77777d;
+    stroke-width: 2;
+  }
+
+  // Room for a finger around each node.
+  .tour-stop-reach {
+    fill: transparent;
+    stroke: none;
+  }
+
+  .is-passed circle:not(.tour-stop-reach) {
+    stroke: var(--lit);
+  }
+
+  .is-here circle:not(.tour-stop-reach) {
+    fill: #fff;
+    stroke: var(--accent);
+    stroke-width: 4;
+  }
+
+  text {
+    fill: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    stroke: var(--bg);
+    stroke-width: 6;
+    paint-order: stroke;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  // One name at a time: this stop, or the one pointed at.
+  a:hover text,
+  a:focus-visible text,
+  .is-here text {
+    visibility: visible;
+  }
+
+  // (This stop is the last one drawn, so it follows all others.)
+  a:hover ~ .is-here text,
+  a:focus-visible ~ .is-here text {
+    visibility: hidden;
+  }
+
+  a:hover circle:not(.tour-stop-reach),
+  a:focus-visible circle:not(.tour-stop-reach) {
+    fill: #fff;
+    stroke: #fff;
+  }
+
+  a:focus-visible {
+    outline: none !important; // the node lights up and names itself
+  }
+
+  @media (max-width: 575.98px) {
+    text {
+      font-size: 26px;
+    }
   }
 }

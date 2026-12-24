@@ -1,3 +1,7 @@
+{%- comment -%}
+Search box and filter chips above a department's posts (blog/index.html is the
+grid). What they do is in assets/js/listing.js.
+{%- endcomment -%}
 {%- assign section_posts = site.posts | where_exp: "item", "item.sections contains page.section" -%}
 {%- if section_posts.size > 0 -%}
 {%- assign blog_tags = blank -%}
@@ -25,229 +29,41 @@ Examples:
   {%- endunless -%}
 {%- endfor -%}
 {%- assign blog_tags = blog_tags | split:'|' | uniq | sort -%}
-{%- assign blog_projects = blog_projects | split:'|' | uniq | sort -%}
+{%- assign project_of_each = blog_projects | split:'|' -%}
+{%- assign blog_projects = project_of_each | uniq | sort -%}
 
-<div class="filter-bar">
+{%- comment -%}
+More projects than fit one glance: offer only those with several posts. A chip
+that finds a single post is no faster than the search box.
+{%- endcomment -%}
+{%- if blog_projects.size > 8 -%}
+  {%- assign busy_projects = "" -%}
+  {%- for project in blog_projects -%}
+    {%- assign post_count = 0 -%}
+    {%- for name in project_of_each -%}{%- if name == project -%}{%- assign post_count = post_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if post_count > 1 -%}{%- assign busy_projects = busy_projects | append: project | append: '|' -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign blog_projects = busy_projects | split: '|' -%}
+{%- endif -%}
+
+<div class="filter-bar" data-listing="blog-grid" data-noun="post">
   <div class="input-group">
-    <input id="search-input" type="text" class="form-control search-box" placeholder="Search posts...">
-    <div class="input-group-append">
-      <span class="input-group-text border border-primary bg-primary text-white">
-        <i class="fas fa-search"></i>
-      </span>
-    </div>
-    <div class="input-group-append ml-1">
-      <button class="btn btn-outline-primary" type="button" id="toggle-tag-filters" aria-expanded="false" aria-controls="tag-filter-panel">
-        <i class="fas fa-filter"></i>
-        Filter labels
-      </button>
-    </div>
-    <div class="input-group-append ml-1">
-      <button class="btn btn-outline-secondary" type="button" id="clear-blog-filters" style="display: none;">
-        Clear
-      </button>
-    </div>
-    <div class="input-group-append ml-1">
-      <a class="btn btn-outline-primary" href="{{ page.section | prepend: '/' | append: '/blog/tags' | relative_url }}">
-        <i class="fas fa-tags"></i>
-      </a>
-    </div>
+    <input type="text" class="form-control search-box" placeholder="Search posts..." aria-label="Search posts">
+    <button class="btn btn-outline-primary" type="button" data-listing-toggle aria-expanded="false" aria-controls="tag-filter-panel">Filter</button>
+    <button class="btn btn-outline-secondary" type="button" data-listing-clear hidden>Clear</button>
+    <a class="btn btn-outline-primary" href="{{ page.section | prepend: '/' | append: '/blog/tags' | relative_url }}">All tags</a>
   </div>
 
-  <div class="filter-group filter-quick">
-  <div class="eyebrow">Projects</div>
-  <div class="filter-options">
-  {% assign has_filterable_blog_projects = false %}
-  {% for project in blog_projects %}
-  {% if project != blank %}
-  {% unless excluded_blog_projects contains project %}
-  {% assign has_filterable_blog_projects = true %}
-  <label class="btn btn-sm btn-outline-info mb-0">
-  <input type="checkbox" class="blog-project-filter" value="{{ project | escape }}" autocomplete="off">
-  {{ project }}
-  </label>
-  {% endunless %}
-  {% endif %}
-  {% endfor %}
-  {% unless has_filterable_blog_projects %}
-  <span class="eyebrow">No blog projects available.</span>
-  {% endunless %}
-  </div>
+  {%- comment -%} With one project there is nothing to choose between. {%- endcomment -%}
+  {%- if blog_projects.size > 1 %}
+  {% include elements/filter-group.html facet="project" label="Projects" values=blog_projects exclude=excluded_blog_projects quick="true" %}
+  {%- endif %}
+
+  <div id="tag-filter-panel" class="filter-panel" hidden>
+    {% include elements/filter-group.html facet="tags" label="Tags" values=blog_tags exclude=excluded_blog_tags match="all" %}
   </div>
 
-  <div id="tag-filter-panel" class="filter-panel" style="display: none;">
-    <div class="filter-group">
-      <div class="eyebrow">Tags</div>
-      <div class="filter-options">
-        {% assign has_filterable_blog_tags = false %}
-        {% for tag in blog_tags %}
-        {% unless excluded_blog_tags contains tag %}
-        {% assign has_filterable_blog_tags = true %}
-        <label class="btn btn-sm btn-outline-primary mb-0">
-        <input type="checkbox" class="blog-tag-filter" value="{{ tag | escape }}" autocomplete="off">
-        {{ tag }}
-      </label>
-      {% endunless %}
-      {% endfor %}
-      {% unless has_filterable_blog_tags %}
-      <span class="eyebrow">No blog tags available.</span>
-      {% endunless %}
-      </div>
-    </div>
-
-  </div>
-
-  <p id="blog-filter-summary" class="filter-summary">Showing all blog posts.</p>
+  <div class="listing-status"><p class="filter-summary" role="status"></p></div>
 </div>
-
-<script>
-  (function () {
-    function initBlogFilters() {
-      var searchInput = document.getElementById('search-input');
-      var toggleButton = document.getElementById('toggle-tag-filters');
-      var clearButton = document.getElementById('clear-blog-filters');
-      var filterPanel = document.getElementById('tag-filter-panel');
-      var filterSummary = document.getElementById('blog-filter-summary');
-      var highlightedPostsSection = document.getElementById('highlighted-posts-section');
-      var tagInputs = Array.prototype.slice.call(document.querySelectorAll('.blog-tag-filter'));
-      var projectInputs = Array.prototype.slice.call(document.querySelectorAll('.blog-project-filter'));
-      var postCards = Array.prototype.slice.call(document.querySelectorAll('.blog-post-item'));
-
-      if (!searchInput || !toggleButton || !clearButton || !filterPanel || !filterSummary || !postCards.length) {
-        return;
-      }
-
-      function updateTagStyles() {
-        tagInputs.forEach(function (input) {
-          var label = input.parentElement;
-          if (!label) {
-            return;
-          }
-
-          label.classList.toggle('active', input.checked);
-          label.classList.toggle('btn-primary', input.checked);
-          label.classList.toggle('text-white', input.checked);
-          label.classList.toggle('btn-outline-primary', !input.checked);
-        });
-
-        projectInputs.forEach(function (input) {
-          var label = input.parentElement;
-          if (!label) {
-            return;
-          }
-
-          label.classList.toggle('active', input.checked);
-          label.classList.toggle('btn-info', input.checked);
-          label.classList.toggle('text-white', input.checked);
-          label.classList.toggle('btn-outline-info', !input.checked);
-        });
-      }
-
-      function updateSummary(visibleCount, totalCount, selectedTags, searchTerm) {
-        if (!selectedTags.length && !searchTerm) {
-          filterSummary.textContent = 'Showing all ' + totalCount + ' blog posts.';
-          clearButton.style.display = 'none';
-          return;
-        }
-
-        var summary = 'Showing ' + visibleCount + ' of ' + totalCount + ' blog posts';
-
-        if (selectedTags.length) {
-          summary += ' tagged with ' + selectedTags.join(', ');
-        }
-
-        if (searchTerm) {
-          summary += selectedTags.length ? ' matching ' : ' matching ';
-          summary += '"' + searchTerm + '"';
-        }
-
-        filterSummary.textContent = summary + '.';
-        clearButton.style.display = '';
-      }
-
-      function updateHighlightedPostsVisibility(hasActiveFilters) {
-        if (!highlightedPostsSection) {
-          return;
-        }
-
-        highlightedPostsSection.style.display = hasActiveFilters ? 'none' : '';
-      }
-
-      function applyFilters() {
-        var searchTerm = searchInput.value.trim().toLowerCase();
-        var selectedTags = tagInputs
-          .filter(function (input) {
-            return input.checked;
-          })
-          .map(function (input) {
-            return input.value.toLowerCase();
-          });
-        var selectedProjects = projectInputs
-          .filter(function (input) {
-            return input.checked;
-          })
-          .map(function (input) {
-            return input.value.toLowerCase();
-          });
-        var hasActiveFilters = Boolean(searchTerm || selectedTags.length || selectedProjects.length);
-        var visibleCount = 0;
-
-        postCards.forEach(function (card) {
-          var postTags = (card.getAttribute('data-post-tags') || '').split('|').filter(Boolean);
-          var postProjects = (card.getAttribute('data-post-project') || '').split('|').filter(Boolean);
-          var searchableText = (card.getAttribute('data-post-search') || '').toLowerCase();
-          var matchesSearch = !searchTerm || searchableText.indexOf(searchTerm) !== -1;
-          var matchesTags = !selectedTags.length || selectedTags.every(function (tag) {
-            return postTags.indexOf(tag) !== -1;
-          });
-          var matchesProjects = !selectedProjects.length || selectedProjects.some(function (project) {
-            return postProjects.indexOf(project) !== -1;
-          });
-          var isVisible = matchesSearch && matchesTags && matchesProjects;
-
-          card.style.display = isVisible ? '' : 'none';
-          if (isVisible) {
-            visibleCount += 1;
-          }
-        });
-
-        updateTagStyles();
-        updateSummary(visibleCount, postCards.length, selectedTags, searchTerm);
-        updateHighlightedPostsVisibility(hasActiveFilters);
-      }
-
-      toggleButton.addEventListener('click', function () {
-        var isHidden = filterPanel.style.display === 'none';
-        filterPanel.style.display = isHidden ? 'block' : 'none';
-        toggleButton.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-      });
-
-      clearButton.addEventListener('click', function () {
-        searchInput.value = '';
-        tagInputs.forEach(function (input) {
-          input.checked = false;
-        });
-        projectInputs.forEach(function (input) {
-          input.checked = false;
-        });
-        applyFilters();
-      });
-
-      searchInput.addEventListener('input', applyFilters);
-      tagInputs.forEach(function (input) {
-        input.addEventListener('change', applyFilters);
-      });
-      projectInputs.forEach(function (input) {
-        input.addEventListener('change', applyFilters);
-      });
-
-      applyFilters();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initBlogFilters);
-    } else {
-      initBlogFilters();
-    }
-  })();
-</script>
+<script src="{{ '/assets/js/listing.js' | relative_url }}" defer></script>
 {%- endif -%}

@@ -9,16 +9,6 @@ description: "A detailed walkthrough of the live bass setup used for the Rage Be
 image: "/docs/assets/images/projects/k-presto/posts/rbts-bass/bass.jpg"
 ---
 
-<div class="row">
-<div class="col" style="width:70% ">
-
-<img src="/docs/assets/images/projects/k-presto/posts/rbts-bass/bass.jpg" alt="TOI UI">
-
-The bass rig I used during the Rage Before the Storm tour with DAMAG3 sparked some attention, so here's a detailed walkthrough
-of the hardware and software pipeline.
-
-</div>
-<div class="col" style="max-width:30%;">
 {% capture list_items %}
 Reference Track
 Hardware
@@ -27,8 +17,11 @@ FX Chain Breakdown
 Related Posts
 {% endcapture %}
 {% include elements/list.html title="" type="toc" %}
-</div>
-</div>
+
+<img src="/docs/assets/images/projects/k-presto/posts/rbts-bass/bass.jpg" alt="Bass guitar with a Numark Orbit controller strapped to the body">
+
+The bass rig I used during the Rage Before the Storm tour with DAMAG3 sparked some attention, so here's a detailed walkthrough
+of the hardware and software pipeline.
 
 ### **Reference Track**
 <div class="row">
@@ -80,7 +73,7 @@ This also helps dampen the decay of my highly loosened strings.*
 <div class="row">
 <div class="col" markdown=1>
 #### FX Chain Overview
-The general approach is to give the signal a ton of gain and sharp transients with compressors, scoop the moods and tame the highs, distort, and repeat.
+The general approach is to give the signal a ton of gain and sharp transients with compressors, scoop the mids and tame the highs, distort, and repeat.
 This chain applies that architecture three times in series.
 </div>
 <div class="col" style="max-width:35%;">
@@ -102,7 +95,7 @@ This chain runs **very** hot, so the first gate is essential for minimizing grou
 <div class="row">
 <div class="col" markdown=1>
 ##### Tuner
-Many of my songs require runing my strings extremely low, so it's essential to meticulously check tuning throughout the set.
+Many of my songs require tuning my strings extremely low, so it's essential to meticulously check tuning throughout the set.
 </div>
 </div>
 

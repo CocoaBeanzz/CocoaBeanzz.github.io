@@ -3,32 +3,15 @@ name: "Cats & Critters: A Dungeon Claw-er"
 role: Composer, Sound Designer
 tags: [Video Game]
 image: /docs/assets/images/projects/cats-n-critters/cats-n-critters-header.jpg
+banner: /docs/assets/images/projects/cats-n-critters/screenshots/cats-n-critters-screenshot-4.jpg
 description: Local co-op, cat-themed dungeon crawler.
 also_in: [cocoabeanz, dev]
+genre: Dungeon Crawler, Local Co-op, Adventure
+cover: "/docs/assets/images/projects/cats-n-critters/cats-n-critters-header.jpg"
+steam: 3464080
 ---
 
-<div class="project-header" markdown="1">
-# Cats & Critters: A Dungeon Claw-er
-(Dungeon Crawler, Local Co-op, Adventure)
-</div>
-
-{% capture list_items %}
-Videos
-Gallery
-Credits
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-{% include elements/steam-widget.html id="3464080" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/cats-n-critters/cats-n-critters-header.jpg" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 "Cats & Critters: A Dungeon Claw-er" is an enchanting party game that casts up to four players as cat wizards working together to defeat the evil dragon Frank and recover the golden yarn. This whimsical, pick-up-and-play experience captures the essence of miniature tabletop adventures with its simple controls and low-poly art style. Grab a few friends to help you defeat pesky critters, solve some puzzles, and earn magical loot. Along the way, use a variety of spells and collect the most sparkles to prove that you’re the coolest cat!
-</div>
-</div>
 
 ## Videos
 {% include elements/video.html id="GMKwhS32TX0" %}

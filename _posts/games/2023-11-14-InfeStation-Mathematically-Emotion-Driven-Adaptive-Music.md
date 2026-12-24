@@ -54,9 +54,9 @@ We then converted these emotions to the PAD Model with an algorithm in Microsoft
 
 Below are some examples of how common complex emotions map to our system.
 
-<img src="/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/PlutchikToPAD.png" alt="PlutchikToPAD">
-<img src="/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/Dyads.png" alt="Dyads">
-<img src="/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/ScaledVectors.png" alt="ScaledVectors">
+![The basic emotions on the four scales](/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/PlutchikToPAD.png)
+![Pairs of basic emotions and their sums](/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/Dyads.png)
+![The sums scaled to length 1](/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/ScaledVectors.png)
 
 ### Emotion-Driven Generative Soundtrack
 

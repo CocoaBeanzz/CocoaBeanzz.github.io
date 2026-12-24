@@ -2,6 +2,8 @@
 layout: product
 title: Download Kouncil Lite
 permalink: /kouncil/download/
+# The release both download buttons point at. Used in the text and the links.
+version: "1.0.0"
 # Same Gumroad link as buy_url on the product page.
 buy_url: "https://kaudio.gumroad.com/l/kouncil"
 ---
@@ -16,6 +18,7 @@ the same product. The table and the note are the only page-specific styles.
   .kd table { width: 100%; border-collapse: collapse; margin: 2.5rem 0; }
   .kd td { padding: 1rem 0; border-top: 1px solid currentColor; vertical-align: middle; }
   .kd tr:last-child td { border-bottom: 1px solid currentColor; }
+  .kd table tr { background: none !important; } /* the site stripes tables */
   .kd td:last-child { text-align: right; }
   .kd small { display: block; color: var(--kp-muted); }
   .kd .kd-soon { color: var(--kp-muted); }
@@ -29,11 +32,11 @@ the same product. The table and the note are the only page-specific styles.
     <table>
       <tr>
         <td><b>Windows</b><small>Windows 10 or later, 64-bit</small></td>
-        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v1.0.0/KouncilSetup-1.0.0.exe" download>Download</a></td>
+        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v{{ page.version }}/KouncilSetup-{{ page.version }}.exe" download>Download</a></td>
       </tr>
       <tr>
         <td><b>Mac (Apple silicon)</b><small>macOS 13 or later</small></td>
-        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v1.0.0/Kouncil-1.0.0-mac.zip" download>Download</a></td>
+        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v{{ page.version }}/Kouncil-{{ page.version }}-mac.zip" download>Download</a></td>
       </tr>
     </table>
     <div class="kp-actions">

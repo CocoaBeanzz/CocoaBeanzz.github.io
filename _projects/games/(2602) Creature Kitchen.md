@@ -3,31 +3,15 @@ name: Creature Kitchen
 role: Composer
 tags: [Video Game]
 image: /docs/assets/images/projects/creature-kitchen/creature-kitchen-thumb.jpg
+banner: /docs/assets/images/projects/creature-kitchen/screenshots/1.jpg
 description: A creepy-cozy cooking simulator where you befriend local wildlife and feed them their favorite snacks!
 also_in: [cocoabeanz]
+genre: Puzzle, Sandbox, Cooking
+steam: 3097300
+cover: "/docs/assets/images/projects/creature-kitchen/creature-kitchen-thumb.jpg"
 ---
 
-<div class="project-header" markdown="1">
-# Creature Kitchen
-(Puzzle, Sandbox, Cooking)
-
-{% include elements/steam-widget.html id="3097300" %}
-</div>
-
-{% capture list_items %}
-About
-Soundtrack
-{% endcapture %}
-{% include elements/list.html title="" type="toc" %}
-
-<div class="project-intro">
-<div class="project-intro-media">
-<img src="/docs/assets/images/projects/creature-kitchen/creature-kitchen-thumb.jpg" alt="Title Image">
-</div>
-<div class="project-intro-text" markdown="1">
 A creepy-cozy cooking simulator where you befriend local wildlife and feed them their favorite snacks! With a strange house to search and forest to explore, the witching hour has only begun.
-</div>
-</div>
 
 {% include elements/video.html id="3U8V5RcFSqs" %}
 

@@ -2,6 +2,7 @@
 title               : KAUD.io
 description         : >-
                       Breaking new ground in the world of sound.
+url                 : "https://kaud.io"        # used where a full address is required (link previews). The local server swaps in localhost.
 baseurl             : ""                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
 repository          : CocoaBeanzz/CocoaBeanzz.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
 #remote_theme        : yousinix/portfolYOU
@@ -165,6 +166,7 @@ legacy_redirects:
   /contact/: /dev/contact/
   /code_sample/: /dev/code_sample/                     # moved under Dev when it became a nav tab
   /shows/: /kpresto/shows/
+  /links/: /pages/links.html
   /dev/projects/2610-kouncil: /tools/projects/2610-kouncil   # moved to Tools when it became a product page
   /kouncil/: https://tools.kaud.io/projects/2610-kouncil   # the address the posts give; the Worker answers first with a 301 once deployed
 
@@ -186,6 +188,9 @@ exclude:
   - Gemfile.lock
   - run_local.bat
   - profile.bat
+  - build_info.md
+  - docs/dev                                            # working notes
+  - scripts
   - node_modules
   - vendor
   - cloudflare                                          # Worker source, deployed with wrangler, not part of the site

@@ -1,0 +1,58 @@
+{%- comment -%}
+Shows set out like a tour poster: the tour or event once on the left, its
+dates down the right with the city large. Consecutive shows with the same
+event name are one tour. Styles: _sass/_shows.scss.
+
+Expects `show_list`, an array of posts in the order to print them.
+include.limit     optional, stops after this many shows
+include.upcoming  "true" for the larger rows used for shows still to come
+
+A tour with enough stops also gets its route drawn beside the dates
+(_plugins/tour_route.rb), whole even if `limit` cuts the list short.
+
+Everything is read from the front matter posts already have:
+    title     "K Presto | DAMAG3 - BLiND US Tour (Las Vegas)"
+              gives the event. The artist and the city in brackets are cut,
+              since the page says the first and the row says the second.
+    location  "Fuego Lounge Bar | Las Vegas, NV USA"
+              gives the venue and the city. With no " | " it is all city.
+{%- endcomment -%}
+{%- assign current_event = "" -%}
+{%- for post in show_list limit: include.limit -%}
+{%- assign show_event = post.title | remove_first: "K Presto | " | split: " (" | first -%}
+{%- assign location_parts = post.location | split: " | " -%}
+{%- assign show_city = location_parts | last | remove: ", USA" | remove: " USA" -%}
+{%- assign show_venue = "" -%}
+{%- if location_parts.size > 1 -%}{%- assign show_venue = location_parts | first -%}{%- endif -%}
+{%- comment -%} A description still selling tickets is out of date once the show has happened. {%- endcomment -%}
+{%- assign show_note = post.description -%}
+{%- if include.upcoming != "true" and show_note contains "on sale now" -%}{%- assign show_note = nil -%}{%- endif -%}
+
+{%- if show_event != current_event -%}
+{%- unless forloop.first %}
+    </div>
+</section>
+{%- endunless %}
+<section class="tour{% if include.upcoming == "true" %} tour-upcoming{% endif %}">
+    <h3 class="tour-name">{{ show_event }} <span class="tour-year">{{ post.date | date: "%Y" }}</span></h3>
+    {%- assign tour_posts = show_list | where_exp: "tour_post", "tour_post.title contains show_event" %}
+    {{ tour_posts | tour_route }}
+    <div class="tour-dates">
+{%- assign current_event = show_event -%}
+{%- endif %}
+        <a class="show-row" href="{{ post.external_url | default: post.url | relative_url }}">
+            <time class="show-row-date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%d %b" }}</time>
+            <span class="show-row-city">{{ show_city }}</span>
+            <span class="show-row-venue">
+                {{- show_venue -}}
+                {%- if show_note %}<span class="show-row-note">{{ show_note }}</span>{% endif -%}
+            </span>
+            {%- if post.image %}
+            <img class="show-row-image" src="{{ post.image | thumb: 256 }}" alt="" loading="lazy">
+            {%- endif %}
+        </a>
+{%- if forloop.last %}
+    </div>
+</section>
+{%- endif -%}
+{%- endfor -%}

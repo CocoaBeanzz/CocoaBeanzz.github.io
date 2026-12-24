@@ -2,37 +2,37 @@
 // include in _includes/about/: intro with portrait, skill groups, timeline.
 
 // ---------------------------------------------------------------------------
-// Intro: portrait beside the text and links
+// Intro: the text in the page's column, the portrait beside it running to the
+// edge of the window, cut in along a trace
 // ---------------------------------------------------------------------------
 
+.prose:has(> .about-intro) {
+  max-width: none; // the skills and the timeline use the page's full width
+  margin-top: 0; // the portrait starts at the navbar
+}
+
 .about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
-  gap: clamp(1.5rem, 5vw, 4rem);
-
-  @media (max-width: 767.98px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-// Stays in view while the text beside it scrolls, on screens wide enough to
-// have the two side by side.
-.about-portrait {
-  @media (min-width: 768px) {
-    position: sticky;
-    top: calc(69px + 2rem); // navbar height plus breathing room
-  }
-}
-
-// Square frame holding one or more photos stacked on top of each other. Only
-// the one marked .is-showing is visible. assets/js/site.js moves that mark
-// along, and the opacity transition makes it a fade.
-.portrait {
   position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: var(--surface);
+  display: flex;
+  align-items: center;
+  min-height: clamp(520px, calc(100vh - 69px), 820px);
+}
+
+.about-portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+}
+
+// One or more photos stacked on top of each other. Only the one marked
+// .is-showing is visible (assets/js/site.js moves the mark along).
+.portrait {
+  --step: clamp(3rem, 7vw, 7rem); // how far the trace moves sideways
+  position: relative;
+  height: 100%;
+  background: #8d8d8d; // shows as the trace along the cut
 
   img,
   .markdown-body & img {
@@ -45,36 +45,107 @@
     margin: 0;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 900ms ease;
+    transition: opacity 600ms ease;
+    clip-path: polygon(calc(var(--step) + 1.5px) 0, 100% 0, 100% 100%, 1.5px 100%, 1.5px calc(60% + var(--step)), calc(var(--step) + 1.5px) 60%);
   }
 
   img.is-showing {
     opacity: 1;
   }
+
+  clip-path: polygon(var(--step) 0, 100% 0, 100% 100%, 0 100%, 0 calc(60% + var(--step)), var(--step) 60%);
 }
 
 .about-text {
+  width: 50%;
+  // Its left edge is the page column's.
+  padding: 2rem 3rem 2rem calc(max(var(--gutter), (var(--window) - var(--page-max)) / 2));
   font-size: 1.1rem;
+
+  .markdown-body & h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.6rem, 6vw, 5.25rem);
+    line-height: 1;
+  }
 
   // The opening line, set as a statement.
   .about-lead {
-    margin: 1.5rem 0;
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
     line-height: 1.2;
   }
 
   // "Links" label over the buttons.
   h3 {
-    margin: 2.5rem 0 0.75rem;
-    color: var(--text-dim);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    @include visually-hidden;
   }
 
   .link-buttons {
-    margin-top: 0;
+    margin: 2rem 0 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .about-intro {
+    display: block;
+  }
+
+  .about-portrait {
+    position: static;
+    width: 100%;
+    height: 100vw;
+  }
+
+  .portrait {
+    // The trace turned to run along the bottom.
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--step)), calc(55% + var(--step)) calc(100% - var(--step)), 55% 100%, 0 100%);
+
+    img,
+    .markdown-body & img {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--step) - 1.5px), calc(55% + var(--step)) calc(100% - var(--step) - 1.5px), 55% calc(100% - 1.5px), 0 calc(100% - 1.5px));
+    }
+  }
+
+  .about-text {
+    width: 100%;
+    padding: 2rem var(--gutter) 0;
+  }
+}
+
+// Games: the games behind each engine and job (_includes/about/credits.html).
+.credits {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  margin: 0;
+
+  dt,
+  dd {
+    margin: 0;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    dt {
+      padding-bottom: 0;
+    }
+
+    dd {
+      border-top: 0;
+      padding-top: 0.2rem;
+    }
   }
 }
 
@@ -82,96 +153,228 @@
 // Skills (_includes/about/skills.html)
 // ---------------------------------------------------------------------------
 
-.skill-groups {
+// One row per group: its title, then every name on running lines.
+.skill-group {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2.5rem 2rem;
-}
-
-// Scoped under .markdown-body so the long-form h3 size does not apply to
-// this small label.
-.markdown-body .skill-group .eyebrow {
-  margin: 0 0 1rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.skill-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  // Plain names packed close together: the list is scanned, not read.
-  li {
-    margin-bottom: 0.4rem;
-    font-size: 0.95rem;
-    line-height: 1.3;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Timeline (_includes/about/timeline.html)
-// One row per role: dates in a narrow column, the role and its details
-// beside them. Rows are divided by hairlines.
-// ---------------------------------------------------------------------------
-
-.timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline-entry {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
+  grid-template-columns: 13rem minmax(0, 1fr);
   gap: 0.5rem 2rem;
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
-
-  &:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
 
   @media (max-width: 767.98px) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.timeline-dates {
-  padding-top: 0.35rem; // sits on the role's first line
+.markdown-body .skill-title {
+  margin: 0;
+  font-family: var(--sans);
   color: var(--text-dim);
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
 
-.markdown-body .timeline-role {
-  margin: 0 0 0.4rem;
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.timeline-project {
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.6rem;
   margin: 0;
-  color: var(--accent-text);
-  font-weight: 600;
+  padding: 0;
+  list-style: none;
+
+  li {
+    font-family: var(--sans);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
 }
 
-.timeline-meta {
-  margin: 0;
+// ---------------------------------------------------------------------------
+// Timeline (_includes/about/timeline.html): an arrangement view of the years,
+// then one line per role that opens to its details
+// ---------------------------------------------------------------------------
+
+.arrangement {
+  margin-bottom: 2.5rem;
+  @include strip;
+}
+
+.arrangement-sheet {
+  --row-height: 3.25rem;
+  position: relative;
+  height: calc(2.75rem + var(--rows, 5) * var(--row-height));
+  border-bottom: 1px solid var(--line-strong);
+}
+
+// A year's number, and the line where it starts.
+.arrangement-year {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--line);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+// Music in gray, code in white, a role with both in half and half.
+.arrangement-bar {
+  --fill: #77727e;
+  position: absolute;
+  top: calc(2.25rem + var(--row, 0) * var(--row-height));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+
+  &.is-code { --fill: #fff; }
+  &.is-both { --fill: linear-gradient(#fff 50%, #77727e 50%); }
+
+  span {
+    display: inline-block;
+    background: #000;
+    transform: translateX(var(--shift, 0));
+  }
+
+  i {
+    display: block;
+    height: 6px;
+    margin-top: 5px;
+    background: var(--fill);
+  }
+
+  &:hover {
+    color: var(--accent-text);
+  }
+
+  &.is-open {
+    --fill: var(--accent-text); // the one whose details are open below
+  }
+
+  &:hover,
+  &.is-open {
+
+    span {
+      text-decoration: underline;
+      text-decoration-color: var(--accent-text);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// What the two colors stand for.
+.arrangement-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+
+  span::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: 6px;
+    margin-right: 0.6rem;
+    background: #77727e;
+  }
+
+  .is-code::before {
+    background: #fff;
+  }
+}
+
+.role {
+  border-bottom: 1px solid var(--line);
+
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto 1rem;
+    align-items: baseline;
+    gap: 0 1.5rem;
+    padding: 0.8rem 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Plus when closed, minus when open.
+    &::after {
+      content: "+";
+      color: var(--text-dim);
+      font-family: var(--sans);
+      font-size: 1.25rem;
+      line-height: 1;
+      text-align: right;
+    }
+
+    &:hover .role-project {
+      color: var(--accent-text);
+    }
+  }
+
+  &[open] summary::after {
+    content: "\2212"; // minus sign
+  }
+}
+
+.role-project {
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.role-title,
+.role-dates {
   color: var(--text-dim);
   font-size: 0.95rem;
 }
 
-.timeline-points {
-  margin: 0.75rem 0 0;
-  padding-left: 1.1rem;
-  list-style: disc; // a list inside a list would default to hollow circles
+.role-dates {
+  font-variant-numeric: tabular-nums;
+}
 
-  li {
-    margin-bottom: 0.3rem;
+.role-details {
+  max-width: 52rem;
+  padding: 0 0 1rem;
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  p {
+    margin-bottom: 0.6rem;
+    color: var(--text-dim);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .role summary {
+    grid-template-columns: minmax(0, 1fr) 1rem;
+
+    &::after {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  .role-title,
+  .role-dates {
+    grid-column: 1;
   }
 }

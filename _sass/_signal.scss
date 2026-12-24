@@ -1,0 +1,246 @@
+// Shared pieces of the site's look, used across departments:
+//   readouts         facts in monospace (dates, counts)
+//   neighbors, reading trace, timeline graph, project data plate
+
+$readout-font: var(--mono);
+
+// ---------------------------------------------------------------------------
+// Post neighbors (_includes/blog/post-neighbors.html)
+// ---------------------------------------------------------------------------
+
+.post-neighbors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 3rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+
+  a,
+  .markdown-body & a {
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover span {
+      color: var(--accent-text);
+    }
+  }
+
+  time {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text-dim);
+    font-family: $readout-font;
+    font-size: 0.85rem;
+  }
+
+  span {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  // Projects bring a thumbnail, on the outer side.
+  &.has-pictures a {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 1.25rem;
+
+    img {
+      grid-row: 1 / 3;
+      width: 100%;
+      aspect-ratio: 1;
+      margin: 0;
+      object-fit: cover;
+    }
+
+    time {
+      align-self: end;
+    }
+
+    span {
+      align-self: start;
+      min-height: 3.1rem;
+    }
+  }
+
+  &.has-pictures .is-newer {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+
+    img {
+      grid-column: 2;
+    }
+
+    time,
+    span {
+      grid-column: 1;
+    }
+
+    time {
+      grid-row: 1;
+    }
+  }
+
+  // Arrows point the way time goes: older to the left.
+  .is-older time::before { content: "\2190\00a0"; }
+  .is-newer time::after { content: "\00a0\2192"; }
+
+  .is-newer {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .is-newer {
+      grid-column: 1;
+    }
+  }
+}
+
+// How far down a post the reader is, along the top of the navbar
+// (assets/js/contents.js). For phones: elsewhere the line down the page shows it.
+.reading-trace {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--lit);
+  transform: scaleX(0);
+  transform-origin: left;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Project data plate (_includes/projects/spec.html)
+// ---------------------------------------------------------------------------
+
+.markdown-body .project-spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  max-width: none;
+  margin: 0 0 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-dim);
+  font-family: $readout-font;
+  font-size: 0.9rem;
+
+  b {
+    color: var(--text);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Function index of a code file (assets/js/code-index.js)
+// ---------------------------------------------------------------------------
+
+// Function names are case sensitive, so not in the contents bar's capitals.
+.code-index.toc-nav a {
+  font-family: $readout-font;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.code-index + .code-block pre {
+  position: relative;
+}
+
+// An invisible mark on the line a function starts at.
+.code-place {
+  position: absolute;
+  left: 0;
+  scroll-margin-top: 9rem; // the navbar and the bar
+}
+
+// ---------------------------------------------------------------------------
+// Code blocks and equations (assets/js/code-tools.js)
+// ---------------------------------------------------------------------------
+
+.code-block {
+  position: relative;
+  margin-bottom: 1.6em;
+  background: #0d1117; // highlight.js github-dark
+
+  .markdown-body & pre {
+    margin: 0;
+  }
+
+  &.has-numbers pre {
+    margin-left: 3.5rem;
+  }
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border-bottom: 1px solid #221d28;
+  color: var(--text-dim);
+  font-family: $readout-font;
+  font-size: 0.85rem;
+}
+
+.code-numbers {
+  position: absolute;
+  left: 0;
+  width: 3.5rem;
+  padding: 1em 0.9rem 0 0; // the padding highlight.js gives the code
+  color: #6f6878;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: right;
+  white-space: pre;
+  user-select: none;
+}
+
+.copy-button {
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-family: $readout-font;
+  font-size: 0.85rem;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+
+// Out of the way until the equation is pointed at or reached by keyboard.
+.markdown-body .katex-display {
+  position: relative;
+
+  // An equation wider than a phone scrolls in its own line. The padding is
+  // room for tall symbols, which a scrolling box would cut.
+  > .katex {
+    overflow-x: auto;
+    overflow-y: hidden;
+    @include quiet-scrollbar;
+    padding: 0.35em 0;
+  }
+
+  > .copy-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0;
+  }
+
+  &:hover > .copy-button,
+  > .copy-button:focus-visible {
+    opacity: 1;
+  }
+}
+

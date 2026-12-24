@@ -5,19 +5,28 @@ permalink: /dev/contact/
 weight: 5
 ---
 
-# Contact
+<div class="about-intro bleed">
+<div class="about-portrait">
+{% capture portrait_images %}
+/docs/assets/images/site/headshots/headshot-2.jpg
+{% endcapture %}
+{% include about/portrait.html %}
+</div>
+<div class="about-text" markdown="1">
 
-<br>
-### You can contact me at [k@kaud.io](k@kaud.io) or fill out the following form:
+# <span>Contact</span>
 
-<hr>
+You can contact me at [k@kaud.io](mailto:k@kaud.io) or fill out the following form:
+
 <form action="https://formspree.io/xbjnewjq" method="post">
-  <label for="email">Your Email</label><br>
-  <input name="Email" id="email" type="email" style="width:30%"><br>
-  <label for="message">Message</label><br>
-  <textarea name="message" id="message" style="width:100%; height:20pc"></textarea><br>
+  <label for="email">Your Email</label>
+  <input name="Email" id="email" type="email" autocomplete="email" required>
+  <label for="message">Message</label>
+  <textarea name="message" id="message" rows="10" required></textarea>
   <button type="submit">Submit</button>
 </form>
-<hr>
 
 Thanks for reaching out!
+
+</div>
+</div>

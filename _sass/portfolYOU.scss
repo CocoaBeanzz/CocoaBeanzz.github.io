@@ -1,22 +1,25 @@
 @charset "utf-8";
 
-// Poppins in the weights the design uses: 400 body, 500 labels,
-// 600 headings, 700 display titles.
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-
 // Partials from _sass/. Order matters where later files override earlier ones.
 @import "variables",
         "theme",        // themed() mixin, kept for older page content that uses .text-themed
         "theme-dark",   // dark colors for code blocks and tables
+        "fonts",
         "base",         // tokens, type, page column, Bootstrap recolor
         "navbar",
         "footer",
         "landing",      // hero, feature rows, paired embeds
         "tiles",        // project and post tiles, search and filter bar
-        "shows",        // show rows
+        "shows",        // show rows, tour route
+        "deck",         // album cover flow and project showcase
+        "nav-map",      // the site map under the navbar
+        "signal",       // neighbors, timeline graph, project plate, code tools
+        "product-shelf", // Tools landing: the flagship with its price, then the rest
         "markdown",     // long-form content: project pages, posts, About, Contact
         "about",        // About pages: intro with portrait, skills, timeline
         "autumn",
         "hub",          // kaud.io front door
         "product",      // product pages (_layouts/product.html)
-        "404";
+        "404",
+        "detail",       // fine marks on lines, pictures and buttons
+        "print";        // last, it undoes the rest on paper

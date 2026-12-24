@@ -32,24 +32,18 @@ HTML would be read as a code block.
 
 {%- if release -%}
 <div class="release-body">
-<div class="release-centerpiece">
+<div class="release-centerpiece"{% if include.cover_shown and release.youtube %} id="release-video" hidden{% endif %}>
 {%- if release.youtube %}
-{% include elements/video.html id=release.youtube list=release.youtube_playlist %}
+{% include elements/video.html id=release.youtube list=release.youtube_playlist poster=release.image %}
 {%- elsif release.soundcloud %}
-{% include elements/soundcloud.html id=release.soundcloud %}
-{%- elsif release.image %}
-<img class="release-art" src="{{ release.image }}" alt="">
+{% include elements/soundcloud.html id=release.soundcloud bar=include.cover_shown %}
+{%- elsif release.image and include.cover_shown != true %}
+<img class="release-art" src="{{ release.image | thumb: 960 }}" alt="">
 {%- endif %}
 </div>
-{%- if release.links %}
-<nav class="link-buttons release-links">
-<p>
-{%- for link in release.links %}
-<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
-{%- endfor %}
-</p>
-</nav>
-{%- endif -%}
+{%- unless include.cover_shown and release.youtube %}
+{% include elements/release-links.html links=release.links %}
+{%- endunless -%}
 {%- comment -%} strip_html also drops HTML comments, so a release holding only its placeholder comment counts as having no lyrics {%- endcomment -%}
 {%- assign release_lyrics_text = release_lyrics | strip_html | strip -%}
 {%- if release_lyrics_text != "" -%}

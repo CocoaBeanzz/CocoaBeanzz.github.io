@@ -1,5 +1,5 @@
-// Department landing pages: the hero, the feature rows for highlighted
-// projects, and paired media embeds.
+// Department landing pages: the hero and paired media embeds. The projects
+// under them are in _deck.scss and _product-shelf.scss.
 
 // ---------------------------------------------------------------------------
 // Hero (_includes/landing/hero.html)
@@ -11,14 +11,11 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: clamp(420px, 78vh, 860px);
-  // Room for the intro block, which hangs below the image's bottom edge.
-  margin-bottom: 3rem;
+  height: clamp(460px, 86vh, 960px);
 }
 
 // Holds the hero image, or several stacked for the slideshow. A box of its
-// own so sliding images are clipped at the hero's edges while the intro
-// block is still free to hang below it.
+// own so images are clipped at the hero's edges.
 .hero-frame {
   position: absolute;
   top: 0;
@@ -37,58 +34,162 @@
   object-fit: cover;
 }
 
-// Slideshow (several hero images). Each image is in one of three places:
-// waiting off the right edge, showing, or gone off the left edge.
-// assets/js/site.js moves the "is-showing" and "is-leaving" marks along.
-// Only the showing and leaving states animate. A waiting image has no
-// transition, so one that has left jumps back to the right unseen instead of
-// sweeping across the screen.
-.hero-slides .hero-image {
-  transform: translateX(100%);
+// A flat picture, such as a plugin window, pans instead. It never stops while
+// hidden, so a slide is already moving when it fades in and nothing jumps. The
+// travel each way has to stay under half of what the scale adds.
+@keyframes hero-pan {
+  from { transform: translateX(-2%) scale(1.05); }
+  to { transform: translateX(2%) scale(1.05); }
+}
 
-  &.is-showing {
-    transform: none;
-    transition: transform 900ms ease;
-  }
-
-  &.is-leaving {
-    transform: translateX(-100%);
-    transition: transform 900ms ease;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-image.is-flat {
+    animation: hero-pan 16s ease-in-out infinite alternate;
   }
 }
 
-// Solid backing rather than a tint over the whole photo, so the image keeps
-// its full color and the text is readable over any picture.
+// The same photo with depth, laid over it once it can move
+// (assets/js/banner-depth.js).
+.hero-depth {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms ease;
+
+  &.is-ready {
+    opacity: 1;
+  }
+}
+
+// Slideshow (several hero images): one fades into the next. assets/js/site.js
+// moves the "is-showing" mark along.
+.hero-slides .hero-image {
+  opacity: 0;
+  transition: opacity 600ms ease;
+
+  &.is-showing {
+    opacity: 1;
+  }
+}
+
+// The intro stands on black in the lower left corner. Its top edge is a lit
+// trace that comes down at 45 degrees and runs on along the photo's foot.
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  // The line, with a fine scale standing on it.
+  background:
+    linear-gradient(var(--lit), var(--lit)) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--trace) 0 1px, transparent 1px 12px);
+}
+
+// One segment per photo of the slideshow (assets/js/site.js), at the photo's
+// lower right.
+.hero-segments {
+  position: absolute;
+  right: calc(max(var(--gutter), (var(--window) - var(--page-max)) / 2));
+  bottom: 1.25rem;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+
+  // The intro covers the lower part of the photo here.
+  @media (max-width: 767.98px) {
+    top: 1rem;
+    bottom: auto;
+  }
+
+  button {
+    width: clamp(1.75rem, 3.5vw, 3rem);
+    height: 24px; // the bar is thin, the part that can be pressed is not
+    padding: 10px 0;
+    border: 0;
+    background: rgba(255, 255, 255, 0.4) content-box;
+    transform: skewX(-45deg);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: #fff;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    &:hover {
+      background-color: var(--accent-text);
+    }
+
+    &[aria-current]::before {
+      transform: none;
+      animation: segment-fills var(--time) linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &[aria-current]::before {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes segment-fills {
+  from { transform: scaleX(0); }
+}
+
 .hero-intro {
-  position: relative; // above the image
+  position: relative;
+  z-index: 1; // above the image and its foot
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.5vw, 2rem);
-  max-width: calc(min(760px, 100% - var(--gutter)));
+  max-width: calc(min(960px, 100% - var(--gutter)));
   // Left edge lines up with the .page column below the hero.
-  margin-left: calc(max(var(--gutter), (100vw - var(--page-max)) / 2));
-  margin-bottom: -3rem;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  background: var(--bg);
-  font-size: clamp(1.15rem, 1.9vw, 1.7rem);
+  margin-left: calc(max(var(--gutter), (var(--window) - var(--page-max)) / 2)); // --window comes from .bleed
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(4rem, 13vw, 11rem) clamp(1rem, 2vw, 1.75rem) 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
   line-height: 1.3;
+
+  // The black. Reaches past the window's left edge. Skewed about its foot, so
+  // the right side is at 45 degrees however tall the text makes it.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: -100vw;
+    z-index: -1;
+    border: solid var(--lit);
+    border-width: 1px 1.4px 0 0; // the slant thins the right one to match
+    background: var(--bg);
+    transform: skewX(45deg);
+    transform-origin: bottom right;
+  }
+
+  // An intro that is one sentence is the headline.
+  &.is-headline {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.9vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.12;
+  }
 
   p {
     margin: 0;
   }
 
-  // The opening line reads as the headline.
-  b {
-    display: block;
-    margin-bottom: 0.4em;
-    font-size: 1.6em;
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-
   // Intro text written with doubled <br> for spacing: keep one line break.
-  br + br {
+  br + br,
+  b + br {
     display: none;
   }
 
@@ -96,6 +197,24 @@
     margin: 0;
     font-size: 1.1rem;
   }
+}
+
+// The opening line of a landing's intro reads as its headline.
+.hero:not(.project-hero) .hero-intro b {
+  display: block;
+  margin-bottom: 0.3em;
+  font-family: var(--serif);
+  font-size: 1.9em;
+  line-height: 1;
+}
+
+// An artist's wordmark above the intro text (K Presto). The file has about 5%
+// of empty space on every side, pulled back so the letters line up with the
+// text under them.
+.hero-wordmark {
+  display: block;
+  width: clamp(230px, 36vw, 440px);
+  margin: -1.5% 0 0.75rem -4%;
 }
 
 // Round headshot carousel inside the hero intro. Too small for arrows and
@@ -115,110 +234,20 @@
     height: clamp(420px, 70vh, 640px);
   }
 
+  // Across the whole width, with only its corner cut.
   .hero-intro {
-    max-width: 100%;
-    margin-left: 0;
-  }
-}
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 1.5rem var(--gutter) 0.75rem;
 
-// ---------------------------------------------------------------------------
-// Feature rows (_includes/projects/features.html)
-// One highlighted project per row: a large image beside its name and
-// description, with the image side alternating row to row.
-// ---------------------------------------------------------------------------
-
-.feature {
-  display: grid;
-  // minmax(0, ...) lets the columns shrink below their content's natural
-  // width, so a long title wraps and never pushes the row wider than the page.
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  margin-top: var(--band-gap);
-  color: var(--text);
-  text-decoration: none !important;
-
-  &:hover {
-    color: var(--text);
-
-    .feature-image {
-      transform: scale(1.03);
-    }
-
-    .feature-title {
-      color: var(--accent-text);
+    &::before {
+      left: 0;
+      border-width: 0;
+      transform: none;
+      @include cut-corner(3rem);
     }
   }
-
-  // Every second row puts the image on the right. The column widths swap
-  // with it so the image keeps the wide column.
-  &:nth-of-type(even) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-
-    .feature-media {
-      order: 2;
-    }
-  }
-}
-
-.feature-media {
-  overflow: hidden; // clips the image's hover zoom
-  aspect-ratio: 16 / 10;
-  background: var(--surface);
-}
-
-.feature-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 400ms ease;
-}
-
-.feature-title {
-  margin: 0.5rem 0;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  transition: color 200ms ease;
-}
-
-.feature-heading {
-  margin: 0 0 0.75rem;
-  color: var(--text-dim);
-  font-size: 1.15rem;
-}
-
-.feature-text {
-  margin: 0;
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-}
-
-.feature-meta {
-  margin: 1.25rem 0 0;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-}
-
-@media (max-width: 767.98px) {
-  .feature {
-    // Stacked: one column, image always first.
-    &,
-    &:nth-of-type(even) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    gap: 1rem;
-
-    &:nth-of-type(even) .feature-media {
-      order: 0;
-    }
-  }
-}
-
-// The department's other projects, as tiles under the feature rows.
-.feature-others {
-  margin-top: var(--band-gap);
 }
 
 // ---------------------------------------------------------------------------
@@ -231,6 +260,10 @@
   // width, so a long title wraps and never pushes the row wider than the page.
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 1.5rem;
+
+  > .video {
+    margin: 0;
+  }
 
   > iframe {
     width: 100%;
