@@ -251,27 +251,67 @@
 }
 
 // ---------------------------------------------------------------------------
-// Two embeds side by side at the same height (video and audio player).
+// A video and a player of tracks (_sass/_player.scss) side by side, at the
+// video's height.
 // ---------------------------------------------------------------------------
 
 .media-pair {
   display: grid;
   // minmax(0, ...) lets the columns shrink below their content's natural
-  // width, so a long title wraps and never pushes the row wider than the page.
+  // width, so a long title never pushes the row wider than the page.
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.5rem;
+  gap: 3rem;
 
+  // Framed like the picture in the showcase: brackets, and a scale between
+  // them down both sides.
   > .video {
+    @include corner-brackets;
+    align-self: start;
     margin: 0;
+
+    // In place of the trim marks other videos have (_detail.scss).
+    .page &::after {
+      top: 3.5rem;
+      right: -0.8rem;
+      bottom: 3.5rem;
+      left: -0.8rem;
+      background:
+        repeating-linear-gradient(var(--trace) 0 1px, transparent 1px 12px) left / 5px 100% no-repeat,
+        repeating-linear-gradient(var(--trace) 0 1px, transparent 1px 12px) right / 5px 100% no-repeat;
+    }
+
+    // In the corner, clear of the title in the middle of the picture.
+    .video-play {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      transform: none;
+      @include cut-corner;
+      background-color: #000;
+
+      &::after {
+        border-left-color: var(--accent-text);
+      }
+    }
+
+    .video-poster:hover .video-play {
+      background-color: #fff;
+
+      &::after {
+        border-left-color: #000;
+      }
+    }
   }
 
-  > iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 320px;
-  }
-
-  @media (max-width: 991.98px) {
+  @media (max-width: 1099.98px) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  // No margin for the frame to stand in.
+  @media (max-width: 767.98px) {
+    > .video::before,
+    > .video::after {
+      display: none;
+    }
   }
 }

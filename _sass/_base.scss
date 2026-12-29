@@ -14,7 +14,6 @@
   --surface: #151518;                     // inputs, panels, image backing
   --line: rgba(255, 255, 255, 0.14);      // hairline dividers
   --line-strong: rgba(255, 255, 255, 0.34); // outlines of things to press, traces beside headings
-  --bracket: rgba(255, 255, 255, 0.7);    // corner brackets around pictures
   --text: rgba(255, 255, 255, 0.92);
   --text-dim: rgba(255, 255, 255, 0.62);  // secondary text: labels, dates, descriptions
 
@@ -126,7 +125,7 @@ body::before {
   width: 100vw;
   height: 100vh;
   background: var(--bg) url('/docs/assets/images/site/background.png') center / cover no-repeat;
-  opacity: 0.4;
+  opacity: 0.7;
   // Only toward the window's edges, never behind what is being read.
   -webkit-mask-image: radial-gradient(ellipse 75% 85% at 42% 50%, transparent 45%, #000 100%);
   mask-image: radial-gradient(ellipse 75% 85% at 42% 50%, transparent 45%, #000 100%);

@@ -3,6 +3,7 @@ layout: release
 name: "I Wanna Be a Frog (J8-Bit Remix)"
 released: 2024-07-09
 image: /docs/assets/images/albums/IWannaBeAFrogJ8BitRemix.png
+soundcloud: tracks/1843131180
 youtube: IscmuMH-MwI
 links:
   - { label: "Spotify", url: "https://open.spotify.com/track/0YSKqFLagXRjcHSVuRdP00" }
@@ -12,4 +13,3 @@ links:
 tags: [Releases]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

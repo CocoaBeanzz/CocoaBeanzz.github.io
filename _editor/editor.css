@@ -1,0 +1,169 @@
+/* The bar and panel of the article editor, on an article's page and on
+   /write/. Colors and type come from the site's own variables
+   (_sass/_base.scss). Purple is for the thing to press, as on the site. */
+
+.write-bar {
+  position: fixed;
+  z-index: 1035; /* over the navbar */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--trace);
+  background: #000;
+}
+
+.write-bar > *,
+.write-actions > *,
+.write-tools > * {
+  flex: 1;
+  min-height: 48px; /* a thumb */
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font: 400 1rem/48px var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+
+.write-bar .write-mode[aria-pressed="true"],
+.write-actions .write-save {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.write-open .write-bar { display: none; }
+body { padding-bottom: 49px; }           /* the footer clears the bar */
+body.write-open { padding-bottom: 60vh; } /* the last block can scroll clear of the panel */
+
+.write-panel {
+  position: fixed;
+  z-index: 1036;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: min(calc(var(--view) * 0.5), 26rem);
+  border-top: 1px solid var(--lit);
+  background: #000;
+}
+
+.write-panel.is-tall { height: calc(var(--view) - 4.5rem); }
+.write-panel[hidden],
+.write-panel [hidden] { display: none; }
+
+.write-panel textarea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  outline: 0;
+  background: #000;
+  color: var(--text);
+  font: 400 1rem/1.5 var(--mono); /* under 16px, iPhones zoom in */
+  resize: none;
+}
+
+.write-tools {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.write-tools > * {
+  flex: 1 0 auto;
+  min-height: 40px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 40px;
+}
+
+.write-tools.is-details > :not(.write-picture) { display: none; }
+
+.write-versions {
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #000;
+  color: var(--text-dim);
+  font: 400 0.9rem var(--sans);
+}
+
+.write-message {
+  max-height: 4.5rem;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  overflow-y: auto;
+  color: var(--text-dim);
+  font: 400 0.9rem/1.4 var(--sans);
+}
+
+.write-message:empty { display: none; }
+.write-message.is-problem { color: #ed9143; }
+
+.write-actions {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+
+.write-actions button:disabled { opacity: 0.5; }
+
+/* The block that is open. The line takes no room, so nothing moves. */
+.write-on article.prose { cursor: text; }
+.write-selected { box-shadow: -0.4rem 0 #000, -0.5rem 0 var(--accent-text); }
+/* A tap goes to the block, not into a video or player. */
+.write-on article.prose iframe,
+.write-on article.prose video { pointer-events: none; }
+
+/* ---- /write/ ---- */
+
+.write-list,
+.write-list * { box-sizing: border-box; } /* no Bootstrap here to set it */
+
+.write-list {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.write-list h1 { margin: 0 0 1rem; font-size: 1.75rem; }
+.write-list h2 { margin: 2rem 0 0; font-size: 1.1rem; }
+
+.write-list form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.write-list input,
+.write-list select,
+.write-list form button {
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: #000;
+  color: var(--text);
+  font: 400 1rem var(--sans);
+}
+
+.write-list input { flex: 1 0 100%; }
+.write-list select { flex: 1; }
+.write-list form button { flex: 1; border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 700; }
+.write-list .write-message { flex: 1 0 100%; padding: 0; }
+
+.write-list li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.write-list ul { margin: 0; padding: 0; list-style: none; }
+.write-list li span { flex: none; color: var(--text-dim); font: 400 0.9rem/1.5rem var(--mono); }

@@ -29,8 +29,8 @@
 // Square, with the arrow drawn in it. The same button in both decks.
 .deck-step {
   flex: none;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 1px solid var(--line-strong);
   background: #000;
@@ -64,7 +64,7 @@
 // ---------------------------------------------------------------------------
 
 .deck-covers {
-  --cover: clamp(220px, 34vw, 500px);
+  --cover: clamp(240px, min(44vw, 68vh), 680px);
 
   .deck-track {
     padding: 1.5rem calc(50% - var(--cover) / 2);
@@ -159,8 +159,8 @@
 
 .deck-play,
 .deck-shuffle {
-  min-width: 7.5rem;
-  height: 3rem;
+  min-width: 6rem;
+  height: 2.5rem;
   border: 1px solid var(--line-strong);
   background: #000;
   color: #fff;
@@ -172,12 +172,12 @@
   }
 }
 
-// The one thing to press.
+// The one thing to press. Purple in line and letter only, since a filled button
+// draws the eye away from the cover beside it.
 .deck-play {
   @include cut-corner;
   border-color: var(--accent);
-  background-color: var(--accent);
-  color: #fff;
+  color: var(--accent-text);
 
   &:hover {
     border-color: #fff;
@@ -190,16 +190,12 @@
   width: calc(min(100% - 2 * var(--gutter), 760px));
   margin: 1.75rem auto 0;
 
-  iframe {
+  // The video of a release that isn't on SoundCloud.
+  > iframe {
     display: block;
     width: 100%;
-    height: 166px;
+    aspect-ratio: 16 / 9;
     border: 0;
-
-    &.is-video {
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
   }
 }
 
@@ -428,7 +424,7 @@
 }
 
 .deck-frame {
-  @include corner-brackets(0.8rem, 2.5rem);
+  @include corner-brackets;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -437,20 +433,16 @@
   pointer-events: none;
 
   // A fine scale down both sides, between the brackets.
-  &::before,
   &::after {
     content: "";
     position: absolute;
     top: 3.5rem;
+    right: -0.8rem;
     bottom: 3.5rem;
     left: -0.8rem;
-    width: 5px;
-    background: repeating-linear-gradient(var(--trace) 0 1px, transparent 1px 12px);
-  }
-
-  &::after {
-    right: -0.8rem;
-    left: auto;
+    background:
+      repeating-linear-gradient(var(--trace) 0 1px, transparent 1px 12px) left / 5px 100% no-repeat,
+      repeating-linear-gradient(var(--trace) 0 1px, transparent 1px 12px) right / 5px 100% no-repeat;
   }
 
   @media (max-width: 767.98px) {
@@ -622,7 +614,7 @@
   }
 
   .deck-covers {
-    --cover: 62vw;
+    --cover: 74vw;
   }
 
   .deck-play,

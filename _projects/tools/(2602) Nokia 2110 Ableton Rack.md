@@ -8,15 +8,9 @@ platforms: Ableton Live 12 (Suite for convolution) and Vital
 full_name: "K Presto's Nokia 2110 Ableton Rack"
 genre: Instrument, Ableton Rack
 cover: "/docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png"
+links:
+  - { label: "Get it on Ko-fi", url: "https://ko-fi.com/s/5b3ce7dc90" }
 ---
-
-<div class="iframely-embed">
-<div class="iframely-responsive" style="height: 140px; padding-bottom: 0;">
-<a href="https://ko-fi-live.azurewebsites.net/s/5b3ce7dc90" data-iframely-url="https://iframely.net/UtE6RWfg?card=small&theme=dark">
-</a>
-</div>
-</div>
-<script async src="https://iframely.net/embed.js"></script>
 
 I resynthesized the iconic ringtone of the 1994 Nokia 2110 with the power of additive synthesis, wavetable synthesis, and convolution and packed it into a tidy little rack for Ableton Live!
 

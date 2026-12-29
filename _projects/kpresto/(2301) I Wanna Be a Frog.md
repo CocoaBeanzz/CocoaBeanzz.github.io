@@ -3,6 +3,7 @@ layout: release
 name: "I Wanna Be a Frog"
 released: 2023-01-11
 image: /docs/assets/images/albums/IWannaBeAFrog.png
+soundcloud: tracks/1421624236
 youtube: nXiLyoImRDc
 links:
   - { label: "Spotify", url: "https://open.spotify.com/track/0gt8upw9ArMD1dLqNfyH85" }

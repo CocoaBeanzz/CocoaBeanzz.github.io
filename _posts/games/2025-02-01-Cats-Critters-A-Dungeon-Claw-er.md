@@ -1,6 +1,6 @@
 ---
 title: "Cats & Critters: A Dungeon Claw-er"
-date: 2025-02-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2025-02
 tags: [Video Game]
 project: "Cats & Critters: A Dungeon Claw-er"
 description: Local co-op, cat-themed dungeon crawler.

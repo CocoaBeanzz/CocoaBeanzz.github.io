@@ -1,6 +1,6 @@
 ---
 title: "We're Tethered Together"
-date: 2023-10-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2023-10
 tags: [Video Game]
 project: "We're Tethered Together"
 description: Charming and creepy atmospheric puzzle platformer.

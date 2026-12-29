@@ -5,7 +5,8 @@ first, with the middle one's title, a player and a shuffle under it. Expects
 _sass/_deck.scss.
 
 The player comes from the release's own `soundcloud` or `youtube` (see
-_layouts/release.html) and is only loaded when Play is pressed.
+_layouts/release.html) and is only loaded when Play is pressed. For SoundCloud
+it is a copy of the template, with the release's id in place of RELEASE.
 {%- endcomment -%}
 {%- assign flow_newest = flow_releases | reverse -%}
 {%- assign flow_first = flow_newest | first -%}
@@ -13,11 +14,10 @@ _layouts/release.html) and is only loaded when Play is pressed.
     <ul class="deck-track" tabindex="0">
         {%- for release in flow_newest %}
         {%- capture flow_player -%}
-            {%- if release.soundcloud -%}https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/{{ release.soundcloud }}&color=%237c4f9b&auto_play=true&hide_related=true&show_comments=false&show_teaser=false&visual=false
-            {%- elsif release.youtube -%}https://www.youtube.com/embed/{{ release.youtube }}?autoplay=1&rel=0{% if release.youtube_playlist %}&list={{ release.youtube_playlist }}{% endif %}
+            {%- if release.youtube -%}https://www.youtube.com/embed/{{ release.youtube }}?autoplay=1&rel=0{% if release.youtube_playlist %}&list={{ release.youtube_playlist }}{% endif %}
             {%- endif -%}
         {%- endcapture %}
-        <li class="deck-slide{% if forloop.first %} is-current{% endif %}" data-title="{{ release.name | escape }}" data-date="{{ release.released | date_to_long_string }}" data-player="{{ flow_player | escape }}">
+        <li class="deck-slide{% if forloop.first %} is-current{% endif %}" data-title="{{ release.name | escape }}" data-date="{{ release.released | date_to_long_string }}" {% if release.soundcloud %}data-soundcloud="{{ release.soundcloud }}"{% else %}data-video="{{ flow_player | escape }}"{% endif %}>
             <a href="{{ release.url | relative_url }}"><img src="{{ release.image | thumb: 960 }}" alt="{{ release.name | escape }}"{% if forloop.index > 4 %} loading="lazy"{% endif %}></a>
         </li>
         {%- endfor %}
@@ -33,6 +33,7 @@ _layouts/release.html) and is only loaded when Play is pressed.
         <button class="deck-step is-next" type="button" data-deck-step="1" aria-label="Older release"></button>
     </div>
     <div class="deck-player" hidden></div>
+    <template data-deck-player>{% include elements/soundcloud.html id="RELEASE" %}</template>
     {%- if flow_newest.size > 7 %}
     {%- comment -%} The arrow keys do the same job in the row above, so the ticks stay out of the Tab order. {%- endcomment %}
     <div class="deck-dial{% if flow_newest.size < 30 %} is-sparse{% endif %}" aria-hidden="true">

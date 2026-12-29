@@ -3,6 +3,7 @@ layout: release
 name: "Bone Idol"
 released: 2023-06-03
 image: /docs/assets/images/albums/BoneIdol.png
+soundcloud: tracks/1529984140
 youtube: WmE-39CVxK0
 links:
   - { label: "Spotify", url: "https://open.spotify.com/album/2rH66CjtfPxNcghgqylOwu" }
@@ -12,4 +13,3 @@ links:
 tags: [Releases]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

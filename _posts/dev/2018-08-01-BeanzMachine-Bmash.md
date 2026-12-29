@@ -1,6 +1,6 @@
 ---
 title: "BeanzMachine (Bmash)"
-date: 2018-08-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2018-08
 tags: [Tool, Toy, Bot]
 project: "BeanzMachine (Bmash)"
 description: Discord social chatbot and web scraping utility.

@@ -8,6 +8,7 @@
 #       https://www.youtube.com/watch?v=ID        video
 #       https://soundcloud.com/kpresto/fallen     player
 #       https://store.steampowered.com/app/ID     Steam widget
+#   SoundCloud's own embed code     becomes the player as well
 #       /docs/assets/.../file.mp4                 video file
 #       /docs/assets/.../file.pdf or .cpp         document or code viewer
 #   Pictures on consecutive lines   sit side by side
@@ -33,6 +34,9 @@ module Jekyll
     STEAM_TEXT = %r{<div class="row">\s*<div class="col">((?:(?!</?div).)*?class="bb_tag"(?:(?!</?div).)*)</div>\s*</div>}m.freeze
     STEAM_CLIP = %r{<span class="bb_img_ctn">.*?</span>}m.freeze
     EDGE_BREAKS = %r{\A(?:\s|<br\s*/?>)+|(?:\s|<br\s*/?>)+\z}.freeze
+    # SoundCloud's embed code with the credit line that comes with it. Not the
+    # one inside our own player, which is in a <noscript>.
+    SOUNDCLOUD_EMBED = %r{(<p>\s*)?(?<!<noscript>)<iframe\s[^>]*w\.soundcloud\.com/player/\?url=([^&"]+)[^>]*></iframe>(?:\s*<div style="font-size: ?10px.*?</div>)?(\s*</p>)?}m.freeze
     HEAVY = 300_000 # bytes. Lighter pictures are left as they are.
     PICTURE_WIDTH = 1600 # px, twice the text column for sharp screens
     HEADING = %r{<h2 id="([^"]+)"[^>]*>(.*?)</h2>}m.freeze
@@ -48,7 +52,7 @@ module Jekyll
       html = html.gsub(STEAM_TEXT) { steam_rows(Regexp.last_match(1)) }
       html = html.gsub(LONE_PICTURES) { |paragraph| pictures(Regexp.last_match(1)) || paragraph }
       html = html.gsub(PICTURE) { |tag| lighter(tag, Regexp.last_match(1), Regexp.last_match(2), Regexp.last_match(3)) }
-      html = html.gsub(/<iframe (?![^>]*title=)([^>]*soundcloud\.com)/, '<iframe title="SoundCloud player" loading="lazy" \1')
+      html = html.gsub(SOUNDCLOUD_EMBED) { soundcloud_player(Regexp.last_match(2), Regexp.last_match(1), Regexp.last_match(3)) }
       html.include?("toc-nav") ? html : with_contents(html)
     end
 
@@ -89,6 +93,12 @@ module Jekyll
       when %r{\A/docs/assets/.+\.(pdf|cpp|h|hpp|c|cs|py|js|lua)\z}
         element("file-viewer", "id" => address[%r{([^/]+)\z}].gsub(/\W+/, "-"), "src" => address, "lang" => Regexp.last_match(1))
       end
+    end
+
+    # A player can't stand in a paragraph, so text before or after the embed
+    # in the same one gets its paragraph closed or opened.
+    def soundcloud_player(source, opening, closing)
+      "#{'</p>' if closing && !opening}#{element('soundcloud', 'source' => source)}#{'<p>' if opening && !closing}"
     end
 
     def element(name, params)

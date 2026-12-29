@@ -11,6 +11,7 @@ cover: /docs/assets/images/projects/name/cover.png   # optional, `image` is used
 # logo: /docs/assets/images/projects/name/logo.png   # optional, in place of the title
 links:
   - { label: "Available for Free on itch.io", url: "https://..." }
+# in_development: true         # not out yet. Marks it everywhere, remove at release
 # steam: 1234567               # app id, shows the store widget
 also_in: [cocoabeanz]
 ---

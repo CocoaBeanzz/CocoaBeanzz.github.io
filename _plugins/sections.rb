@@ -91,15 +91,18 @@ module Jekyll
     end
 
     # Sortable text for a project file named "(YYMM) Name.md": the number,
-    # padded to four digits, then the file name so two projects from the same
-    # month always come out in the same order. A two-digit prefix is a year
+    # padded to four digits, then the day of its `released` date if it has one,
+    # then the file name, so two projects from the same month always come out in
+    # the same order. A two-digit prefix is a year
     # on its own ("(17)" sorts as 1700, the start of 2017). A file with no
     # prefix sorts first, which listings show last since they go newest first.
     def order_key(doc)
       file_name = File.basename(doc.path)
       digits = file_name[/\A\((\d+)\)/, 1].to_s
       digits += "00" if digits.length == 2
-      format("%04d %s", digits.to_i, file_name)
+      released = doc.data["released"]
+      day = released.respond_to?(:day) ? released.day : 0
+      format("%04d %02d %s", digits.to_i, day, file_name)
     end
   end
 end

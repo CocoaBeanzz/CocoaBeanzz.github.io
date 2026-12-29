@@ -138,7 +138,7 @@
 
 // Fixed shape so a row's titles line up whatever the source image's size.
 .tile-media {
-  @include corner-brackets(0.45rem, 1.1rem);
+  @include corner-brackets($gap: 8, $wide: 52, $tall: 30, $cut: 10, $inset: 3);
   position: relative;
   aspect-ratio: 16 / 10;
   margin-bottom: 1rem;

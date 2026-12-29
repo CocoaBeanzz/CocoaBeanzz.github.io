@@ -30,9 +30,12 @@ permalink: /cocoabeanz/
 {% include landing/hero.html %}
 
 {% include projects/features.html %}
-<div class="media-pair band">
-    {% include elements/video.html id="4h-pSsVyKsg" %}
-    <iframe title="SoundCloud" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1308055663&color=%238500ff&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=TRUE&show_teaser=TRUE&visual=true"></iframe>
+<section class="band">
+<h2 class="section-heading">Portfolio</h2>
+<div class="media-pair">
+{% include elements/video.html id="4h-pSsVyKsg" %}
+{% include elements/soundcloud.html id="playlists/1308055663" %}
 </div>
+</section>
 
 {% include blog/highlights.html %}

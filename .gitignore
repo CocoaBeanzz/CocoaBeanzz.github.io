@@ -63,3 +63,7 @@ __pycache__
 *.local.*
 .env
 .env.*
+
+# Copies the article editor makes before each save #
+###################################################
+.article-backups/

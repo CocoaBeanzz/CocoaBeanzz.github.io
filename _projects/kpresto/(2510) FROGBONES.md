@@ -3,6 +3,7 @@ layout: release
 name: "FROGBONES"
 released: 2025-10-30
 image: /docs/assets/images/albums/FROGBONES.png
+soundcloud: playlists/2107158151
 youtube: mdnWCOQdEgI
 links:
   - { label: "Spotify", url: "https://open.spotify.com/album/6dR84TWwNBebnouvXfpnaF" }
@@ -13,4 +14,3 @@ links:
 tags: [Releases, Highlight]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

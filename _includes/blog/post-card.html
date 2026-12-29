@@ -1,5 +1,6 @@
 {%- comment -%}
 One post as a tile: image, project and date, title, description.
+A post about a project that is `in_development` has that project's tag.
 Expects `post`. Used by the blog listing, landing highlights, related posts
 and project pages. Styles: _sass/_tiles.scss.
 {%- endcomment -%}
@@ -8,6 +9,10 @@ and project pages. Styles: _sass/_tiles.scss.
     <div class="tile-media">
         {%- if post.image -%}
         <img class="tile-image" src="{{ post.image | thumb: 960 }}" alt="" loading="lazy">
+        {%- endif -%}
+        {%- if post.project -%}
+        {%- assign card_project = site.projects | where: "name", post.project | first -%}
+        {%- if card_project.in_development %}{% assign dev_picture = post.image | thumb: 960 %}{% include elements/in-development.html src=dev_picture %}{% endif -%}
         {%- endif -%}
     </div>
     <span class="eyebrow">

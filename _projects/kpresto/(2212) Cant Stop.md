@@ -3,6 +3,7 @@ layout: release
 name: "Can't Stop"
 released: 2022-12-30
 image: /docs/assets/images/albums/CantStop.jpg
+soundcloud: tracks/1413230776
 youtube: Eg_hb6hWZbc
 links:
   - { label: "Spotify", url: "https://open.spotify.com/album/2Kghcilnr8kFjo8AzrzkaO" }

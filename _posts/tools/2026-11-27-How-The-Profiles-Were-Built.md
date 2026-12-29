@@ -19,17 +19,6 @@ Citation Table
 {% endcapture %}
 {% include elements/list.html title="" type="toc" %}
 
-<!--
-Writer notes (delete before publishing)
-- Audience: someone who sees "genre profiles" in Kouncil and asks what this is, why to believe it, how it was made. ~1,500 to 2,000 words.
-- Sits next to the thresholds post (/tools/2026-10-05-Kouncil-Thresholds). That one covers how tracks become ranges, this one covers which tracks. Link, don't repeat.
-- Live numbers come from curation/numbers.txt. Regenerate figures right before publishing, or write "as of <date>".
-  curation_figs.py OUT_DIR, then library_evidence.py OUT_CSV.
-- Counting rule: a track ships when its row is verified (blank status in tracks.csv) and its file is in the library.
-- thumb.png doesn't exist yet in curation/. Make one or point image: at a figure.
-- Open: where disputes go (email, form, GitHub issue). How K's deciding votes and Kouncil-fit tracks read in the table. Table styling.
--->
-
 #### Overview
 Kouncil features 85 hand-curated genre and era profiles, spanning over 3000 critically-acclaimed commercially released reference tracks. Each track was sourced at the highest possible source quality, then its analysis across 35 metrics was merged into the `.kprofile` data structure. In an instant, you can pull up any of these profiles and see how your track fits among the greats. For more details on how tracks are assessed against profiles, see [this blog post](/tools/blog/Kouncil-Thresholds).
 

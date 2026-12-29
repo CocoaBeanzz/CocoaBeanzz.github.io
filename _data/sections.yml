@@ -42,12 +42,12 @@
 - id: music
   title: Music
   name: K Presto
-  hero: /docs/assets/images/projects/k-presto/BLiND/Cleveland/BLiND_Cleveland_1.jpg   # PLACEHOLDER hero image
+  hero: /docs/assets/images/projects/k-presto/BLiND/Cleveland/BLiND_Cleveland_1.jpg
   hero_position: center 22%
   accent: "#7c4f9b"
 
 - id: kpresto
-  band_position: center 11%   # keeps K's face in the band
+  band_position: center 11%   # keeps the face in the band
   title: K Presto
   name: K Presto
   parent: music
@@ -64,7 +64,7 @@
   name: CocoaBeanz
   parent: music
   hero:   
-    # Covers, newest first. K is in the round portrait right under them.
+    # Covers, newest first. The round portrait is right under them.
     - /docs/assets/images/projects/cocoabeanz/covers/vengeance.jpg
     - /docs/assets/images/projects/cocoabeanz/covers/tyler-falcon.jpg
     - /docs/assets/images/projects/cocoabeanz/covers/boundaries.jpg

@@ -5,10 +5,13 @@
     2. python scripts/make_thumbs.py
     3. Build again to use them, and commit docs/assets/images/thumbs/.
 
+The article editor (_editor/) runs it with a list of its own as an argument.
+
 Needs Pillow (pip install Pillow). Originals are only read. A copy that
 already exists is skipped, never replaced.
 """
 
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -50,9 +53,10 @@ def make_copy(line: str) -> int:
 
 
 def main() -> None:
-    if not WANTED_FILE.exists():
+    wanted_file = Path(sys.argv[1]) if len(sys.argv) > 1 else WANTED_FILE
+    if not wanted_file.exists():
         raise SystemExit("Build the site first. The build writes the list of images to shrink.")
-    lines = WANTED_FILE.read_text(encoding="utf-8").splitlines()
+    lines = wanted_file.read_text(encoding="utf-8").splitlines()
     # Four at a time: a few originals are 6000 px wide and use a lot of memory.
     with ThreadPoolExecutor(max_workers=4) as pool:
         written = list(pool.map(make_copy, lines))

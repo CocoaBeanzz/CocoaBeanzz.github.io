@@ -11,8 +11,10 @@
 //   [data-deck-abouts]        details, one child per slide. One shows at a time
 //   [data-deck-shuffle]       a button that jumps to a slide at random
 //   [data-deck-now]           a caption about the slide in the middle
-//   [data-deck-play]          a button that loads that slide's player, whose
-//                             address is the slide's data-player
+//   [data-deck-play]          a button that starts that slide's release, either
+//                             data-soundcloud (an id, played in a copy of the
+//                             [data-deck-player] template) or data-video (the
+//                             address of a player)
 //
 // In a cover flow the first click on a cover at the side brings it to the
 // middle. The cover in the middle is an ordinary link.
@@ -126,7 +128,7 @@
         title.href = link.href;
         now.querySelector(".deck-date").textContent = slides[index].dataset.date;
       }
-      if (play) play.hidden = !slides[index].dataset.player;
+      if (play) play.hidden = !slides[index].dataset.soundcloud && !slides[index].dataset.video;
     }
 
     var waiting = false;
@@ -183,13 +185,21 @@
 
     if (play) {
       play.addEventListener("click", function () {
-        var frame = document.createElement("iframe");
-        frame.src = slides[current].dataset.player;
-        frame.title = slides[current].dataset.title;
-        frame.allow = "autoplay; encrypted-media; picture-in-picture";
-        frame.className = /youtube/.test(frame.src) ? "is-video" : "";
-        player.replaceChildren(frame);
+        var release = slides[current].dataset;
         player.hidden = false;
+        if (release.soundcloud) {
+          var copy = deck.querySelector("[data-deck-player]").content.firstElementChild.cloneNode(true);
+          copy.dataset.player = copy.dataset.player.replace("RELEASE", release.soundcloud);
+          copy.classList.toggle("is-set", release.soundcloud.indexOf("playlists") === 0);
+          player.replaceChildren(copy);
+          window.initPlayer(copy, true); // assets/js/player.js
+          return;
+        }
+        var frame = document.createElement("iframe");
+        frame.src = release.video;
+        frame.title = release.title;
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        player.replaceChildren(frame);
       });
     }
 

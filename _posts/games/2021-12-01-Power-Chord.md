@@ -1,6 +1,6 @@
 ---
 title: "Power Chord"
-date: 2021-12-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2021-12
 tags: [Video Game]
 project: "Power Chord"
 description: Banish bad riffs and learn music theory in this roguelike rhythm shooter.

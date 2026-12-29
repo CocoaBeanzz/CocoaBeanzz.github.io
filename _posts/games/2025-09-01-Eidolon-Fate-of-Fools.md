@@ -1,6 +1,6 @@
 ---
 title: "Eidolon: Fate of Fools"
-date: 2025-09-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2025-09
 tags: [Video Game]
 project: "Eidolon: Fate of Fools"
 description: An arena shooter with a card game twist in which combatants compete using Major Arcana tarot cards.

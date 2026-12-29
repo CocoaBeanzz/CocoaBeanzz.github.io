@@ -1,6 +1,6 @@
 ---
 title: "Rave Wizards"
-date: 2021-10-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2021-10
 tags: [Video Game]
 project: "Rave Wizards"
 description: Fast-paced arcade rhythm wizard duel.

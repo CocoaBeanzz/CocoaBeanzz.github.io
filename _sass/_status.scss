@@ -1,0 +1,264 @@
+// Projects that are not out yet (`in_development: true` in a project's front
+// matter). An angular frame with a white barrier-tape flag on it, the one solid
+// white mark on the site, so it can't be taken for a date or a genre. Not
+// purple: it is not a control.
+//   .dev-tag      on a picture: tiles, post entries, the showcase
+//   .dev-notice   across the project's own page (_includes/projects/header.html)
+
+// The frame is not finished either: its right side has gaps, at the height where
+// the picture is torn. `$zone` is the strip at the right that has them.
+@mixin unfinished-edge($zone: 14px) {
+  $gaps: linear-gradient(#000 13%, transparent 0 17%, #000 0 26%, transparent 0 39%, #000 0 42%, transparent 0 48%, #000 0);
+  -webkit-mask: linear-gradient(#000 0 0) left / calc(100% - #{$zone}) 100% no-repeat, $gaps right top / #{$zone} 100% repeat-y;
+  mask: linear-gradient(#000 0 0) left / calc(100% - #{$zone}) 100% no-repeat, $gaps right top / #{$zone} 100% repeat-y;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: edge-redraws 7s steps(1) infinite;
+  }
+}
+
+// Both hold still most of the time and jump for half a second.
+@keyframes edge-redraws {
+  0%, 9%, 100% { mask-position: left, right top; }
+  2% { mask-position: left, right 22px; }
+  4% { mask-position: left, right -14px; }
+  6% { mask-position: left, right 9px; }
+}
+
+@keyframes tear-jumps {
+  0%, 9%, 100% { transform: translate(2.5%, 2%); }
+  2% { transform: translate(-5%, 0); }
+  4% { transform: translate(2.5%, -8%); }
+  6% { transform: translate(-2.5%, 4%); }
+}
+
+// 45 degree stripes, the angle every bent line on the site has.
+$tape: repeating-linear-gradient(-45deg, #fff 0 5px, #000 5px 10px);
+
+@mixin dev-flag {
+  padding: 0.3rem 3.1rem 0.3rem 0.6rem; // the tape's end is in the right padding
+  background:
+    $tape right / 2.5rem 100% no-repeat,
+    #fff;
+  color: #000;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dev-tag {
+  @include dev-flag;
+  position: absolute;
+  top: 0;
+  right: 0; // where the blocks are missing, so it says why
+  z-index: 1;
+  // Its tape trails off toward them, and its corner is cut like the frame's.
+  padding: 0.3rem 0.8rem 0.3rem 3.1rem;
+  background-position: left, 0 0;
+  clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0 100%);
+
+  // Pictures here are too small for the tape as well.
+  .post-entries .listing-item:not(.is-lead) & {
+    padding: 0.2rem 0.4rem;
+    background: #fff;
+    font-size: 0.75rem;
+  }
+
+  // On a phone the lead entry's picture is as small as the rest.
+  @media (max-width: 575.98px) {
+    .post-entries .listing-item & {
+      padding: 0.15rem 0.35rem;
+      background: #fff;
+      font-size: 0.65rem;
+    }
+  }
+
+  .deck-showcase & {
+    padding: 0.45rem 0.9rem 0.45rem 5.6rem;
+    background-size: 5rem 100%, auto;
+    font-size: 1rem;
+
+    @media (max-width: 767.98px) {
+      padding: 0.25rem 0.5rem 0.25rem 2.9rem;
+      background-size: 2.4rem 100%, auto;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// Which parts of the picture are missing, drawn as a map of the whole picture.
+// Each character is a block, 5% of the picture wide and 8% tall, so a row is 20
+// characters. Rows left off the bottom are whole.
+//
+//   .  picture
+//   #  missing
+//   o  missing, with its piece floating half a block away
+//   =  missing, with only scanlines in its place
+$damage:
+  "....#.##############"
+  "......######=#######"
+  "......#.###o########"
+  ".......#####o###=###"
+  "........#.###=######"
+  ".........##=###o####"
+  "............####=###"
+  "...........#..o#####"
+  "...............##=##"
+  ".................#.#";
+
+// Every other moment of a jump, neighboring rows trade places, which moves the
+// ragged edge without needing a second map.
+$damage-jumped: ();
+@for $row from 1 through length($damage) {
+  $damage-jumped: append($damage-jumped, nth($damage, if($row % 2 == 0, $row - 1, min($row + 1, length($damage)))));
+}
+
+// The outlines of all blocks marked with one of $marks, one after the other,
+// with neighbors in a row joined. The lines between outlines run along the right
+// edge and have no width, so they don't show.
+@function block-outlines($map, $marks) {
+  $points: ();
+  @for $row from 1 through length($map) {
+    $blocks: nth($map, $row);
+    $top: ($row - 1) * 8%;
+    $bottom: $row * 8%;
+    $start: null; // the column where the current run of marked blocks began
+    @for $column from 1 through str-length($blocks) + 1 {
+      // Past the end this is an empty string, which closes a run at the edge.
+      $block: if($column > str-length($blocks), "", str-slice($blocks, $column, $column));
+      $marked: $block != "" and str-index($marks, $block) != null;
+      @if $marked and $start == null {
+        $start: $column;
+      } @else if not $marked and $start != null {
+        $left: ($start - 1) * 5%;
+        $right: ($column - 1) * 5%;
+        $points: join($points, (100% $top, $left $top, $left $bottom, $right $bottom, $right $top, 100% $top), comma);
+        $start: null;
+      }
+    }
+  }
+  @return $points;
+}
+
+// Everything but the blocks, and only the blocks, as clip-paths.
+@function without-blocks($map) {
+  @return polygon(evenodd, 100% 0, 0 0, 0 100%, 100% 100%, 100% 0, #{block-outlines($map, "#o=")});
+}
+
+@function only-blocks($marks) {
+  @return polygon(#{block-outlines($damage, $marks)});
+}
+
+// Nothing behind the holes, or they would be gray.
+.tile-media:has(.dev-glitch) {
+  background: none;
+}
+
+.tile-media > img:has(~ .dev-glitch),
+.deck-slide img:has(~ .dev-glitch) {
+  clip-path: without-blocks($damage);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: blocks-jump 7s steps(1) infinite;
+  }
+}
+
+@keyframes blocks-jump {
+  0%, 9%, 100% { clip-path: without-blocks($damage); }
+  2% { clip-path: without-blocks($damage-jumped); }
+  4% { clip-path: without-blocks($damage); }
+  6% { clip-path: without-blocks($damage-jumped); }
+}
+
+// Some of the missing blocks, half a block out of place and split into red and
+// blue at their sides like the covers of playing releases (player-art.js).
+.dev-glitch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(-2px 0 rgba(255, 40, 80, 0.7)) drop-shadow(2px 0 rgba(0, 200, 255, 0.7));
+  transform: translate(2.5%, 2%);
+  pointer-events: none;
+
+  img {
+    clip-path: only-blocks("o");
+  }
+
+  // Blocks with only some of their lines.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 2.5%; // back on the grid
+    bottom: 0;
+    width: 100%;
+    background: repeating-linear-gradient(transparent 0 2px, rgba(255, 255, 255, 0.35) 2px 3px);
+    clip-path: only-blocks("=");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tear-jumps 7s steps(1) infinite;
+  }
+}
+
+// The picture's frame, just outside it, in place of the trim marks.
+.page .tile-media:has(.dev-tag)::after {
+  @include angular-frame($gap: 0.65rem);
+  @include unfinished-edge;
+}
+
+// Inside it in the showcase, whose track cuts off what hangs out.
+.deck-slide a:has(.dev-tag) {
+  position: relative;
+  display: block;
+
+  &::after {
+    @include angular-frame($gap: -0.9rem, $scale: 1.6);
+    @include unfinished-edge(22px);
+
+    @media (max-width: 767.98px) {
+      @include angular-frame($gap: -0.5rem, $tall: 40);
+    }
+  }
+
+  .dev-tag {
+    top: 0.9rem;
+    right: 3.4rem; // past the frame's cut corner
+
+    @media (max-width: 767.98px) {
+      top: 0.5rem;
+      right: 1.9rem;
+    }
+  }
+}
+
+// One frame at a time: no brackets around a picture that has its own.
+.page .tile-media:has(.dev-tag)::before,
+.deck-window:has(.is-current .dev-tag) .deck-frame::before {
+  display: none;
+}
+
+.markdown-body .dev-notice {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  max-width: none;
+  margin: 0 0 2.5rem;
+  padding: 1.1rem 1.5rem 1.1rem 1.75rem;
+
+  &::before {
+    @include angular-frame($tall: 24);
+    @include unfinished-edge;
+    opacity: 0.7;
+  }
+
+  b {
+    @include dev-flag;
+  }
+}

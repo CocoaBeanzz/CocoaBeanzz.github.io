@@ -44,12 +44,14 @@
 .page .section-heading,
 .page .markdown-body h2 {
   &::after {
-    height: 7px;
+    height: 14px;
     margin-top: calc(0.62em - 3px);
     background:
-      radial-gradient(circle, transparent 2px, var(--lit) 2.4px 3px, transparent 3.5px) left center / 7px 7px no-repeat,
-      linear-gradient(var(--bus) 0 0) 8px center / 100% 1px no-repeat,
-      repeating-linear-gradient(90deg, var(--trace) 0 1px, transparent 1px 6px) 14px bottom / 61px 3px no-repeat;
+      // A second trace leaves the line, runs along under it and joins it again.
+      line-art(230, 14, "<path opacity='.4' d='M88 3.5l5 5H206l5-5'/><path opacity='.3' d='M112 12.5H164M170 12.5H176'/>") left top no-repeat,
+      radial-gradient(circle, transparent 2px, var(--lit) 2.4px 3px, transparent 3.5px) left top / 7px 7px no-repeat,
+      linear-gradient(var(--bus) 0 0) 8px 3px / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--trace) 0 1px, transparent 1px 6px) 14px 4px / 61px 3px no-repeat;
   }
 }
 
@@ -78,19 +80,15 @@
 // nowhere near the picture's.
 .tile-media:not(.is-whole)::after,
 .page .video::after,
-.release-cover::after,
 .steam-row .bb_img_ctn::after {
   @include trim-marks;
 }
 
-// A line leaves from the lower corner of these two, so they have the upper mark
-// alone.
-.release-cover::after,
+// A line leaves from its lower corner, so it has the upper mark alone.
 .steam-row .bb_img_ctn::after {
   background-size: 9px 1px, 1px 9px, 0 0, 0 0;
 }
 
-.release-cover,
 .steam-row .bb_img_ctn {
   position: relative;
   display: block;
@@ -224,19 +222,40 @@
 // Text
 // ---------------------------------------------------------------------------
 
-// A quote's line starts at a terminal.
-.markdown-body blockquote {
+// A quote is a traced frame with a lit bar down its left side. The bar ends in
+// two loose blocks, above the traces in the frame's cut corner.
+// Quotes inside a quote have neither.
+.markdown-body blockquote:not(blockquote blockquote) {
+  $cut: 18px; // the frame's own cut, see frame-image in _variables.scss
+
   position: relative;
+  // Light falls off from the bar. Cut to the frame's shape, a pixel outside its
+  // slants so they keep their full width.
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 60%);
+  clip-path: polygon(0 0, calc(100% - #{$cut - 1px}) 0, 100% #{$cut - 1px}, 100% 100%, #{$cut - 1px} 100%, 0 calc(100% - #{$cut - 1px}));
 
   &::before {
+    @include angular-frame($tall: 32); // a one-line quote is just over twice this
+    opacity: 0.75;
+  }
+
+  &::after {
     content: "";
     position: absolute;
-    top: -7px;
-    left: -4px;
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--lit);
-    border-radius: 50%;
+    top: 0;
+    bottom: 34px;
+    left: 0;
+    width: 6px;
+    // From the bottom: two blocks, then the bar.
+    background:
+      linear-gradient(#fff 0 0) left bottom / 100% 3px no-repeat,
+      linear-gradient(#fff 0 0) left bottom 6px / 100% 5px no-repeat,
+      linear-gradient(#fff 0 0) left top / 100% calc(100% - 14px) no-repeat;
+  }
+
+  // A heading in here can't reach the line down the page.
+  h2::before {
+    display: none;
   }
 }
 

@@ -3,6 +3,7 @@ layout: release
 name: "Cryofracture EP"
 released: 2023-12-28
 image: /docs/assets/images/albums/Cryofracture.jpg
+soundcloud: playlists/1746827709
 youtube: DUsHWT1fbck
 links:
   - { label: "Spotify", url: "https://open.spotify.com/album/4DdvVp7L2ZbhM7il2Z8ONP" }
@@ -12,4 +13,3 @@ links:
 tags: [Releases]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

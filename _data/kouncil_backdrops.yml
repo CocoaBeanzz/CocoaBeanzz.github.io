@@ -1,5 +1,5 @@
 # How many background cuts each section of the Kouncil product page has
-# (bg_<section>_<n>_w / _t.mp4). Written by Kouncil_Marketing/tools/web_loops.py.
+# (bg_<section>_<n>_w / _t.mp4).
 hero: 4
 cast: 3
 overview: 4

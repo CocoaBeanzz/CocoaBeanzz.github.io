@@ -58,29 +58,78 @@ $rounded-borders: 0px;
   background-size: calc(#{$cut} + 5px) calc(#{$cut} + 5px);
 }
 
-// Four corner brackets just outside a picture. They mean "selected": the tile
-// that is pointed at, the project showing in the showcase. Goes on a positioned element without overflow: hidden.
-@mixin corner-brackets($gap: 0.6rem, $length: 1.5rem) {
+// A white line drawing as a background image. `$body` is what goes inside the
+// <svg>, in px. Color comes from opacity, on the shape or the whole element.
+@function line-art($width, $height, $body) {
+  @return url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='#{$width}' height='#{$height}' fill='none' stroke='white'>#{$body}</svg>");
+}
+
+// One corner for corner-brackets, as an SVG. The cut one has a second trace that
+// leaves the outline at 45 degrees and runs on inside it. `$turn` rotates it.
+@function bracket-corner($wide, $tall, $cut, $inset, $turn: 0) {
+  $lines: "M.5 #{$tall}V.5H#{$wide}M#{$wide * 0.3} #{$inset + 0.5}H#{$wide * 0.7}";
+  @if $cut > 0 {
+    $bend: $cut + $inset * 0.414; // keeps the slants as far apart as the straights
+    $lines: "M0 .5H#{$wide - $cut}L#{$wide - 0.5} #{$cut}V#{$tall}M#{$wide * 0.15} .5l#{$inset} #{$inset}H#{$wide - $bend}L#{$wide - $inset - 0.5} #{$bend}V#{$tall * 0.85}";
+  }
+  @return line-art($wide, $tall, "<path transform='rotate(#{$turn} #{$wide * 0.5} #{$tall * 0.5})' d='#{$lines}'/>");
+}
+
+// Four corners just outside a picture, two of them cut and traced like
+// angular-frame, with nothing between them. They mean "selected": the tile that
+// is pointed at, the project showing in the showcase. Goes on a positioned
+// element without overflow: hidden, and uses its ::before. Numbers are px. The
+// picture's own corner stays clear while `$cut` + 1.4 * `$inset` is under twice
+// the `$gap`.
+@mixin corner-brackets($gap: 13, $wide: 72, $tall: 44, $cut: 18, $inset: 4) {
   &::before {
     content: "";
     position: absolute;
-    top: -$gap;
-    right: -$gap;
-    bottom: -$gap;
-    left: -$gap;
-    // Each corner is a horizontal and a vertical stroke.
+    top: $gap * -1px;
+    right: $gap * -1px;
+    bottom: $gap * -1px;
+    left: $gap * -1px;
     background:
-      linear-gradient(var(--bracket) 0 0) left top / $length 1px,
-      linear-gradient(var(--bracket) 0 0) left top / 1px $length,
-      linear-gradient(var(--bracket) 0 0) right top / $length 1px,
-      linear-gradient(var(--bracket) 0 0) right top / 1px $length,
-      linear-gradient(var(--bracket) 0 0) left bottom / $length 1px,
-      linear-gradient(var(--bracket) 0 0) left bottom / 1px $length,
-      linear-gradient(var(--bracket) 0 0) right bottom / $length 1px,
-      linear-gradient(var(--bracket) 0 0) right bottom / 1px $length;
-    background-repeat: no-repeat;
+      bracket-corner($wide, $tall, 0, $inset) left top no-repeat,
+      bracket-corner($wide, $tall, $cut, $inset) right top no-repeat,
+      bracket-corner($wide, $tall, $cut, $inset, 180) left bottom no-repeat,
+      bracket-corner($wide, $tall, 0, $inset, 180) right bottom no-repeat;
+    opacity: 0.75;
     pointer-events: none;
   }
+}
+
+// The outline of an angular frame as an SVG, for angular-frame below. White, so
+// it takes any color through opacity. All in px at scale 1. `$wide` and `$tall`
+// are the size of the corner pieces, which hold all the detail.
+@function frame-image($wide, $tall) {
+  $w: $wide * 2 + 10;
+  $h: $tall * 2 + 10;
+  // Two traces inside the cut corner: one leaves the outline at 45 degrees, runs
+  // along it and joins it again, the other is shorter and stops in the open.
+  $traces: "M#{$w - $wide + 6} .5l4 4H#{$w - 19.7}L#{$w - 4.5} 19.7V#{$tall - 4.3}l4 4M#{$w - 48} 8H#{$w - 21.1}l6 6";
+  $slant: "M#{$w - 18} .5L#{$w - 0.5} 18";
+  $corner: "<path d='#{$traces}'/><path stroke-width='2' d='#{$slant}'/>";
+  @return line-art($w, $h, "<path d='M.5 .5H#{$w - 18}L#{$w - 0.5} 18V#{$h - 0.5}H18L.5 #{$h - 18}ZM14 4.5H40M44 4.5H48'/>#{$corner}<g transform='rotate(180 #{$w * 0.5} #{$h * 0.5})'>#{$corner}</g>");
+}
+
+// An outline with its top right and bottom left corners cut and circuit traces
+// running along parts of it, for a ::before or ::after on a positioned box. Set
+// `opacity` for its strength. The box inside stays whole and see-through,
+// unlike with cut-corner. `$gap` is how far outside the box it runs, or inside
+// when negative. `$tall` is how far the traces go down the sides: twice that
+// has to fit in the box, or the browser shrinks the whole corner.
+@mixin angular-frame($gap: 0px, $tall: 64, $scale: 1) {
+  content: "";
+  position: absolute;
+  top: -$gap;
+  right: -$gap;
+  bottom: -$gap;
+  left: -$gap;
+  // Corners keep their size and only the plain lines between them stretch.
+  border: 1px solid transparent;
+  border-image: frame-image(96, $tall) $tall 96 / #{$tall * $scale * 1px} #{96px * $scale} stretch;
+  pointer-events: none;
 }
 
 // A branch off a line: down at 45 degrees, then across. For a box 14px high.
