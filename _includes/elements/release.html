@@ -32,10 +32,12 @@ HTML would be read as a code block.
 {%- if release -%}
 <div class="release-body">
 {%- assign stage_tag = include.heading | default: "p" %}
-{% include elements/release-stage.html release=release heading=stage_tag %}
-{%- comment -%} strip_html also drops HTML comments, so a release holding only its placeholder comment counts as having no lyrics {%- endcomment -%}
+{%- comment -%} strip_html also drops HTML comments, so a release holding only a comment counts as having no text {%- endcomment -%}
 {%- assign release_lyrics_text = release_lyrics | strip_html | strip -%}
-{%- if release_lyrics_text != "" -%}
+{%- assign release_has_text = false -%}
+{%- if release_lyrics_text != "" -%}{%- assign release_has_text = true -%}{%- endif %}
+{% include elements/release-stage.html release=release heading=stage_tag has_text=release_has_text %}
+{%- if release_has_text -%}
 {%- comment -%}
 The body is lyrics unless the release says `body: notes` in its front
 matter, in which case it is a description: no heading, and set as ordinary

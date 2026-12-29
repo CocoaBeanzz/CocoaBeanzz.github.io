@@ -3,7 +3,7 @@
     python scripts/make_depth.py docs/assets/images/projects/x/1.jpg [more ...]
 
 The map goes to docs/assets/images/depth/, at the same path with .png added.
-Commit it. From then on the photo drifts slowly wherever it is a
+Commit it. From then on the photo pans slowly wherever it is a
 landing hero or a project's banner. Delete the map to make it still again.
 
 For photos and 3D scenes. Not for plugin windows or other flat pictures, which

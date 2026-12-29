@@ -44,7 +44,7 @@ K Presto is a musical project melding contemporary electronic music with metal a
 <div class="link-buttons" markdown="1">
 [Spotify](https://open.spotify.com/artist/6YVhlNw952WlFsXddTPgOY)
 [Apple Music](https://music.apple.com/us/artist/k-presto/1073441282)
-[YouTube Music](https://music.youtube.com/channel/UC3LezgQLQx0Y832j3)
+[YouTube Music](https://music.youtube.com/channel/UCUen6Z997mMG6Q5OqhFu2eg)
 [SoundCloud](https://soundcloud.com/kpresto/the-tower-k10-anniversary-remix)
 [Amazon Music](https://www.amazon.com/music/player/artists/B01A52DFU4/k-presto)
 [Instagram](http://instagram.com/officialkpresto/)

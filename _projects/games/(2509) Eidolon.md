@@ -40,7 +40,7 @@ Hyperlinks connect to LinkedIn or personal websites.
 <div class="row">
 <div class="col" markdown="1">
 [Skyler Boelts](https://skylerboelts.com/) - Multiplayer Gameplay Programmer, Producer<br>
-[Salem Richie](https://salem.richie.website/) - Creative Director, AI Programmer<br>
+Salem Richie - Creative Director, AI Programmer<br>
 [Kaleb Brown](https://www.linkedin.com/in/kalebbrown42/) - UI Programmer<br>
 [Corbyn LaMar](https://corbyn-lamar.com/) - Technical Level Designer<br>
 [Nico Toé](https://www.linkedin.com/in/nico-toe/) - UX Programmer<br>

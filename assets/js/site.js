@@ -1,6 +1,7 @@
 // Behavior for the content components used in project pages and posts:
 //   - image galleries (_includes/elements/carousel.html) and their lightbox
 //   - click-to-load YouTube videos (_includes/elements/video.html)
+//   - clips that play by themselves in articles (_plugins/article.rb)
 //   - slideshows: the About portrait (_includes/about/portrait.html) and the
 //     department landing hero (_includes/landing/hero.html)
 // Loaded at the end of <body> by _includes/scripts.html. No dependencies.
@@ -182,6 +183,9 @@
   // A hero also gets a bar with one segment per photo. The segment of the
   // photo on show fills up over its time, and pressing one goes to its photo.
   // With reduced motion nothing changes by itself, but the segments still work.
+  //
+  // A photo that is a link (landing/hero.html) stays while it is pointed at or
+  // has the keyboard's focus, so it can't change under a click.
   function initSlideshow(frame) {
     var photos = Array.prototype.slice.call(frame.querySelectorAll("img"));
     if (photos.length < 2) return;
@@ -189,9 +193,27 @@
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var interval = parseInt(frame.getAttribute("data-slideshow-interval"), 10) || SLIDESHOW_INTERVAL_MS;
     var hero = frame.closest(".hero");
+    var links = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero-link")) : [];
     var segments = [];
     var current = 0;
     var timer = null;
+    var turnStarted = 0;
+    var timeLeft = 0; // of the photo on show, in milliseconds
+    var held = false;
+
+    function run() {
+      turnStarted = Date.now();
+      timer = window.setTimeout(function () { show((current + 1) % photos.length); }, timeLeft);
+    }
+
+    function hold(on) {
+      if (still || on === held) return;
+      held = on;
+      hero.classList.toggle("is-held", on); // stops the segment too
+      window.clearTimeout(timer);
+      if (on) timeLeft = Math.max(0, timeLeft - (Date.now() - turnStarted));
+      else run();
+    }
 
     function show(next) {
       // Later images are lazy-loaded. Asking for the one after now means it is
@@ -204,10 +226,14 @@
         if (index === next) segment.setAttribute("aria-current", "true");
         else segment.removeAttribute("aria-current");
       });
+      links.forEach(function (link) {
+        link.classList.toggle("is-showing", Number(link.dataset.slide) === next);
+      });
       current = next;
       if (still) return;
       window.clearTimeout(timer);
-      timer = window.setTimeout(function () { show((current + 1) % photos.length); }, interval);
+      timeLeft = interval;
+      if (!held) run();
     }
 
     if (hero) {
@@ -223,10 +249,43 @@
         return segment;
       });
       hero.appendChild(bar);
+      links.forEach(function (link) {
+        link.addEventListener("pointerenter", function (event) { if (event.pointerType === "mouse") hold(true); });
+        link.addEventListener("pointerleave", function () { hold(false); });
+        link.addEventListener("focus", function () { if (link.matches(":focus-visible")) hold(true); });
+        link.addEventListener("blur", function () { hold(false); });
+      });
     }
     show(0);
   }
 
+  // Moving pictures in articles. One plays while it is in view, so a page of
+  // them doesn't download or decode them all at once. A click pauses it until
+  // the next click. Visitors who asked their system for less motion keep the
+  // still and the browser's controls it comes with.
+  function initLoop(clip) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var pausedByHand = false;
+    clip.controls = false;
+    // play() is refused in some power saving modes. Controls are the way out.
+    function play() {
+      clip.play().catch(function (problem) {
+        if (problem.name === "NotAllowedError") clip.controls = true;
+      });
+    }
+    clip.addEventListener("click", function () {
+      if (clip.controls) return;
+      pausedByHand = !clip.paused;
+      if (pausedByHand) clip.pause();
+      else play();
+    });
+    new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) clip.pause();
+      else if (!pausedByHand) play();
+    }, { rootMargin: "200px" }).observe(clip);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".article-loop"), initLoop);
   Array.prototype.forEach.call(document.querySelectorAll("[data-video-play]"), initVideoPlay);
   Array.prototype.forEach.call(document.querySelectorAll("[data-slideshow]"), initSlideshow);
   Array.prototype.forEach.call(document.querySelectorAll("[data-gallery]"), initGallery);

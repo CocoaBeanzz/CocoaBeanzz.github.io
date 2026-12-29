@@ -10,7 +10,7 @@ tags: [Releases]
 body: notes   # the text below is a description, not lyrics
 ---
 
-From the soundtrack to Creature Kitchen, coming soon to Steam!
+From the soundtrack to Creature Kitchen, out now on Steam!
 <https://store.steampowered.com/app/3097300/Creature_Kitchen/>
 
 ~

@@ -24,7 +24,8 @@
 # Last, it tidies each department's `hero` in _data/sections.yml, which may
 # be one image path or a list (see the notes at the top of that file). After
 # this runs every department has:
-#     heroes         list of { "image" => path, "position" => crop setting }
+#     heroes         list of { "image" => path, "position" => crop setting }.
+#                    One with a `link` also has "url", "title" and "caption"
 #     hero           the first image's path          (hub panel)
 #     hero_position  the first image's crop setting  (hub panel)
 module Jekyll
@@ -55,7 +56,11 @@ module Jekyll
         doc.data["made"] = made_label(doc.data["order"])
       end
 
-      (site.data["sections"] || []).each { |section| normalize_heroes(section) }
+      pages = (site.collections["projects"].docs + site.posts.docs).to_h { |doc| [page_address(doc.url), doc] }
+      (site.data["sections"] || []).each do |section|
+        normalize_heroes(section)
+        section["heroes"].each { |hero| add_source(hero, pages, section["id"]) }
+      end
     end
 
     private
@@ -69,7 +74,7 @@ module Jekyll
 
       section["heroes"] = entries.compact.map do |entry|
         if entry.is_a?(Hash)
-          { "image" => entry["image"], "position" => entry["position"] || default_position }
+          entry.merge("position" => entry["position"] || default_position)
         else
           { "image" => entry, "position" => default_position }
         end
@@ -78,6 +83,27 @@ module Jekyll
       first = section["heroes"].first
       section["hero"] = first && first["image"]
       section["hero_position"] = first && first["position"]
+    end
+
+    # What the banner's popup says about the page its image comes from. A link
+    # to a page that isn't there, such as an unpublished draft, leaves the image
+    # without one instead of sending visitors to an error page.
+    def add_source(hero, pages, section_id)
+      return unless hero["link"]
+
+      page = pages[page_address(hero["link"])]
+      unless page
+        Jekyll.logger.warn "Sections:", "the #{section_id} hero links to #{hero['link']}, which is not a published post or project"
+        return
+      end
+
+      hero["url"] = page.url
+      hero["title"] = page.data["name"] || page.data["title"]
+      hero["caption"] ||= page.data["description"]
+    end
+
+    def page_address(url)
+      url.delete_suffix("/").delete_suffix(".html")
     end
 
     # The date in a sort key as people read it: "2401 ..." is "Jan 2024", and

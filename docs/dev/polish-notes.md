@@ -46,6 +46,10 @@ What a landing shows follows from what the department has (`_includes/projects/f
 
 Build the site once, then run `python scripts/make_thumbs.py` and commit `docs/assets/images/thumbs/`. Until then the page uses the full-size image.
 
+## A landing's banners
+
+Under `hero` in `_data/sections.yml`, first one first. Each has an `image`, and can have a `position` (which part stays in view), a `link` and a `caption`. The popup's title is the linked page's, and so is its text when there is no `caption`. The first image is also the department's panel on the hub.
+
 ## Parallax on a banner
 
 `python scripts/make_depth.py <photo>` makes its depth map in `docs/assets/images/depth/`. Commit the map and the photo moves wherever it is a hero. Delete the map and it pans flat on a landing (`hero-pan` in `_sass/_landing.scss`) and is still on a project page. How far it moves is `STRENGTH` in `assets/js/banner-depth.js`. Without WebGL, or with reduced motion on, visitors see the plain photo.

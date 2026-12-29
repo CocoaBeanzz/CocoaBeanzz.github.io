@@ -46,10 +46,11 @@ Leave an empty line above and below.
 | a YouTube link | the video |
 | a SoundCloud track or set link, or its embed code | the player |
 | a Steam store link | the Steam widget |
-| `/docs/assets/.../clip.mp4` | the video file |
+| `/docs/assets/.../clip.mp4` | the video file, with controls |
 | `/docs/assets/.../paper.pdf`, `.cpp`, `.py`, ... | the document, or the code with a function index |
 | `![what it shows](/docs/assets/.../a.png)` | a picture |
 | `![what it shows](/docs/assets/.../a.png "Caption")` | a picture with a caption |
+| `![what it shows](/docs/assets/.../clip.mp4 "Caption")` | a silent clip that plays by itself while in view and repeats, like a GIF but sharper and smaller. A click pauses it |
 | two or more of those on consecutive lines | the pictures side by side |
 | a game's description from its Steam page, as HTML inside `<div class="row"><div class="col">` ... `</div></div>` | a row per heading, each clip beside its text |
 

@@ -10,4 +10,4 @@ tags: [Releases]
 body: notes   # the text below is a description, not lyrics
 ---
 
-The original soundtrack for the game Inline: Out of Time, coming soon to Steam.
+The original soundtrack for the game Inline: Out of Time, [free on Steam](https://store.steampowered.com/app/2865360/Inline_Out_Of_Time/).

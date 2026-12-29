@@ -22,6 +22,9 @@
   var NAMES_TRIES = 40;
   var BAR_PX = 2;
   var BAR_GAP_PX = 1;
+  // Lines of a track's description that hold a link. They list the stores,
+  // which releases have buttons for.
+  var LINK_LINE = /https?:\/\/|www\./i;
   var VOLUME_KEY = "player-volume"; // in localStorage, 0 to 100
 
   var apiLoading = null;   // one download, however many players a page has
@@ -65,11 +68,29 @@
     return hours ? hours + ":" + String(minutes).padStart(2, "0") + ":" + tail : minutes + ":" + tail;
   }
 
+  // "2023-12-22T00:00:00Z" -> "Dec 2023"
+  function month(date) {
+    return new Date(date).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  // A track's description without its store links, and without a line that only
+  // leads up to them ("Available on:"). Empty when nothing is left.
+  function notesOf(track) {
+    var lines = (track.description || "").split(/\r?\n/).map(function (line) { return line.trim(); });
+    var kept = lines.filter(function (line, index) {
+      var next = lines.slice(index + 1).find(Boolean) || "";
+      return !LINK_LINE.test(line) && !(line.endsWith(":") && LINK_LINE.test(next));
+    });
+    var notes = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    return notes.toLowerCase() === track.title.toLowerCase() ? "" : notes;
+  }
+
   function initPlayer(root, playAtOnce) {
     var source = root.querySelector(".player-source");
     var cover = root.querySelector(".player-art img");
     var hasOwnCover = cover.hasAttribute("src");
     var title = root.querySelector("[data-title]");
+    var details = root.querySelector("[data-details]");
     var place = root.querySelector("[data-place]");
     var trackLink = root.querySelector("[data-soundcloud]");
     var playButton = root.querySelector("[data-play]");
@@ -79,6 +100,9 @@
     var seek = root.querySelector("[data-seek]");
     var elapsed = root.querySelector("[data-elapsed]");
     var length = root.querySelector("[data-length]");
+    var about = root.querySelector("[data-about]"); // not where the page has the text
+    var notes = root.querySelector("[data-notes]");
+    var more = root.querySelector("[data-more]");
     var list = root.querySelector(".player-list");
     // Only the large form's cover has the frame and moves (player-art.js).
     var art = root.querySelector(".art-frame") ? window.initPlayerArt(root.querySelector(".player-art")) : null;
@@ -155,6 +179,40 @@
       });
     }
 
+    // Who, what kind and when. A release has its name and date over the player.
+    function showDetails(track) {
+      var facts = [track.genre];
+      if (!root.classList.contains("is-stage")) {
+        facts.unshift(track.user.username);
+        facts.push(month(track.release_date || track.display_date));
+      }
+      details.replaceChildren.apply(details, facts.filter(Boolean).map(function (fact) {
+        var span = document.createElement("span");
+        span.textContent = fact;
+        return span;
+      }));
+    }
+
+    function openNotes(open) {
+      about.classList.toggle("is-open", open);
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "Less" : "More";
+      notes.scrollTop = 0;
+      fitNotes();
+    }
+
+    // The button is only there when the closed text is cut off.
+    function fitNotes() {
+      if (about) more.hidden = !about.classList.contains("is-open") && notes.scrollHeight <= notes.clientHeight + 1;
+    }
+
+    function showNotes(track) {
+      if (!about) return;
+      notes.textContent = notesOf(track);
+      about.hidden = !notes.textContent;
+      openNotes(false);
+    }
+
     function showTrack(index) {
       var track = tracks[index];
       current = index;
@@ -164,6 +222,8 @@
       }
       title.textContent = title.title = track.title;
       trackLink.href = track.permalink_url;
+      showDetails(track);
+      showNotes(track);
       place.textContent = tracks.length > 1 ? (index + 1) + " / " + tracks.length : "";
       length.textContent = clock(track.duration);
       steps.forEach(function (button) { button.disabled = !tracks[index + Number(button.dataset.step)]; });
@@ -199,7 +259,9 @@
 
     // ----- Playing -----
 
-    function pause() { widget.pause(); }
+    // A cover flow replaces its player when another release is played, and
+    // SoundCloud's script throws when asked to pause a frame that is gone.
+    function pause() { if (root.isConnected) widget.pause(); }
 
     function play() {
       if (!tracks.length) {
@@ -311,7 +373,13 @@
         event.preventDefault();
         next.focus();
       });
-      new ResizeObserver(drawWave).observe(canvas);
+      if (more) {
+        more.addEventListener("click", function () { openNotes(!about.classList.contains("is-open")); });
+      }
+      new ResizeObserver(function () {
+        drawWave();
+        fitNotes();
+      }).observe(canvas);
     }
 
     function showTracks(sounds) {

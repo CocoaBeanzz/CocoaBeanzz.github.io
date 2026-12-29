@@ -13,7 +13,14 @@
 #         one to the next every few seconds, and the hub panel uses the first.
 #         A list entry can also say which part of that image to keep in view
 #         when it is cropped to a wide banner:
-#             - { image: /docs/..., position: "center 20%" }
+#             - image: /docs/...
+#               position: "center 20%"
+#               link: /dev/blog/Some-Article
+#               caption: "One short sentence."
+#         `link` is the article or project the image comes from. Clicking the
+#         banner goes there, and pointing at it shows that page's title with
+#         `caption` under it. Without a caption the page's own description is
+#         used. Put the best image first, since few visitors wait for the rest.
 # hero_position
 #         Optional. The same crop setting for a single `hero`, or the default
 #         for list entries that do not set their own. A CSS object-position
@@ -51,61 +58,132 @@
   title: K Presto
   name: K Presto
   parent: music
-  hero:   
-    - { image: /docs/assets/images/projects/k-presto/BLiND/Cleveland/BLiND_Cleveland_1.jpg, position: "center 22%" }
-    - /docs/assets/images/projects/k-presto/BLiND/Chicago/BLiND_Chicago_3.jpg
-    - /docs/assets/images/projects/k-presto/BLiND/Chicago/BLiND_Chicago_1.jpg
-    - /docs/assets/images/projects/k-presto/BLiND/Cleveland/BLiND_Cleveland_3.jpg
-    - /docs/assets/images/projects/k-presto/BLiND/Chicago/BLiND_Chicago_6.jpg
+  hero:
+    # Live photos and release art by turns. The first one is also the hub panel's.
+    - image: /docs/assets/images/projects/k-presto/BLiND/Cleveland/BLiND_Cleveland_1.jpg
+      position: "center 22%"
+      link: /kpresto/blog/K-Presto-BLiND-Cleveland
+      caption: "Live on the BLiND US tour with DAMAG3, August 2025."
+    - image: /docs/assets/images/albums/SplitSights.jpg
+      link: /kpresto/projects/2502-split-sights-k-presto-remix
+      caption: "Remix, 2025."
+    - image: /docs/assets/images/projects/k-presto/BLiND/Chicago/BLiND_Chicago_3.jpg
+      link: /kpresto/blog/K-Presto-BLiND-Chicago
+      caption: "Live on the BLiND US tour with DAMAG3, August 2025."
+    - image: /docs/assets/images/albums/FROGBONES.png
+      position: "center 32%"
+      link: /kpresto/projects/2510-frogbones
+      caption: "Single, 2025."
+    - image: /docs/assets/images/projects/k-presto/BLiND/Chicago/BLiND_Chicago_1.jpg
+      link: /kpresto/blog/K-Presto-BLiND-Chicago
+      caption: "Live on the BLiND US tour with DAMAG3, August 2025."
+    - image: /docs/assets/images/albums/IWannaBeAFrog.png
+      position: "center 38%"
+      link: /kpresto/projects/2301-i-wanna-be-a-frog
+      caption: "Single, 2023."
+    - image: /docs/assets/images/projects/k-presto/BLiND/Cleveland/BLiND_Cleveland_3.jpg
+      link: /kpresto/blog/K-Presto-BLiND-Cleveland
+      caption: "Live on the BLiND US tour with DAMAG3, August 2025."
+    - image: /docs/assets/images/albums/CantStop.jpg
+      link: /kpresto/projects/2212-cant-stop
+      caption: "Single, 2022."
+    - image: /docs/assets/images/projects/k-presto/BLiND/Chicago/BLiND_Chicago_6.jpg
+      link: /kpresto/blog/K-Presto-BLiND-Chicago
+      caption: "Live on the BLiND US tour with DAMAG3, August 2025."
   accent: "#7c4f9b"
 
 - id: cocoabeanz
   title: CocoaBeanz
   name: CocoaBeanz
   parent: music
-  hero:   
+  hero:
     # Covers, newest first. The round portrait is right under them.
-    - /docs/assets/images/projects/cocoabeanz/covers/vengeance.jpg
-    - /docs/assets/images/projects/cocoabeanz/covers/tyler-falcon.jpg
-    - /docs/assets/images/projects/cocoabeanz/covers/boundaries.jpg
-    - /docs/assets/images/projects/cocoabeanz/covers/a-walk-through-the-cosmos.jpg
-    - /docs/assets/images/projects/cocoabeanz/covers/tendrils-of-greed.jpg
+    - image: /docs/assets/images/projects/cocoabeanz/covers/vengeance.jpg
+      link: /cocoabeanz/releases/2311-vengeance
+    - image: /docs/assets/images/projects/cocoabeanz/covers/tyler-falcon.jpg
+      link: /cocoabeanz/releases/2208-tyler-falcon-side-a
+    - image: /docs/assets/images/projects/cocoabeanz/covers/boundaries.jpg
+      link: /cocoabeanz/releases/2111-boundaries
+    - image: /docs/assets/images/projects/cocoabeanz/covers/a-walk-through-the-cosmos.jpg
+      link: /cocoabeanz/releases/2002-a-walk-through-the-cosmos
+    - image: /docs/assets/images/projects/cocoabeanz/covers/tendrils-of-greed.jpg
+      link: /cocoabeanz/releases/1912-tendrils-of-greed
   accent: "#7c4f9b"
 
 - id: tools
   landing: shop
   title: Tools
   name: KAUD.io
-  hero: 
-    - /docs/assets/images/projects/kouncil/product/beauty/03_compare_raw.png
-    - /docs/assets/images/projects/kouncil/product/beauty/01_spectrum_raw.png
-    - /docs/assets/images/projects/kouncil/product/beauty/02_codec_raw.png
-    - /docs/assets/images/projects/kouncil/product/beauty/02_t3v_resonance_dive_photo.png
-    - /docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png
-    - /docs/assets/images/projects/kouncil/product/beauty/04_t3v_spike_crane_photo.png
-    - /docs/assets/images/projects/kouncil/product/beauty/05_t3v_album_turn_photo.png
+  hero:
+    - image: /docs/assets/images/projects/kouncil/product/beauty/02_codec_raw.png
+      link: /tools/blog/Kouncil-Codec-By-Platform
+      caption: "The codec each streaming platform turns your master into."
+    - image: /docs/assets/images/projects/kouncil/product/beauty/02_t3v_resonance_dive_photo.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
+    - image: /docs/assets/images/projects/ableton-optimizer/posts/set-lag/cover.png
+      link: /tools/blog/Reverse-Engineering-Ableton-Live-Project-Files
+      caption: "An Ableton Live set as the XML it is saved in, colored by track."
+    - image: /docs/assets/images/projects/kouncil/product/beauty/01_spectrum_raw.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
+    - image: /docs/assets/images/projects/kouncil/product/beauty/05_t3v_album_turn_photo.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
+    - image: /docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png
+      link: /tools/projects/2602-nokia-2110-ableton-rack
+    - image: /docs/assets/images/projects/kouncil/product/beauty/04_t3v_spike_crane_photo.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
+    - image: /docs/assets/images/projects/kouncil/product/beauty/03_compare_raw.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
   accent: "#7c4f9b"
   hide_role_and_tools: true
 
 - id: games
   title: Games
   name: KAUD.io
-  hero:   
-    - /docs/assets/images/projects/were-tethered-together/wtt-8.png
-    - /docs/assets/images/projects/inline-out-of-time/edits/inline-5-edit.png
-    - /docs/assets/images/projects/creature-kitchen/screenshots/1.jpg
-    - /docs/assets/images/projects/gravity-goblins/screenshots/1.jpg
-    - /docs/assets/images/projects/infestation/edited/InfeStation_gp_10_edit.png
-    - /docs/assets/images/projects/eidolon/screenshots/eidolon-screenshot-3.jpg
+  hero:
+    - image: /docs/assets/images/projects/were-tethered-together/wtt-8.png
+      link: /games/projects/2310-we-re-tethered-together
+    - image: /docs/assets/images/projects/infestation/edited/InfeStation_gp_10_edit.png
+      link: /games/projects/2312-infestation
+    - image: /docs/assets/images/projects/eidolon/screenshots/eidolon-screenshot-3.jpg
+      link: /games/projects/2509-eidolon
+    - image: /docs/assets/images/projects/gravity-goblins/screenshots/1-crop.jpg
+      link: /games/projects/2701-gravity-goblins
+    - image: /docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/InfeStation_e_11_edit.png
+      link: /games/blog/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music
+    - image: /docs/assets/images/projects/creature-kitchen/screenshots/1.jpg
+      link: /games/projects/2602-creature-kitchen
+    - image: /docs/assets/images/projects/inline-out-of-time/edits/inline-5-edit.png
+      link: /games/projects/2306-inline-out-of-time
   accent: "#7c4f9b"
 
 - id: dev
   title: Development
   name: K Preston
-  hero:   
-    - /docs/assets/images/projects/moorer-reverb/moorer-1.png
-    - /docs/assets/images/projects/kouncil/product/beauty/05_t3v_album_turn_photo.png
-    - /docs/assets/images/projects/toi/toi-1.png
-    - /docs/assets/images/projects/wally/wally-on-5.jpg
-    - /docs/assets/images/projects/kouncil/product/beauty/03_compare_raw.png
+  hero:
+    - image: /docs/assets/images/projects/magnetosphere/final-frame.jpg
+      link: /dev/blog/Blender-Magnetosphere
+    - image: /docs/assets/images/projects/ableton-optimizer/posts/set-lag/cover.png
+      link: /tools/blog/Reverse-Engineering-Ableton-Live-Project-Files
+      caption: "An Ableton Live set as the XML it is saved in, colored by track."
+    - image: /docs/assets/images/projects/SNURRR/snurrr-sampler-page.png
+      position: "center 30%"
+      link: /dev/projects/2611-snurrr
+      caption: "A snare and texture instrument built on spectral phase randomization."
+    - image: /docs/assets/images/projects/wally/wally-on-5.jpg
+      link: /dev/projects/2008-wally
+    - image: /docs/assets/images/projects/kouncil/product/beauty/05_t3v_album_turn_photo.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
+    - image: /docs/assets/images/projects/moorer-reverb/moorer-1.png
+      link: /dev/projects/2401-moorer-reverb
+    - image: /docs/assets/images/projects/toi/toi-1.png
+      link: /dev/projects/2504-toi
+    - image: /docs/assets/images/projects/kouncil/product/beauty/03_compare_raw.png
+      link: /tools/projects/2610-kouncil
+      caption: "A mastering analyzer that tells you if your master is ready, and explains why."
   accent: "#7c4f9b"

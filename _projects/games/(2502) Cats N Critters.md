@@ -38,7 +38,7 @@ Hyperlinks connect to LinkedIn or personal websites.
 [Skyler Boelts](https://skylerboelts.com/) - Producer, Gameplay Programmer<br>
 [Ashlyn White](https://www.linkedin.com/in/ashlyn-v-white/) - Co-Producer, Gameplay Programmer<br>
 [Zev Seitz](https://www.linkedin.com/in/zev-seitz/) - Creative Director, Systems Designer<br>
-[Salem Richie](https://salem.richie.website/) - Technical Director, AI Programmer<br>
+Salem Richie - Technical Director, AI Programmer<br>
 [Corbyn LaMar](https://corbyn-lamar.com/) - Art Director, Technical Artist<br>
 [K Preston](/) - Audio Lead<br>
 [Iman Waheed](https://www.linkedin.com/in/iman-waheed-420697186/) - Quality Assurance Lead, UI/UX Designer<br>

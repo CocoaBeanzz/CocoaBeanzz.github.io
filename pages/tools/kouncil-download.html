@@ -2,17 +2,38 @@
 layout: product
 title: Download Kouncil Lite
 permalink: /kouncil/download/
-# The release both download buttons point at. Used in the text and the links.
-version: "1.0.0"
+# Every release, newest first. The first one gets the big download buttons, the
+# rest go under "Older versions". For a new release, add it at the top.
+#   changes  a few short lines, only what somebody would update for
+#   more     where the full details are, and more_text, the words of that link
+releases:
+  - version: "1.0.1"
+    changes:
+      - About 200 more records in the genre profiles
+      - Songs in a batch appear as soon as they're ready
+      - The score catches masters with too much treble
+      - A command line tool, kouncil-cli
+    more: /tools/blog/Kouncil-1-0-1
+    more_text: See everything in 1.0.1
+  - version: "1.0.0"
+    changes:
+      - The first release
+    more: /tools/projects/2610-kouncil
+    more_text: See what Kouncil does
 # Same Gumroad link as buy_url on the product page.
 buy_url: "https://kaudio.gumroad.com/l/kouncil"
+# The mailing list (tools/list_worker in the Kouncil repo). The signup form
+# only shows when this is set, so set it once the list is live.
+# list_url: "https://list.kaud.io"
 ---
 {%- comment -%}
 The endpoint of every "Download Lite" button on the Kouncil product page.
 Reuses the product page's .kp styles (_sass/_product.scss) so it reads as
-the same product. The table and the note are the only page-specific styles.
+the same product. The table, the release notes and the signup form are the only page-specific styles.
 {%- endcomment -%}
 {%- assign img = '/docs/assets/images/projects/kouncil/product/' | relative_url -%}
+{%- assign latest = page.releases | first -%}
+{%- assign files = 'https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v' -%}
 <style>
   .kd { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
   .kd table { width: 100%; border-collapse: collapse; margin: 2.5rem 0; }
@@ -22,23 +43,110 @@ the same product. The table and the note are the only page-specific styles.
   .kd td:last-child { text-align: right; }
   .kd small { display: block; color: var(--kp-muted); }
   .kd .kd-soon { color: var(--kp-muted); }
+  .kd-new { margin: 0 0 2rem; }
+  .kd-new h2 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+  .kd ul { list-style: none; margin: 0; padding: 0; }
+  .kd-new li { padding: 0.15rem 0; }
+  .kd-new > a { display: inline-block; margin-top: 0.75rem; color: var(--kp-gold); font-weight: 700; }
+  .kd-older { margin: 0 0 2.5rem; color: var(--kp-muted); font-size: 0.9rem; }
+  .kd-older summary { width: fit-content; cursor: pointer; }
+  .kd-older div { margin-top: 1rem; }
+  .kd-older p { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.35rem 0 0; }
+  .kd-list { margin: 0 0 2.5rem; }
+  .kd-list label { display: block; font-weight: 700; margin-bottom: 0.6rem; }
+  .kd-list div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .kd-list input[type=email] { flex: 1 1 14rem; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--kp-line);
+    border-radius: 0; background: var(--kp-panel); color: var(--kp-text); font: inherit; }
+  .kd-list button { border: 0; font-family: inherit; cursor: pointer; }
+  .kd-list button:disabled { opacity: 0.5; cursor: default; }
+  .kd-list small { margin-top: 0.6rem; }
+  .kd-list p { margin: 0.75rem 0 0; }
+  .kd-list .kd-website { position: absolute; left: -999rem; } /* only bots fill it in */
 </style>
 <div class="kp">
   <section class="kd">
     <div class="kp-logo" role="img" aria-label="Kouncil" style="--logo: url('{{ img }}logo.png')"></div>
     <h1>Download Kouncil</h1>
-    <p>Version {{ page.version }}. By default, each download installs Kouncil Lite for free.
+    <p>Version {{ latest.version }}. By default, each download installs Kouncil Lite for free.
       To unlock the full version, <a href="{{ page.buy_url }}">purchase a license on Gumroad</a> and enter it in the app. </p>
     <table>
       <tr>
         <td><b>Windows</b><small>Windows 10 or later, 64-bit</small></td>
-        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v{{ page.version }}/KouncilSetup-{{ page.version }}.exe" download>Download</a></td>
+        <td><a class="kp-button" href="{{ files }}{{ latest.version }}/KouncilSetup-{{ latest.version }}.exe" data-platform="windows" download>Download</a></td>
       </tr>
       <tr>
         <td><b>Mac (Apple silicon)</b><small>macOS 13 or later</small></td>
-        <td><a class="kp-button" href="https://github.com/CocoaBeanzz/Kouncil-Releases/releases/download/v{{ page.version }}/Kouncil-{{ page.version }}-mac.zip" download>Download</a></td>
+        <td><a class="kp-button" href="{{ files }}{{ latest.version }}/Kouncil-{{ latest.version }}-mac.zip" data-platform="mac" download>Download</a></td>
       </tr>
     </table>
+    <section class="kd-new">
+      <h2>New in {{ latest.version }}</h2>
+      <ul>
+        {%- for change in latest.changes %}
+        <li>{{ change }}</li>
+        {%- endfor %}
+      </ul>
+      <a href="{{ latest.more | relative_url }}">{{ latest.more_text }}</a>
+    </section>
+    {%- if page.releases.size > 1 %}
+    <details class="kd-older">
+      <summary>Older versions</summary>
+      {%- for old in page.releases offset: 1 %}
+      <div>
+        <b>{{ old.version }}</b>
+        <ul>
+          {%- for change in old.changes %}
+          <li>{{ change }}</li>
+          {%- endfor %}
+        </ul>
+        <p>
+          <a href="{{ old.more | relative_url }}">{{ old.more_text }}</a>
+          <a href="{{ files }}{{ old.version }}/KouncilSetup-{{ old.version }}.exe" download>Windows download</a>
+          <a href="{{ files }}{{ old.version }}/Kouncil-{{ old.version }}-mac.zip" download>Mac download</a>
+        </p>
+      </div>
+      {%- endfor %}
+    </details>
+    {%- endif %}
+    {%- if page.list_url %}
+    <form class="kd-list" method="post" action="{{ page.list_url }}/subscribe">
+      <label for="kd-email">Email me when there's a new version</label>
+      <div>
+        <input id="kd-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="kp-button kp-ghost">Sign up</button>
+      </div>
+      <input class="kd-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="version" value="{{ latest.version }}">
+      <input type="hidden" name="platform">
+      <small>You don't need this to download. I'll send other Kouncil news now and then too.
+        I keep your email and the version you last downloaded. The app itself never goes online.</small>
+      <p role="status" hidden></p>
+    </form>
+    <script>
+      // Notes which download was clicked, and answers the form in place.
+      // Without this script the form still works, and opens its own page.
+      (function () {
+        var form = document.querySelector('.kd-list');
+        var button = form.querySelector('button');
+        var status = form.querySelector('[role=status]');
+        document.querySelectorAll('.kd [data-platform]').forEach(function (link) {
+          link.addEventListener('click', function () { form.elements.platform.value = link.dataset.platform; });
+        });
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          button.disabled = true;
+          fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+            .then(function (response) { return response.json(); })
+            .catch(function () { return { ok: false, text: "That didn't work. Please try again in a few minutes." }; })
+            .then(function (answer) {
+              status.textContent = answer.text;
+              status.hidden = false;
+              button.disabled = answer.ok;
+            });
+        });
+      })();
+    </script>
+    {%- endif %}
     <div class="kp-actions">
       <a class="kp-button kp-ghost" href="{{ page.buy_url }}">Buy on Gumroad</a>
       <a href="{{ '/tools/projects/2610-kouncil' | relative_url }}">Back to Kouncil</a>

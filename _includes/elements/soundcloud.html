@@ -17,9 +17,11 @@ the cover on one side, everything else on the other. With it go
     cover     the picture
     heading   HTML above the player, the release's name
     after     HTML below it, where else to listen
+    has_text  set when the page prints the release's lyrics or notes, which
+              are usually SoundCloud's description too. Leaves that out here
 
-Track names, covers and waveforms come from SoundCloud when the player nears
-the screen. SoundCloud's own player does the playing out of sight, and takes
+Track names, covers, waveforms, genres, dates and descriptions come from
+SoundCloud when the player nears the screen. SoundCloud's own player does the playing out of sight, and takes
 this one's place if anything goes wrong or JavaScript is off.
 Behavior: assets/js/player.js, player-art.js. Styles: _sass/_player.scss.
 Flush left, since an article is markdown, where indented HTML would be code.
@@ -53,7 +55,7 @@ Flush left, since an article is markdown, where indented HTML would be code.
 {%- endunless %}
 <div class="player-now">
 <p class="player-title" data-title>&nbsp;</p>
-<p class="player-place"><span data-place></span><a target="_blank" rel="noopener" data-soundcloud>SoundCloud</a></p>
+<p class="player-place"><span data-place></span><span class="player-details" data-details></span><a target="_blank" rel="noopener" data-soundcloud>SoundCloud</a></p>
 </div>
 <div class="player-controls">
 <button class="deck-step" type="button" data-step="-1" aria-label="Previous track"></button>
@@ -63,6 +65,12 @@ Flush left, since an article is markdown, where indented HTML would be code.
 </div>
 <div class="player-wave"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position in the track" data-seek></div>
 <p class="player-times"><span data-elapsed>0:00</span><span data-length>0:00</span></p>
+{%- unless include.has_text %}
+<div class="player-about" data-about hidden>
+<p class="player-notes" data-notes></p>
+<button class="player-more" type="button" aria-expanded="false" data-more>More</button>
+</div>
+{%- endunless %}
 <ol class="player-list"></ol>
 </div>
 </div>
