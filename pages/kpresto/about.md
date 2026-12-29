@@ -49,8 +49,8 @@ K is known for their collaborations with hard-hitting rappers and hip hop vocali
 <div class="link-buttons" markdown="1">
 [Spotify](https://open.spotify.com/artist/6YVhlNw952WlFsXddTPgOY)
 [Apple Music](https://music.apple.com/us/artist/k-presto/1073441282)
-[YouTube Music](https://music.youtube.com/channel/UC3LezgQLQx0Y832j3)
-[SoundCloud](https://www.soundcloud.com/CocoaBeanz)
+[YouTube Music](https://music.youtube.com/channel/UCUen6Z997mMG6Q5OqhFu2eg)
+[SoundCloud](https://soundcloud.com/kpresto)
 [Amazon Music](https://www.amazon.com/music/player/artists/B01A52DFU4/k-presto)
 [Instagram](http://instagram.com/officialkpresto/)
 [Facebook](https://www.facebook.com/kprestomusic)

@@ -51,9 +51,8 @@ and tag pages too. It still has one page, at its home department's address.
 | a release inside a post          | `{% include elements/release.html name="Release Name" %}`             |
 | a Steam store widget             | `{% include elements/steam-widget.html id="APP_ID" %}`                |
 
-A project page opens with `<div class="project-header" markdown="1">` (title,
-genre line, store link) and usually a `<div class="project-intro">` (title
-image beside the description). Copy an existing project to start a new one.
+The top of a project page (title, genre, buttons, cover) comes from its front
+matter. Start from `docs/dev/starters/project.md`. More in `docs/dev/writing.md`.
 
 # About pages
 
@@ -98,7 +97,7 @@ background cuts (`data-bg`, dimmed to `data-dim`), the reader picks which
 character speaks from the cast or the switch that floats at the bottom of the
 window, and `data-scroll` elements move with the scroll. Its front matter
 holds the prices, `buy_url` (the external store link behind every "Buy
-Kouncil" button) and `buy_url` (the Lite download; "Coming soon" until set).
+Kouncil" button) and `free_url` (the Lite download).
 The Lite / Kouncil feature table is `_data/kouncil_features.yml`.
 
 The pictures are in `docs/assets/images/projects/kouncil/product/`. The

@@ -15,9 +15,12 @@ HTML in it is a headline as a whole.
 A department with several hero images (a list under `hero` in
 _data/sections.yml) gets a slideshow: every few seconds the next image
 fades in (assets/js/site.js). The first one shows straight
-away and the rest load lazily. A photo with a depth map drifts with
+away and the rest load lazily. A photo with a depth map pans with
 parallax (scripts/make_depth.py makes one). A picture without one is taken as
 flat and pans slowly from side to side.
+
+An image with a `link` in _data/sections.yml can be clicked to go to the
+article or project it comes from. Pointing at it shows what it is.
 {%- endcomment -%}
 {%- assign section = site.data.sections | where: "id", page.section | first -%}
 <header class="hero bleed">
@@ -29,6 +32,19 @@ flat and pans slowly from side to side.
         <img class="hero-image{% if forloop.first %} is-showing{% endif %}{% unless hero_depth %} is-flat{% endunless %}" src="{{ hero.image | thumb: 1920 | relative_url }}" srcset="{{ hero.image | thumb: 1200 | relative_url }} 1200w, {{ hero.image | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""{% if hero_depth %} data-depth="{{ hero_depth | relative_url }}"{% endif %} style="object-position: {{ hero.position }};"{% unless forloop.first %} loading="lazy"{% endunless %}>
         {%- endfor %}
     </div>
+    {%- comment -%} One link per image, covering it. Only the one of the image on show can be reached (is-showing). {%- endcomment %}
+    {%- for hero in section.heroes %}
+    {%- if hero.url %}
+    <a class="hero-link{% if forloop.first %} is-showing{% endif %}" href="{{ hero.url | relative_url }}" data-slide="{{ forloop.index0 }}">
+        <span class="hero-caption">
+            <span class="hero-caption-title">{{ hero.title | escape }}</span>
+            {%- if hero.caption %}
+            <span class="hero-caption-text">{{ hero.caption | escape }}</span>
+            {%- endif %}
+        </span>
+    </a>
+    {%- endif %}
+    {%- endfor %}
     <script type="module" src="{{ '/assets/js/banner-depth.js' | relative_url }}"></script>
     {%- if hero_intro -%}
     <div class="hero-intro{% unless hero_intro contains '<' %} is-headline{% endunless %}">{{ hero_intro }}</div>

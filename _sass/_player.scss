@@ -98,12 +98,13 @@
     "art controls" auto
     "wave wave" auto
     "times times" auto
+    "about about" auto
     "list list" auto / 11rem minmax(0, 1fr);
   column-gap: 1.25rem;
   height: 100%;
 
   .is-stage & {
-    grid-template: "now" auto "controls" auto "wave" auto "times" auto "list" auto / minmax(0, 1fr);
+    grid-template: "now" auto "controls" auto "wave" auto "times" auto "about" auto "list" auto / minmax(0, 1fr);
   }
 
   @container (max-width: 480px) {
@@ -172,6 +173,26 @@
     margin-left: auto;
     text-decoration: none;
   }
+}
+
+.player-place {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 1rem;
+  padding-top: 0.25rem;
+
+  span:empty {
+    display: none;
+  }
+}
+
+// Artist, genre and month. Each wraps whole.
+.player-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  color: var(--text);
+  font-family: var(--sans);
 }
 
 .player-controls {
@@ -278,6 +299,51 @@
   padding-top: 0.25rem;
 }
 
+// The track's description: three lines, and the rest on request.
+.player-about {
+  grid-area: about;
+  padding-top: 0.75rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.player-notes {
+  @include quiet-scrollbar;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-line; // many are lyrics
+  overflow-wrap: anywhere;
+
+  .is-open & {
+    display: block;
+    max-height: 16.5rem; // as the list
+    overflow-y: auto;
+  }
+}
+
+.player-more {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-size: 0.95rem;
+
+  &:hover {
+    color: #fff;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 .player-list,
 .markdown-body .player-list {
   @include quiet-scrollbar;
@@ -366,11 +432,16 @@
     }
 
     .player-panel {
-      grid-template-rows: auto auto auto auto minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto auto minmax(0, 1fr);
     }
 
     .player-list {
       max-height: none;
+    }
+
+    // No room for it and a list.
+    .player-about {
+      display: none;
     }
   }
 }

@@ -1,5 +1,5 @@
 ---
-title: "What Each Streaming Platform Actually Plays"
+title: "Codecs Offered by Major Music Streaming Platforms"
 date: 2026-10-29
 tags: [Audio, Mastering, Streaming, Data]
 project: "Kouncil"

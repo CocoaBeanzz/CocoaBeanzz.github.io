@@ -25,8 +25,9 @@ and footer (default_nonav.html does this).
 
 <body {%- if section %} class="section-{{ section.id }}" style="--section-accent: {{ section.accent }};"{% endif %}>
     {%- comment -%}
-    100vw counts the scrollbar, the page's own width does not. Full-width
-    blocks (.bleed) subtract this to line up with everything else. It runs
+    100vw counts the scrollbar in some browsers and not in others, the page's
+    own width never does. Full-width blocks (.bleed) subtract the difference
+    to line up with everything else, so it is measured, not assumed. It runs
     here because the stylesheet, which reserves the scrollbar's space, has
     loaded by now and nothing has been painted yet.
     {%- endcomment %}
@@ -36,7 +37,12 @@ and footer (default_nonav.html does this).
         function measureScrollbar() {
             // The root's own box, not clientWidth, which ignores space that
             // is reserved (scrollbar-gutter) but has no scrollbar in it yet.
-            root.style.setProperty("--scrollbar", window.innerWidth - root.getBoundingClientRect().width + "px");
+            var ruler = document.createElement("div");
+            ruler.style.cssText = "position: absolute; width: 100vw; visibility: hidden;";
+            document.body.appendChild(ruler);
+            var overhang = ruler.getBoundingClientRect().width - root.getBoundingClientRect().width;
+            ruler.remove();
+            root.style.setProperty("--scrollbar", overhang + "px");
         }
         measureScrollbar();
         window.addEventListener("resize", measureScrollbar); // also fires on zoom

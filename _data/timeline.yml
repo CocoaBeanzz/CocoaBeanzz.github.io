@@ -2,9 +2,9 @@
   from: 09/2026
   to: Present
   description: SNURRR <br>
-                C++, iPlug2, VST3, AU, CLAP, AAX<br>
+                C++, iPlug2, VST3, VST2, CLAP, AAX<br>
                 - Building a percussion instrument that freezes a sound's spectrum and rebuilds the hit around it, with two samplers, an additive engine of up to 384 oscillators per channel and a modal drum body.<br>
-                - Kept the audio thread free of allocation, locks and file access, with atomics for parameters and atomically swapped shared pointers for sample data.<br>
+                - Kept the audio thread free of allocation, locks and file access, with atomics for parameters and buffers handed over by pointer.<br>
                 - Wrote the FFT, spectrogram analysis, file decoding and DSP modules from scratch.
 
 - title: Composer

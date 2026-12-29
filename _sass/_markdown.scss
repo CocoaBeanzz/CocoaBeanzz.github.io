@@ -841,6 +841,11 @@ body .katex-display > .katex { font-size: 1.21em; }
   margin: 2rem 0;
 }
 
+// A clip that plays by itself (_plugins/article.rb). A click pauses it.
+.article-loop {
+  cursor: pointer;
+}
+
 // A PDF shown in the page (elements/file-viewer.html).
 .paper {
   display: block;

@@ -84,11 +84,6 @@ collections:
     output: true
     permalink: /projects/:name
 
-### Disqus ###
-#disqus:
-#  shortname: your-short-name-disqus                     # Your website Shortname on disqus
-
-
 ### Analytics ###
 analytics:
   enabled: false                                        # Set true to enable analytics
@@ -118,7 +113,6 @@ defaults:
       type: "posts"
     values:
       layout: "page"
-      comments: false                                   # Set to true to enable disqus comments
 
   ### Departments ###
   # A department is a folder name. Anything inside _projects/<dept>/,
@@ -167,6 +161,11 @@ legacy_redirects:
   /code_sample/: /dev/code_sample/                     # moved under Dev when it became a nav tab
   /shows/: /kpresto/shows/
   /links/: /pages/links.html
+  # posts whose file names were corrected
+  /kpresto/blog/I-Wanna-Be-a-Frog-Ks-Bouncy-House-Remix-Out-Now-copy: /kpresto/blog/I-Wanna-Be-a-Frog-Ks-Bouncy-House-Remix-Out-Now
+  /blog/I-Wanna-Be-a-Frog-Ks-Bouncy-House-Remix-Out-Now-copy: /kpresto/blog/I-Wanna-Be-a-Frog-Ks-Bouncy-House-Remix-Out-Now
+  /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Restrospective: /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Retrospective
+  /blog/InfeStation-Generative-Ambient-Music-MetaSound-Restrospective: /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Retrospective
   /dev/projects/2610-kouncil: /tools/projects/2610-kouncil   # moved to Tools when it became a product page
   /kouncil/: https://tools.kaud.io/projects/2610-kouncil   # the address the posts give; the Worker answers first with a 301 once deployed
 

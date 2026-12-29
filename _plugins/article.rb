@@ -13,6 +13,8 @@
 #       /docs/assets/.../file.pdf or .cpp         document or code viewer
 #   Pictures on consecutive lines   sit side by side
 #   ![alt](picture.png "Caption")   gets its caption underneath
+#   ![alt](clip.mp4 "Caption")      a silent clip that plays by itself and
+#                                   repeats, anywhere a picture can go
 #   A game's description pasted     becomes rows, each clip beside its text
 #   from Steam as HTML
 #   Heavy pictures                  are served as a smaller copy. One on its
@@ -30,6 +32,8 @@ module Jekyll
     LINK_TEXT = %r{>([^<]*)</a>}.freeze
     LONE_PICTURES = %r{<p>\s*((?:<img\s[^>]*>\s*(?:<br\s*/?>\s*)?)+)</p>}.freeze
     PICTURE = %r{(<p>\s*|<figure>)?<img\s[^>]*?src="(/docs/assets/images/[^"]+)"[^>]*>(\s*</p>)?}.freeze
+    # A clip written as if it were a picture.
+    LOOP = %r{<img\s[^>]*?src="(/docs/assets/[^"]+\.(?:mp4|webm))"[^>]*>}.freeze
     # Steam marks its headings bb_tag and its clips bb_img_ctn.
     STEAM_TEXT = %r{<div class="row">\s*<div class="col">((?:(?!</?div).)*?class="bb_tag"(?:(?!</?div).)*)</div>\s*</div>}m.freeze
     STEAM_CLIP = %r{<span class="bb_img_ctn">.*?</span>}m.freeze
@@ -37,7 +41,7 @@ module Jekyll
     # SoundCloud's embed code with the credit line that comes with it. Not the
     # one inside our own player, which is in a <noscript>.
     SOUNDCLOUD_EMBED = %r{(<p>\s*)?(?<!<noscript>)<iframe\s[^>]*w\.soundcloud\.com/player/\?url=([^&"]+)[^>]*></iframe>(?:\s*<div style="font-size: ?10px.*?</div>)?(\s*</p>)?}m.freeze
-    HEAVY = 300_000 # bytes. Lighter pictures are left as they are.
+    HEAVY = 300_000 # bytes. Pictures under this and under PICTURE_WIDTH are left as they are.
     PICTURE_WIDTH = 1600 # px, twice the text column for sharp screens
     HEADING = %r{<h2 id="([^"]+)"[^>]*>(.*?)</h2>}m.freeze
 
@@ -51,6 +55,7 @@ module Jekyll
       end
       html = html.gsub(STEAM_TEXT) { steam_rows(Regexp.last_match(1)) }
       html = html.gsub(LONE_PICTURES) { |paragraph| pictures(Regexp.last_match(1)) || paragraph }
+      html = html.gsub(LOOP) { |tag| loop_clip(tag, Regexp.last_match(1)) }
       html = html.gsub(PICTURE) { |tag| lighter(tag, Regexp.last_match(1), Regexp.last_match(2), Regexp.last_match(3)) }
       html = html.gsub(SOUNDCLOUD_EMBED) { soundcloud_player(Regexp.last_match(2), Regexp.last_match(1), Regexp.last_match(3)) }
       html.include?("toc-nav") ? html : with_contents(html)
@@ -120,11 +125,26 @@ module Jekyll
       images.length == 1 ? figures.first : %(<div class="picture-row">#{figures.join}</div>)
     end
 
+    # assets/js/site.js takes the controls away and plays the clip while it is
+    # in view. Without scripts, or for visitors who asked for less motion, it
+    # stays an ordinary video. Browsers only autoplay muted clips.
+    def loop_clip(tag, source)
+      words = tag[/\salt="([^"]*)"/, 1].to_s
+      label = words.empty? ? "" : %( aria-label="#{words}")
+      %(<video class="article-loop" controls loop muted playsinline preload="metadata" src="#{source}"#{label}></video>)
+    end
+
     # `opening` and `closing` are the paragraph or figure around the picture.
     # One that shares its paragraph with text is only made lighter.
     def lighter(tag, opening, source, closing)
       file = File.join(@context.registers[:site].source, source.gsub("%20", " "))
-      return tag unless File.file?(file) && File.size(file) > HEAVY
+      return tag unless File.file?(file)
+
+      # A wide diagram can weigh very little and still be unreadable at the
+      # width of the column, so width counts too. GIFs have no size here and
+      # stay as they are, which keeps them moving.
+      width, = Thumbs.size_of(file) if file =~ /\.(png|jpe?g)\z/i
+      return tag unless File.size(file) > HEAVY || width.to_i > PICTURE_WIDTH
 
       copy = Liquid::Template.parse("{{ source | thumb: #{PICTURE_WIDTH} }}").render!({ "source" => source }, registers: @context.registers)
       image = tag.delete_prefix(opening.to_s).delete_suffix(closing.to_s).sub(%(src="#{source}"), %(src="#{copy}"))
