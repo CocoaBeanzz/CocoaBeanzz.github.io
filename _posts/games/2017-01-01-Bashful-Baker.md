@@ -1,6 +1,6 @@
 ---
 title: "Bashful Baker"
-date: 2017-01-01   # PLACEHOLDER: release date. Only the year is from the project file name.
+date: 2017
 tags: [Video Game]
 project: "Bashful Baker"
 description: Pixel-style baking and stealth exploration game.

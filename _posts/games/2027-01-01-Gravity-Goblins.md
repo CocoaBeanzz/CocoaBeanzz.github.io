@@ -1,6 +1,6 @@
 ---
 title: "Gravity Goblins"
-date: 2027-01-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2027-01
 tags: [Video Game]
 project: "Gravity Goblins"
 description: A gravity-bending roguelite collectathon where you ascend an ever-shifting tower.

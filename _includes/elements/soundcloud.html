@@ -1,22 +1,74 @@
 {%- comment -%}
-SoundCloud player for one track or one set (album, EP, playlist).
+SoundCloud player for one track or one set (album, EP, playlist), in the
+site's own design: cover, waveform to seek in, volume and a set's tracks.
 
     {% include elements/soundcloud.html id="tracks/1532809405" %}
     {% include elements/soundcloud.html id="playlists/1343142538" %}
-
     {% include elements/soundcloud.html url="https://soundcloud.com/kpresto/fallen" %}
 
-`url` is the address of the track or set. `id` is the kind and number SoundCloud uses in its own embed code: in the
-"Embed" box of a track or set's Share dialog it is the part after
-api.soundcloud.com/ . The player is SoundCloud's artwork style, shown
-square so the cover art is not cropped. A set lists its tracks over the
-lower part of the art. With bar=true it is a low bar without the art, for a
-page that already shows it. The player takes the department's accent color.
+`url` is the address of the track or set. `id` is the kind and number SoundCloud
+uses in its own embed code: in the "Embed" box of a track or set's Share
+dialog it is the part after api.soundcloud.com/ . `source` is that whole
+address the way it stands in an embed code, for _plugins/article.rb, which
+turns pasted embed codes into this player.
+
+`stage="true"` is the large form releases have (elements/release-stage.html):
+the cover on one side, everything else on the other. With it go
+    cover     the picture
+    heading   HTML above the player, the release's name
+    after     HTML below it, where else to listen
+
+Track names, covers and waveforms come from SoundCloud when the player nears
+the screen. SoundCloud's own player does the playing out of sight, and takes
+this one's place if anything goes wrong or JavaScript is off.
+Behavior: assets/js/player.js, player-art.js. Styles: _sass/_player.scss.
+Flush left, since an article is markdown, where indented HTML would be code.
 {%- endcomment -%}
-{%- if include.url -%}
+{%- if include.source -%}
+    {%- assign soundcloud_source = include.source -%}
+{%- elsif include.url -%}
     {%- assign soundcloud_source = include.url | cgi_escape -%}
 {%- else -%}
     {%- assign soundcloud_source = include.id | prepend: "https%3A//api.soundcloud.com/" -%}
 {%- endif -%}
-{%- assign soundcloud_color = section.accent | default: "#7c4f9b" | remove: "#" -%}
-<iframe class="soundcloud-embed{% if include.bar %} is-bar{% endif %}" title="SoundCloud" loading="lazy" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url={{ soundcloud_source }}&color=%23{{ soundcloud_color }}&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual={% if include.bar %}false{% else %}true{% endif %}"></iframe>
+{%- comment -%} A set needs room for its list before SoundCloud has answered. {%- endcomment -%}
+{%- assign player_is_set = false -%}
+{%- if soundcloud_source contains "playlists" or soundcloud_source contains "/sets/" or soundcloud_source contains "%2Fsets%2F" -%}{%- assign player_is_set = true -%}{%- endif -%}
+{%- capture player_address -%}https://w.soundcloud.com/player/?url={{ soundcloud_source }}&amp;color=%23{{ section.accent | default: "#7c4f9b" | remove: "#" }}&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false{%- endcapture -%}
+{%- capture player_art -%}
+<div class="player-art"><img{% if include.cover %} src="{{ include.cover | thumb: 960 }}"{% endif %} alt="">{% if include.stage %}{% include elements/art-frame.html %}{% endif %}</div>
+{%- endcapture -%}
+<div class="player{% if include.stage %} is-stage{% endif %}{% if player_is_set %} is-set{% endif %}" data-player="{{ player_address }}">
+<div class="player-layout">
+{%- if include.stage %}
+{{ player_art }}
+<div class="player-side">
+{{ include.heading }}
+{%- endif %}
+<div class="player-deck">
+<div class="player-source"><noscript><iframe title="SoundCloud player" src="{{ player_address }}"></iframe></noscript></div>
+<div class="player-panel">
+{%- unless include.stage %}
+{{ player_art }}
+{%- endunless %}
+<div class="player-now">
+<p class="player-title" data-title>&nbsp;</p>
+<p class="player-place"><span data-place></span><a target="_blank" rel="noopener" data-soundcloud>SoundCloud</a></p>
+</div>
+<div class="player-controls">
+<button class="deck-step" type="button" data-step="-1" aria-label="Previous track"></button>
+<button class="deck-play" type="button" data-play>Play</button>
+<button class="deck-step is-next" type="button" data-step="1" aria-label="Next track"></button>
+<div class="player-volume"><input type="range" min="0" max="100" value="100" aria-label="Volume" data-volume></div>
+</div>
+<div class="player-wave"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Position in the track" data-seek></div>
+<p class="player-times"><span data-elapsed>0:00</span><span data-length>0:00</span></p>
+<ol class="player-list"></ol>
+</div>
+</div>
+{%- if include.stage %}
+{{ include.after }}
+</div>
+{%- endif %}
+</div>
+</div>

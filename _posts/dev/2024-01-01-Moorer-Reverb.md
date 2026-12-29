@@ -1,6 +1,6 @@
 ---
 title: "Moorer Reverb"
-date: 2024-01-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2024-01
 tags: [Audio, Tool]
 project: "Moorer Reverb"
 description: Realtime delay-based stereo reverb.

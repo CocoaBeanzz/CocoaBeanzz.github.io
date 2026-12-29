@@ -6,15 +6,9 @@ image: https://storage.ko-fi.com/cdn/useruploads/display/62e49a8e-069c-41a3-9a95
 description: Spectral-Encoded Alphabet for Ableton Live.
 genre: Instrument, Ableton Rack
 cover: "https://storage.ko-fi.com/cdn/useruploads/display/62e49a8e-069c-41a3-9a95-eae12bbfae63_sea.png"
+links:
+  - { label: "Get it on Ko-fi", url: "https://ko-fi.com/s/4c230f602a" }
 ---
-
-<div class="iframely-embed">
-<div class="iframely-responsive" style="height: 140px; padding-bottom: 0;">
-<a href="https://ko-fi-live.azurewebsites.net/s/4c230f602a" data-iframely-url="https://iframely.net/UtE6RWfg?card=small&theme=dark">
-</a>
-</div>
-</div>
-<script async src="https://iframely.net/embed.js"></script>
 
 I encoded the entire alphabet into spectrogram-decodable audio. 
 

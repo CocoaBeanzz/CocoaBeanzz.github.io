@@ -1,6 +1,6 @@
 ---
 title: "Title"
-date: 2026-01-31
+date: 2026-01                  # or 2026-01-31 to show the day, or 2026
 tags: [Tech, Audio Programming]
 project: "Project Name"        # optional, the project's `name`
 description: "One sentence for tiles and link previews."

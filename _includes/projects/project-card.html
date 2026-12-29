@@ -4,6 +4,7 @@ The picture is its `banner`, a wide screenshot, or else its `image`, shown whole
 A product shows what it runs on (`platforms`). A release (no role, has `released`) shows its release date where the role goes.
 A department with `hide_role_and_tools` (_data/sections.yml) skips the role,
 and the eyebrow is left out entirely when there is nothing to put in it.
+`in_development: true` puts a tag on the picture (_sass/_status.scss).
 Used by the project listing (projects/index.html) and the landing
 (projects/features.html). Styles: _sass/_tiles.scss.
 {%- endcomment -%}
@@ -20,6 +21,7 @@ Used by the project listing (projects/index.html) and the landing
         {%- if project.image -%}
         <img class="tile-image" src="{{ project.banner | default: project.image | thumb: 960 }}" alt="" loading="lazy">
         {%- endif -%}
+        {%- if project.in_development %}{% assign dev_picture = project.banner | default: project.image | thumb: 960 %}{% include elements/in-development.html src=dev_picture %}{% endif -%}
     </div>
     <h3 class="tile-title">{{ project.name }}</h3>
     {%- if card_eyebrow != "" %}

@@ -1,6 +1,6 @@
 ---
 title: "Nokia 2110 Ableton Rack"
-date: 2026-02-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2026-02
 tags: [Audio, Tool]
 project: "Nokia 2110 Ableton Rack"
 description: The sound of 1994 in your DAW!

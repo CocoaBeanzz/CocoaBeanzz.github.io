@@ -1,6 +1,6 @@
 ---
 title: "Vengeance"
-date: 2023-11-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2023-11
 tags: [Video Game]
 project: "Vengeance"
 description: Latin-American fantasy adventure game.

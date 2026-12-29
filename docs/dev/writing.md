@@ -10,6 +10,33 @@ Copy a starter, fill in the top, paste things in order. No HTML needed.
 
 After adding pictures run `python scripts/make_thumbs.py`, which makes the small copies pages load. Put originals in at any size. Pages get the small copy, and a click on a picture opens the original.
 
+## Dates
+
+`date`, `updated` and `released` take as much as you want shown.
+
+| Write | Shown |
+|---|---|
+| `date: 2021-07-15` | 15 July 2021 |
+| `date: 2021-07` | July 2021 |
+| `date: 2021` | 2021 |
+
+Without a day it sorts as the first of the month, without a month as January 1. A post's file name still needs a full date, so use `01` there. The file name's date is only shown when the post has no `date`. Shows need their day, for the tour lists. Code in `_plugins/partial_dates.rb`.
+
+## Writing on a phone
+
+Double-click `_editor/run_editor.bat` and leave its window open. The editor is at `http://localhost:4100/write/` on the PC, and at the PC's Tailscale address with `:8080/write/` on the phone.
+
+- `/write/` starts a new post as a draft and lists drafts and the articles changed last. The rest of the site is there too.
+- With **Edit** on, tap any part of an article to change its Markdown. The page follows while you type. An empty line starts a new paragraph. Deleting all of the text removes the part.
+- **Picture** adds photos from the phone where the cursor is, several at once side by side. Type what it shows between the `[` and `]`. In Details it sets the cover. The photos go to `docs/assets/images/posts/<article>/`, at most 2560 px wide or tall and without the place they were taken, and their small copies are made when you save. A photo you add and then cancel stays in that folder.
+- **Details** is the top of the file: title, tags, description, picture. A new post has `published: false` there. Delete that line when it is finished.
+- **Source** is the whole file, with a list of earlier versions to go back to.
+- Unsaved text stays on the phone if the connection drops or the tab closes.
+
+Saving changes the file on the PC and nothing else. Commit and push as usual. Every save keeps the version before it in `.article-backups/`, which is not in git.
+
+The buttons over the text are the list at the top of `_editor/editor.js`. The port and what a new post starts with are at the top of `_editor/server.rb`. After changing the editor, run `bundle exec ruby _editor/test.rb`, which tries it on every article without changing any.
+
 ## Paste it on its own line
 
 Leave an empty line above and below.
@@ -17,7 +44,7 @@ Leave an empty line above and below.
 | Paste | Get |
 |---|---|
 | a YouTube link | the video |
-| a SoundCloud track or set link | the player |
+| a SoundCloud track or set link, or its embed code | the player |
 | a Steam store link | the Steam widget |
 | `/docs/assets/.../clip.mp4` | the video file |
 | `/docs/assets/.../paper.pdf`, `.cpp`, `.py`, ... | the document, or the code with a function index |
@@ -59,6 +86,21 @@ A whole project or release inside a post:
 - `banner` is a wide screenshot, 16:9 or close. The large showcase on the landings, the Showcase and Portfolio tabs and the top of the project's own page use it. Leave it out and `image` is shown there whole, never cropped.
 
 After adding images, run `python scripts/make_thumbs.py` and build once more. For parallax on the banner of a 3D game or a photo, also run `python scripts/make_depth.py <banner image>`.
+
+## A project that isn't out yet
+
+Put `in_development: true` at the top of its file. Its tiles, showcase picture and posts get an "In development" tag, and its page a notice in place of the date. Delete the line when it is released.
+
+## The melody and other signal drawings
+
+The staff under the photo on K Presto pages plays a MIDI file. To change it:
+
+1. Export a melody from a DAW over `scripts/traces/melody.mid`, one line of notes on a treble staff.
+2. Run `python scripts/make_traces.py`.
+
+It moves by octaves to fit the staff. The time signature comes from the file, and so does the key, or the script works the key out from the notes. The settings at the top of the script override the key (`MELODY_KEY = "D major"`) and set how bright it is, how often it repeats and whether it has slurs. Notes that touch in the DAW get a slur. Notes cut short of the sixteenth grid get a staccato dot. Other gaps become rests.
+
+The other drawings have settings in the same place: the footer's text, the spectrum's sawtooth and filter, the room on Games, the 404 page's filter. `_sass/_drawings.scss` says where each one goes.
 
 ## What the page adds by itself
 

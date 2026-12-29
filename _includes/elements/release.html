@@ -1,9 +1,8 @@
 {%- comment -%}
-The body of a release: its video (or artwork), the places to listen, and
-its lyrics. One source for two places:
+A release: its cover, player and the places to listen, then its lyrics. One source for two places:
 
-  - the release's own page (_layouts/release.html), which calls this with
-    no arguments and gets the page being rendered
+  - the release's own page (_layouts/release.html), which calls this without
+    a name and gets the page being rendered
   - anywhere else, by name, so a post can show a release without repeating
     its links and lyrics:
 
@@ -32,18 +31,8 @@ HTML would be read as a code block.
 
 {%- if release -%}
 <div class="release-body">
-<div class="release-centerpiece"{% if include.cover_shown and release.youtube %} id="release-video" hidden{% endif %}>
-{%- if release.youtube %}
-{% include elements/video.html id=release.youtube list=release.youtube_playlist poster=release.image %}
-{%- elsif release.soundcloud %}
-{% include elements/soundcloud.html id=release.soundcloud bar=include.cover_shown %}
-{%- elsif release.image and include.cover_shown != true %}
-<img class="release-art" src="{{ release.image | thumb: 960 }}" alt="">
-{%- endif %}
-</div>
-{%- unless include.cover_shown and release.youtube %}
-{% include elements/release-links.html links=release.links %}
-{%- endunless -%}
+{%- assign stage_tag = include.heading | default: "p" %}
+{% include elements/release-stage.html release=release heading=stage_tag %}
 {%- comment -%} strip_html also drops HTML comments, so a release holding only its placeholder comment counts as having no lyrics {%- endcomment -%}
 {%- assign release_lyrics_text = release_lyrics | strip_html | strip -%}
 {%- if release_lyrics_text != "" -%}

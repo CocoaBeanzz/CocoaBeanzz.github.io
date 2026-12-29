@@ -1,6 +1,6 @@
 ---
 title: "Nowhere to Grow"
-date: 2022-06-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2022-06
 tags: [Video Game]
 project: "Nowhere to Grow"
 description: Artistic storytelling puzzle platformer.

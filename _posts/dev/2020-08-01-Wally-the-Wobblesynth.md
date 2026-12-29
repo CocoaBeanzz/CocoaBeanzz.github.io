@@ -1,6 +1,6 @@
 ---
 title: "Wally the Wobblesynth"
-date: 2020-08-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2020-08
 tags: [Audio]
 project: "Wally the Wobblesynth"
 description: Simple analog wobble synthesizer.

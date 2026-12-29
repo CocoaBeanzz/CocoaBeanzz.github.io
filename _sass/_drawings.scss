@@ -1,0 +1,84 @@
+// Lines that turn out to be signals. Static, about as faint as the other traces,
+// and computed by scripts/make_traces.py, which explains each one. A block here
+// can be deleted and the plain line it replaced comes back.
+$drawings: '/docs/assets/images/site/traces';
+
+// The trace under each heading of an article adds the next odd harmonic: a sine
+// under the first, nearly a square wave from the eighth on.
+@for $count from 1 through 8 {
+  .page .markdown-body h2:nth-of-type(#{if($count == 8, "n + 8", $count)})::after {
+    height: 20px;
+    background:
+      url('#{$drawings}/harmonics-#{$count}.svg') left top no-repeat,
+      radial-gradient(circle, transparent 2px, var(--lit) 2.4px 3px, transparent 3.5px) left top / 7px 7px no-repeat,
+      linear-gradient(var(--bus) 0 0) 8px 3px / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--trace) 0 1px, transparent 1px 6px) 14px 4px / 61px 3px no-repeat;
+  }
+}
+
+// The line over the footer is "KAUD.IO" as serial data.
+.site-footer-inner::before {
+  width: 338px;
+  background: url('#{$drawings}/serial.svg') no-repeat;
+}
+
+// The scale under a listing page's photo: a spectrum, the echoes of a room, or
+// a staff. Hangs in the gap above the search field.
+@mixin header-strip($drawing, $height: 26px) {
+  // The usual gap under the header, or enough for the strip.
+  .page-header {
+    margin-bottom: #{"max(clamp(2rem, 4vw, 3rem), #{$height + 18px})"};
+  }
+
+  .page-header::after {
+    bottom: -4px - $height;
+    height: $height;
+    background: url('#{$drawings}/#{$drawing}.svg') left top no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
+    mask-image: linear-gradient(90deg, #000 60%, transparent);
+  }
+}
+
+.section-dev { @include header-strip('spectrum'); }
+.section-games { @include header-strip('impulse-response'); }
+.section-kpresto { @include header-strip('staff', 46px); } // the script says if a melody needs more
+
+// Development and Games have their own circuit behind the page and the footer.
+@each $section in dev, games {
+  .section-#{$section}::before,
+  .section-#{$section} .circuit-band::before {
+    background-image: url('#{$drawings}/background-#{$section}.svg');
+  }
+}
+
+// The 404 page is a filter with its poles outside the unit circle, so what comes
+// out on the right grows until it clips.
+.not-found-number {
+  &::before {
+    height: 104px;
+    background:
+      url('#{$drawings}/pole-zero.svg') right center no-repeat,
+      linear-gradient(var(--lit) 0 0) left center / calc(100% - 104px) 1px no-repeat;
+  }
+
+  &::after {
+    height: 160px;
+    background: url('#{$drawings}/unstable.svg') left center no-repeat;
+    transform: none;
+  }
+
+  // No room beside the number for either.
+  @media (max-width: 991.98px) {
+    &::before,
+    &::after {
+      height: 13px;
+      background:
+        radial-gradient(circle, transparent 4px, var(--lit) 4.5px 6px, transparent 6.5px) right center / 13px 13px no-repeat,
+        linear-gradient(var(--lit) 0 0) left center / calc(100% - 12.5px) 1px no-repeat;
+    }
+
+    &::after {
+      transform: scaleX(-1);
+    }
+  }
+}

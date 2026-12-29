@@ -1153,7 +1153,7 @@ body:has(.kp)::before { display: none; }
       &.kp-plan-full { animation-name: kp-swing-right; }
     }
 
-    // K's photo settles like a print dropped on the desk, and the
+    // The photo settles like a print dropped on the desk, and the
     // handwritten arrow draws as it does.
     .kp-human-photo > img {
       animation: kp-print linear both;

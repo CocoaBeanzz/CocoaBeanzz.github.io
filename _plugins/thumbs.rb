@@ -10,7 +10,7 @@
 #
 # The `ratio` filter gives a picture's shape: {{ post.image | ratio }}
 #
-# The copies are made on your machine by `python scripts/make_thumbs.py` and
+# The copies are made locally by `python scripts/make_thumbs.py` and
 # committed, because the GitHub build has no image tools. Forgetting to run
 # it breaks nothing: an image with no copy is served as the original, and the
 # build prints how many are missing.
@@ -38,9 +38,11 @@ module Jekyll
     class << self
       attr_reader :wanted
 
-      # [width, height] from the header of a PNG or JPEG, read once per build.
+      # [width, height] from the header of a PNG or JPEG, read again only when
+      # the file changes. The local server runs for days, so a size kept by name
+      # alone would outlive the picture it was read from.
       def size_of(file)
-        (@sizes ||= {})[file] ||= File.open(file, "rb") do |io|
+        (@sizes ||= {})[[file, File.mtime(file)]] ||= File.open(file, "rb") do |io|
           start = io.read(24)
           next start[16, 8].unpack("NN") if start.start_with?("\x89PNG".b)
           next [] unless start.start_with?("\xFF\xD8".b)

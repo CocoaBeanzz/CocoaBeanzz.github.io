@@ -16,6 +16,7 @@
   .site-nav,
   .toc-nav,
   .video,
+  .player-deck,
   .site-footer,
   .filter-bar,
   .link-buttons,
@@ -37,9 +38,19 @@
   .project-hero .hero-frame,
   .hero::after,
   .hero-intro::before,
+  .hero-intro::after,
+  .page-header::before,
+  .site-footer-inner::before,
+  .dev-glitch,
   .page::before,
   .page::after {
     display: none !important;
+  }
+
+  // Whole again on paper.
+  img:has(~ .dev-glitch) {
+    clip-path: none !important;
+    animation: none !important;
   }
 
   .prose {
@@ -75,6 +86,12 @@
       font-size: 0.8em;
       word-break: break-all;
     }
+  }
+
+  // The frame is white, so on paper a quote has a line instead.
+  .markdown-body blockquote {
+    clip-path: none !important;
+    border-left: 3px solid #000;
   }
 
   h1,

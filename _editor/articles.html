@@ -1,0 +1,67 @@
+<%#
+The page at /write/: start a post, or open an article. Filled in by
+Editor#article_list in server.rb. `drafts` have `published: false`, `recent`
+are the articles whose files changed last.
+-%>
+<%-
+line = lambda do |doc|
+  title = ERB::Util.html_escape(doc.data["name"] || doc.data["title"])
+  %(<li><a href="#{doc.url}">#{title}<span>#{doc.data["section"]}</span></a></li>)
+end
+-%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/write/editor.css">
+</head>
+<body>
+<main class="write-list">
+  <h1>Articles</h1>
+  <form id="new-post">
+    <input name="title" placeholder="Title of a new post" aria-label="Title of a new post" autocomplete="off" required>
+    <select name="department" aria-label="Department">
+      <%- departments.each do |name| -%>
+      <option><%= name %></option>
+      <%- end -%>
+    </select>
+    <button>Start draft</button>
+    <p class="write-message is-problem" role="status"></p>
+  </form>
+
+  <%- if drafts.any? -%>
+  <h2>Drafts</h2>
+  <ul><%= drafts.map(&line).join("\n") %></ul>
+  <%- end -%>
+
+  <h2>Changed last</h2>
+  <ul><%= recent.map(&line).join("\n") %></ul>
+
+  <h2><a href="/">All of the site</a></h2>
+</main>
+<script>
+document.getElementById("new-post").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var form = event.target;
+  var message = form.querySelector(".write-message");
+  var start = form.querySelector("button");
+  start.disabled = true; // reading the site again takes a few seconds
+  fetch("/write/new", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Write": "1" },
+    body: JSON.stringify({ title: form.title.value, department: form.department.value })
+  }).then(function (response) { return response.json(); }).then(function (answer) {
+    if (answer.problem) throw new Error(answer.problem);
+    sessionStorage.setItem("write-mode", "on");
+    location.href = answer.address;
+  }).catch(function (problem) {
+    message.textContent = problem.message;
+    start.disabled = false;
+  });
+});
+</script>
+</body>
+</html>

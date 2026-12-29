@@ -3,6 +3,7 @@ layout: release
 name: "I Wanna Be a Frog (Dazy Dyl Remix)"
 released: 2024-07-01
 image: /docs/assets/images/albums/IWannaBeAFrogDazyDylRemix.png
+soundcloud: tracks/1860470496
 youtube: gKPJUKdCmls
 links:
   - { label: "Spotify", url: "https://open.spotify.com/track/5CzfUdeFnmg1vP1IGS78Hi" }
@@ -12,4 +13,3 @@ links:
 tags: [Releases]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

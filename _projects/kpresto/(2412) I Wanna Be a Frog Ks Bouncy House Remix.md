@@ -3,6 +3,7 @@ layout: release
 name: "I Wanna Be a Frog (K's Bouncy House Remix)"
 released: 2024-12-23
 image: /docs/assets/images/albums/IWannaBeAFrogKsBouncyHouse.png
+soundcloud: tracks/1994845611
 youtube: 6o0SFYj0ezs
 links:
   - { label: "Spotify", url: "https://open.spotify.com/track/7k3ifGpbuqKSI3fUY9wvmj" }
@@ -12,4 +13,3 @@ links:
 tags: [Releases]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

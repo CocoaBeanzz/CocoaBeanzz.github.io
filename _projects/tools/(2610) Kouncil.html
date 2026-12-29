@@ -8,7 +8,7 @@ tags: [Audio, Analysis, Tool, Highlight]
 also_in: [dev]
 image: /docs/assets/images/projects/kouncil/kouncil_beauty_shot_hero_crop.png
 description: A mastering analyzer that tells you if your master is ready, and explains why four ways, from first-time producer to audio scientist.
-platforms: Windows and Mac (Apple silicon) # always "Mac (Apple silicon)", never plain macOS or Intel (MARKETING.md)
+platforms: Windows and Mac (Apple silicon) # Intel Macs are not supported
 price_full: "$79"
 price_launch: "$49"             # shown with the full price struck out; remove after launch
 buy_url: "https://kaudio.gumroad.com/l/kouncil"
@@ -36,9 +36,8 @@ How the page is put together (styles in _sass/_product.scss, behavior in
 assets/js/product.js):
 
   The stage     One fixed layer behind the whole page plays the section's
-                cuts one after another (bg_<name>_<n>_w / _t.mp4, made by
-                Kouncil_Marketing/tools/web_loops.py, which also writes how
-                many each has to _data/kouncil_backdrops.yml). A section
+                cuts one after another (bg_<name>_<n>_w / _t.mp4, how
+                many each has is in _data/kouncil_backdrops.yml). A section
                 names its set with data-bg and how far the stage is dimmed
                 behind it with data-dim (0 none, 1 black); text-heavy
                 sections dim it most. A section without data-bg keeps the
@@ -353,9 +352,9 @@ assets/js/product.js):
 <!-- ═══ Tech specs ═════════════════════════════════════════════════════ -->
 {%- comment -%}
 What Kouncil reads and needs, for someone deciding whether it fits their
-files. Every line is checked against the code. The limits that matter to a
+files. The limits that matter to a
 buyer are stated where they apply (stereo, lossless); the rest are in the
-manual. Requirements were measured 2026-10-23: one 3:21 track's analysis,
+manual. Requirements are measured: one 3:21 track's analysis,
 codec simulation included, peaks at about 4 GB and takes 28 s (32 threads).
 Several tracks are only analyzed at once while memory is free (2 GB or 15%),
 so more memory makes a batch faster, not possible.
@@ -410,10 +409,6 @@ so more memory makes a batch faster, not possible.
 </section>
 
 <!-- ═══ Pricing ════════════════════════════════════════════════════════ -->
-{%- comment -%}
-Free is what a beginner needs to fix a mix; paid is what someone releasing
-records needs. The characters are in both: they are what sells the full one.
-{%- endcomment -%}
 <section class="kp-pricing" id="pricing" data-dim="0.85">
   <div class="kp-section-head kp-reveal">
     <p class="kp-kicker">Pricing</p>

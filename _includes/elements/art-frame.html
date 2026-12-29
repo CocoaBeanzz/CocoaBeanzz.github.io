@@ -1,0 +1,9 @@
+{%- comment -%}
+The frame around a release's cover: a trace with two corners cut, which lights
+up as far as the track has played (assets/js/player-art.js), and a canvas for
+the picture's disturbances. pathLength makes the trace 1 long, whatever its
+size. It starts at the lower left and runs clockwise. The first two paths are the
+short traces beside it, which stay clear of the cover (3.7 to 96.3 on this grid).
+{%- endcomment -%}
+<canvas class="art-signal" aria-hidden="true"></canvas>
+<svg class="art-frame" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0.2 l1 1 H94.8 L98.8 5.2 V36 l1 1 M70 2.1 H88 M8 1.2 H30 M32 1.2 H34"/><path d="M50 0.2 l1 1 H94.8 L98.8 5.2 V36 l1 1 M70 2.1 H88" transform="rotate(180 50 50)"/><path pathLength="1" d="M4.8 99.8 L0.2 95.2 L0.2 0.2 L95.2 0.2 L99.8 4.8 L99.8 99.8 Z"/><path class="art-frame-lit" pathLength="1" d="M4.8 99.8 L0.2 95.2 L0.2 0.2 L95.2 0.2 L99.8 4.8 L99.8 99.8 Z"/></svg>

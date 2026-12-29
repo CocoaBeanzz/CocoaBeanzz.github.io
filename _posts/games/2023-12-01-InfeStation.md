@@ -1,6 +1,6 @@
 ---
 title: "InfeStation"
-date: 2023-12-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2023-12
 tags: [Video Game]
 project: "InfeStation"
 description: Horror shooter on a derelict space station.

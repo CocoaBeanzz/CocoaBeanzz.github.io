@@ -1,0 +1,48 @@
+{%- comment -%}
+A release at its largest: cover, name, date, player and where else to listen.
+Used by the release's own page (_layouts/release.html) and by posts that show
+a release (elements/release.html).
+
+    {% include elements/release-stage.html release=release heading="h1" %}
+
+`heading` is the tag for the name. Plays from the release's `soundcloud`. One
+that only has `youtube` gets a Play button that opens the video underneath
+(assets/js/site.js).
+{%- endcomment -%}
+{%- comment -%} Letters on the longest line: a name takes about two lines, a long one three, and a word is never split. {%- endcomment -%}
+{%- assign title_lines = 2 -%}
+{%- if release.name.size > 22 %}{% assign title_lines = 3 %}{% endif -%}
+{%- assign letters = release.name.size | divided_by: title_lines | plus: 1 -%}
+{%- assign title_words = release.name | split: " " -%}
+{%- for word in title_words -%}
+{%- if word.size > letters %}{% assign letters = word.size %}{% endif -%}
+{%- endfor -%}
+{%- capture stage_heading -%}
+<{{ include.heading }} class="release-title" style="--letters: {{ letters }}">{{ release.name }}</{{ include.heading }}>
+{%- if release.released %}
+<p class="release-date">{{ release.released | date_to_long_string }}</p>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture stage_links -%}{% include elements/release-links.html links=release.links %}{%- endcapture -%}
+{%- if release.soundcloud -%}
+{% include elements/soundcloud.html id=release.soundcloud stage="true" cover=release.image heading=stage_heading after=stage_links %}
+{%- else -%}
+{%- assign stage_video = release.name | slugify | prepend: "video-" -%}
+<div class="player is-stage">
+<div class="player-layout">
+<div class="player-art"><img src="{{ release.image | thumb: 960 }}" alt="">{% include elements/art-frame.html %}</div>
+<div class="player-side">
+{{ stage_heading }}
+{%- if release.youtube %}
+<button class="deck-play release-play" type="button" data-video-play="{{ stage_video }}">Play</button>
+{%- endif %}
+{{ stage_links }}
+</div>
+</div>
+</div>
+{%- if release.youtube %}
+<div class="release-video" id="{{ stage_video }}" hidden>
+{% include elements/video.html id=release.youtube list=release.youtube_playlist poster=release.image %}
+</div>
+{%- endif -%}
+{%- endif -%}

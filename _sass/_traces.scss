@@ -1,0 +1,160 @@
+// Second traces: short lines that run beside a line the page already has where
+// it bends, like neighboring tracks on a circuit board. Frames and brackets
+// bring their own (angular-frame and corner-brackets in _variables.scss), and
+// heading lines have theirs in _detail.scss.
+//
+// Painted on spare pseudo-elements (the hub's has an element, .hub-trace), so a
+// block here can be deleted without anything moving. A new one goes where a line turns or starts, stays
+// shorter than that line, and never crosses text or a picture's subject.
+//
+// Most are a thin clip-path band with the same points as the edge they follow,
+// moved over by a few px. The mask keeps the stretch around the bend.
+
+// The step in the navbar's foot. Below 992px the step is smaller and there is
+// no room over it.
+@media (min-width: 992px) {
+  .site-nav-inner::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 130px); // the step starts 130px into the drawing
+    width: 210px;
+    height: 26px;
+    background: line-art(210, 26, "<path opacity='.42' d='M50 25.5l4-4H128.3L144.3 5.5H190l4 4'/><path opacity='.3' d='M84 17.5H126.7L132 12.2'/>") no-repeat;
+    pointer-events: none;
+  }
+
+  // The foot is straight while the site map hangs from it.
+  .site-nav:has(.site-map[open]) .site-nav-inner::before {
+    display: none;
+  }
+}
+
+// The slanted side of a hero's black corner. Slanted the same way as the black
+// itself (.hero-intro::before), from the same foot.
+.hero-intro::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 9px;
+  bottom: 0;
+  z-index: -1;
+  width: 190px;
+  background:
+    linear-gradient(var(--trace) 0 0) left top / 1.4px 7px,
+    linear-gradient(var(--trace) 0 0) left 0 top 6px / 100% 1px,
+    linear-gradient(var(--trace) 0 0) right 0 top 6px / 1.4px 58%,
+    linear-gradient(var(--trace) 0 0) right 9px top 62% / 1.4px 26%;
+  background-repeat: no-repeat;
+  transform: skewX(45deg);
+  transform-origin: bottom right;
+  pointer-events: none;
+
+  @media (max-width: 575.98px) {
+    display: none; // the black runs the whole width, with only its corner cut
+  }
+}
+
+// The slanted edge of the photo on a listing page.
+.page-header::before {
+  $edge: 13rem;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 9px;
+  width: 62%;
+  height: 100%;
+  background: var(--trace);
+  clip-path: polygon($edge 0, calc(#{$edge} + 1.5px) 0, 1.5px calc(100% - 2rem), 1.5px 100%, 0 100%, 0 calc(100% - 2rem));
+  -webkit-mask-image: linear-gradient(transparent 22%, #000 0 34%, transparent 0 38%, #000 0);
+  mask-image: linear-gradient(transparent 22%, #000 0 34%, transparent 0 38%, #000 0);
+
+  @media (max-width: 575.98px) {
+    display: none; // the title reaches the photo
+  }
+}
+
+// The step in the edge of the portrait on About.
+@media (min-width: 768px) {
+  .about-portrait::before {
+    --step: clamp(3rem, 7vw, 7rem); // as on .portrait
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -8px;
+    width: 100%;
+    height: 100%;
+    background: var(--line-strong);
+    clip-path: polygon(
+      var(--step) 0,
+      calc(var(--step) + 1.5px) 0,
+      calc(var(--step) + 1.5px) 60%,
+      1.5px calc(60% + var(--step)),
+      1.5px 100%,
+      0 100%,
+      0 calc(60% + var(--step)),
+      var(--step) 60%
+    );
+    -webkit-mask-image: linear-gradient(transparent 46%, #000 0 calc(60% + var(--step) + 4.5rem), transparent 0);
+    mask-image: linear-gradient(transparent 46%, #000 0 calc(60% + var(--step) + 4.5rem), transparent 0);
+  }
+}
+
+// The steps between the hub's panels. Drawn on the panel to the right, whose
+// own edge has these points (_hub.scss).
+.hub-trace {
+  $in: 9px;
+  $down: 3.7px; // keeps the slants as far apart as the straights
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1; // with the sheet of black, under the name
+  background: rgba(255, 255, 255, 0.5);
+  clip-path: polygon(
+    calc(var(--step) + #{$in}) 0,
+    calc(var(--step) + #{$in + 1.5px}) 0,
+    calc(var(--step) + #{$in + 1.5px}) calc(var(--step-before) + #{$down}),
+    $in + 1.5px calc(var(--step-before) + var(--step) + #{$down}),
+    $in + 1.5px 100%,
+    $in 100%,
+    $in calc(var(--step-before) + var(--step) + #{$down}),
+    calc(var(--step) + #{$in}) calc(var(--step-before) + #{$down})
+  );
+  -webkit-mask-image: linear-gradient(transparent calc(var(--step-before) - 5rem), #000 0 calc(var(--step-before) + var(--step) + 8rem), transparent 0);
+  mask-image: linear-gradient(transparent calc(var(--step-before) - 5rem), #000 0 calc(var(--step-before) + var(--step) + 8rem), transparent 0);
+  pointer-events: none;
+
+  // Stacked, the edge runs left to right.
+  @media (max-width: 767.98px) {
+    clip-path: polygon(
+      0 calc(var(--step) + #{$in}),
+      calc(var(--step-before) + #{$down}) calc(var(--step) + #{$in}),
+      calc(var(--step-before) + var(--step) + #{$down}) $in,
+      100% $in,
+      100% $in + 1.5px,
+      calc(var(--step-before) + var(--step) + #{$down}) $in + 1.5px,
+      calc(var(--step-before) + #{$down}) calc(var(--step) + #{$in + 1.5px}),
+      0 calc(var(--step) + #{$in + 1.5px})
+    );
+    -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--step-before) - 2rem), #000 0 calc(var(--step-before) + var(--step) + 4rem), transparent 0);
+    mask-image: linear-gradient(90deg, transparent calc(var(--step-before) - 2rem), #000 0 calc(var(--step-before) + var(--step) + 4rem), transparent 0);
+  }
+}
+
+// The line over the footer.
+.site-footer-inner {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 14px;
+    background: line-art(260, 14, "<path opacity='.4' d='M0 0l5.5 5.5H230L235.5 0'/><path opacity='.3' d='M24 10.5H120M127 10.5H135'/>") no-repeat;
+    pointer-events: none;
+  }
+}

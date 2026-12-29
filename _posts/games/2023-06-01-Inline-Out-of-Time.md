@@ -1,6 +1,6 @@
 ---
 title: "Inline: Out of Time"
-date: 2023-06-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2023-06
 tags: [Video Game]
 project: "Inline: Out of Time"
 description: Time-attack speedrunning platformer.

@@ -1,6 +1,6 @@
 ---
 title: "Creature Kitchen"
-date: 2026-02-01   # PLACEHOLDER: release date. Year and month are from the project file name, the day is a guess.
+date: 2026-02
 tags: [Video Game]
 project: "Creature Kitchen"
 description: A creepy-cozy cooking simulator where you befriend local wildlife and feed them their favorite snacks!

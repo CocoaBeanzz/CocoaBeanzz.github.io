@@ -3,15 +3,14 @@ layout: default
 ---
 
 {%- comment -%}
-A music release: title, the embed as the centerpiece, where to listen, and
-lyrics. Everything but the lyrics comes from the file's front matter:
+A music release: cover, title, player, where to listen, and lyrics. Everything but the lyrics comes from the file's front matter:
 
     layout: release
     name: "Fallen"
     released: 2024-05-21
     image: /docs/assets/images/albums/Fallen.png   # artwork, also used on tiles
-    youtube: JQ5jCnLX_b0                           # video id, the centerpiece
-    soundcloud: tracks/1532809405                  # instead of youtube: a SoundCloud player (see elements/soundcloud.html)
+    soundcloud: tracks/1532809405                  # what the player plays, tracks/ or playlists/ (see elements/soundcloud.html)
+    youtube: JQ5jCnLX_b0                           # video id, played when there is no soundcloud
     youtube_playlist: OLAK5uy_...                  # optional, plays the id within this playlist
     links:                                         # places to listen, in order
       - { label: "Spotify", url: "https://..." }
@@ -25,40 +24,12 @@ section is left off the page.
 A release whose body is a description instead of lyrics says so with
 `body: notes`. The text is then shown without the "Lyrics" heading.
 
-A release with neither `youtube` nor `soundcloud` shows its artwork in the
-embed's place.
+A release with neither `youtube` nor `soundcloud` has its artwork and links.
 {%- endcomment -%}
 <article class="release">
 
-    <header class="release-header">
-        {%- if page.image %}
-        <div class="release-cover"><img src="{{ page.image | thumb: 960 | relative_url }}" alt=""></div>
-        {%- endif %}
-        <div>
-            {%- comment -%} Letters on the longest line: a name takes about two lines, a long one three, and a word is never split. {%- endcomment -%}
-            {%- assign title_lines = 2 -%}
-            {%- if page.name.size > 22 %}{% assign title_lines = 3 %}{% endif -%}
-            {%- assign letters = page.name.size | divided_by: title_lines | plus: 1 -%}
-            {%- assign title_words = page.name | split: " " -%}
-            {%- for word in title_words -%}
-                {%- if word.size > letters %}{% assign letters = word.size %}{% endif -%}
-            {%- endfor %}
-            <h1 class="release-title" style="--letters: {{ letters }}">{{ page.name }}</h1>
-            {%- if page.released %}
-            <p class="release-date">{{ page.released | date_to_long_string }}</p>
-            {%- endif %}
-            {%- if page.youtube %}
-            {%- comment -%} The videos are the cover on a plain background, so it isn't shown again. Play puts the player under this header (assets/js/site.js). {%- endcomment %}
-            <div class="release-actions">
-                <button class="release-play" type="button" data-video-play="release-video">Play</button>
-                {% include elements/release-links.html links=page.links %}
-            </div>
-            {%- endif %}
-        </div>
-    </header>
-
-    {%- comment -%} Video, links and lyrics. Shared with posts that embed this release. {%- endcomment -%}
-    {% include elements/release.html cover_shown=true %}
+    {%- comment -%} Player and lyrics. Shared with posts that show this release. {%- endcomment -%}
+    {% include elements/release.html heading="h1" %}
 
     {% include projects/neighbors.html %}
 

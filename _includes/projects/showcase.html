@@ -15,7 +15,7 @@ that a crop would cut into.
         <ul class="deck-track" tabindex="0">
             {%- for project in showcase_newest %}
             <li class="deck-slide{% unless project.banner %} is-whole{% endunless %}{% if forloop.first %} is-current{% endif %}" id="show-{{ forloop.index }}">
-                <a href="{{ project.external_url | default: project.url | relative_url }}" tabindex="-1"><img src="{{ project.banner | default: project.image | thumb: 1200 }}" alt="{{ project.name | escape }}"{% if forloop.index > 2 %} loading="lazy"{% endif %}></a>
+                <a href="{{ project.external_url | default: project.url | relative_url }}" tabindex="-1"><img src="{{ project.banner | default: project.image | thumb: 1200 }}" alt="{{ project.name | escape }}"{% if forloop.index > 2 %} loading="lazy"{% endif %}>{% if project.in_development %}{% assign dev_picture = project.banner | default: project.image | thumb: 1200 %}{% include elements/in-development.html src=dev_picture %}{% endif %}</a>
             </li>
             {%- endfor %}
         </ul>

@@ -16,7 +16,7 @@ is the `parent: music` line on those two in `_data/sections.yml`.
 | show               | `_posts/kpresto/`, tag `Shows` | K Presto Shows tab                   |
 | navbar tab         | `pages/<department>/`        | set `title`, `weight` and `permalink`  |
 
-Front matter is the same as it always was. To move something to another
+To move something to another
 department, move the file.
 
 To show a project or post in more than one department, keep it in its home
@@ -103,7 +103,6 @@ The Lite / Kouncil feature table is `_data/kouncil_features.yml`.
 
 The pictures are in `docs/assets/images/projects/kouncil/product/`. The
 background cuts (`bg_<section>_<n>_w` / `_t`, `.mp4` and poster `.jpg`) and
-`_data/kouncil_backdrops.yml` (how many each section has) are made by
-`web_loops.py` in `Documents/Kouncil_Marketing/tools/`. The `fb_*` screenshots
-are the FROGBONES album judged by the Industrial Metal profile, filmed with the
-app's `tools/film_tab.py` (`Kouncil_Marketing/tools/film_frogbones.sh` has the track list).
+`_data/kouncil_backdrops.yml` (how many each section has) belong together. The
+`fb_*` screenshots are the FROGBONES album judged by the Industrial Metal
+profile.

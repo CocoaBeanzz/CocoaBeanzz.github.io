@@ -3,6 +3,7 @@ layout: release
 name: "Fallen"
 released: 2024-05-21
 image: /docs/assets/images/albums/Fallen.png
+soundcloud: tracks/1835896413
 youtube: JQ5jCnLX_b0
 links:
   - { label: "Spotify", url: "https://open.spotify.com/track/6XxFlKucR9E8P6P2raq0UR" }

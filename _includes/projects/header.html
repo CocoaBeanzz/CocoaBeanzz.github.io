@@ -10,6 +10,7 @@ by elements/project.html when a post shows the project.
     cover: /docs/assets/.../title.png                      # the picture. Left out, `image` is used
     links:                                                 # buttons
       - { label: "Free on itch.io", url: "https://..." }
+    in_development: true                                   # not out yet: a notice here, a tag on its tiles. Remove at release
     steam: 2865360                                         # app id, shows the store widget
 
 Pass embed="true" inside a post, which has its own title and cover.
@@ -59,6 +60,9 @@ Pass embed="true" inside a post, which has its own title and cover.
 {%- else %}
 </div>
 {%- endunless %}
+{%- if top.in_development %}
+<p class="dev-notice"><b>In development</b><span>Details subject to change</span></p>
+{%- endif %}
 {%- if top.steam %}
 {% include elements/steam-widget.html id=top.steam %}
 {%- endif %}

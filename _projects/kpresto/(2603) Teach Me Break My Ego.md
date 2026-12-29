@@ -3,6 +3,7 @@ layout: release
 name: "Teach Me, Break My Ego_"
 released: 2026-03-14
 image: /docs/assets/images/albums/TeachMeBreakMyEgo.jpg
+soundcloud: playlists/2206406243
 youtube: VORiB10pAAQ
 youtube_playlist: OLAK5uy_lxOJFJwRGcQlrwNgvtVyWhZbsheMMfRh8
 links:
@@ -14,4 +15,3 @@ links:
 tags: [Releases, Highlight]
 ---
 
-<!-- PLACEHOLDER: lyrics. Type them below this line, one line of the song per line, with a blank line between verses. For a release with several tracks, start each track with "## Track name". -->

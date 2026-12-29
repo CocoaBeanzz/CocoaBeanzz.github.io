@@ -348,12 +348,39 @@ body .katex-display > .katex { font-size: 1.21em; }
     border: 0;
   }
 
+  // Takeaways and asides, louder than the text around them. The frame and the
+  // bar are in _detail.scss.
   blockquote {
-    margin: 2rem 0;
-    padding: 0.25rem 0 0.25rem 1.25rem;
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem 1.5rem 2.25rem;
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1.5;
+
+    strong {
+      color: #fff;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 767.98px) {
+      padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+      font-size: 1.15rem;
+    }
+  }
+
+  // A quote inside one has a plain line, so frames never nest.
+  blockquote blockquote {
+    margin: 1.25rem 0;
+    padding: 0 0 0 1.25rem;
     border-left: 1px solid var(--lit);
-    color: var(--text-dim);
-    font-size: 1.15rem;
+    font-size: inherit;
   }
 
   pre {
@@ -1167,56 +1194,12 @@ body .katex-display > .katex { font-size: 1.21em; }
 }
 
 // ---------------------------------------------------------------------------
-// Release page (_layouts/release.html)
-// Title, the embed as the centerpiece, where to listen, then lyrics.
+// Release page (_layouts/release.html): its texts. The player is in
+// _player.scss.
 // ---------------------------------------------------------------------------
 
-// The artwork, whole, beside the title.
-.release-header {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: end;
-  --column-gap: clamp(1.5rem, 5vw, 4rem);
-  gap: var(--column-gap);
-  margin: clamp(2rem, 5vw, 4rem) 0;
-
-  // A line from the foot of the cover, under the title, and up at 45 degrees.
-  > :last-child {
-    position: relative;
-    padding-bottom: 1.5rem;
-
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: calc(-1 * var(--column-gap));
-      width: calc(100% + var(--column-gap));
-      @include leader-line;
-    }
-  }
-
-  @media (max-width: 575.98px) {
-    --column-gap: 0px;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.5rem;
-  }
-}
-
-.release-cover {
-  position: relative;
-
-  img {
-    display: block;
-    width: 100%;
-  }
-}
-
 // As large as its longest line allows (`--letters`, from _layouts/release.html),
-// so a short name fills the width beside the cover.
-.release-header > :last-child {
-  container-type: inline-size;
-}
-
+// so a short name fills the width beside the cover (.player-side, _player.scss).
 .release-title {
   margin: 0;
   font-size: clamp(2.25rem, calc(142cqi / var(--letters)), 11rem);
@@ -1232,51 +1215,6 @@ body .katex-display > .katex { font-size: 1.21em; }
   font-family: var(--mono);
 }
 
-// What to do with it: Play, then where else to listen.
-.release-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-
-  .link-buttons {
-    margin: 0;
-
-    p {
-      justify-content: flex-start;
-    }
-  }
-}
-
-.release-play {
-  @include cut-corner;
-  padding: 0.65rem 2rem;
-  border: 0;
-  background-color: var(--accent);
-  color: #fff;
-  font-family: var(--sans);
-  font-weight: 700;
-
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 0.6em;
-    height: 0.75em;
-    margin-right: 0.6em;
-    background-color: currentColor;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-
-  &:hover {
-    background-color: #fff;
-    color: #000;
-  }
-}
-
-.release-centerpiece .video {
-  margin: 0;
-}
-
 // A release embedded in a post sits in the post's own text column. Give it
 // room, and stop the post's heading styles restyling the Lyrics label.
 .markdown-body .release-body {
@@ -1286,24 +1224,6 @@ body .katex-display > .katex { font-size: 1.21em; }
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
-  }
-}
-
-// SoundCloud player (_includes/elements/soundcloud.html). Square, because
-// cover art is square and the artwork player crops it to the frame's shape.
-// Capped in width so it does not grow taller than the screen.
-.soundcloud-embed {
-  display: block;
-  width: calc(min(100%, 640px));
-  height: auto;
-  aspect-ratio: 1 / 1;
-  margin: 0 auto;
-  border: 0;
-
-  &.is-bar {
-    width: 100%;
-    height: 166px;
-    aspect-ratio: auto;
   }
 }
 
@@ -1332,17 +1252,6 @@ body .katex-display > .katex { font-size: 1.21em; }
   > :last-child {
     margin-bottom: 0;
   }
-}
-
-// Artwork standing in for a release that has no video.
-.release-art {
-  display: block;
-  width: min(100%, 640px);
-  margin: 0 auto;
-}
-
-.release-links p {
-  justify-content: center;
 }
 
 .release-lyrics {
@@ -1680,11 +1589,6 @@ body .katex-display > .katex { font-size: 1.21em; }
     top: 2rem;
     align-self: start;
   }
-}
-
-// The shop card of a product (Ko-fi, through iframely).
-.markdown-body .iframely-embed {
-  margin: 1.5rem 0;
 }
 
 // A picture that opens in full (_plugins/article.rb).
