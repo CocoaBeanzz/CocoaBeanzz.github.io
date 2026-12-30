@@ -1,0 +1,21 @@
+# Response headers Cloudflare Pages adds. Published because _config.yml lists
+# this file under `include`.
+#
+# The Kouncil manual is also kept per version and as a print layout, all the
+# same text. These name the current one as the copy to list.
+/docs/kouncil/manual/
+  Link: <https://kaud.io/docs/kouncil/manual/>; rel="canonical"
+/docs/kouncil/manual/print
+  Link: <https://kaud.io/docs/kouncil/manual/>; rel="canonical"
+/docs/kouncil/manual/:version/
+  Link: <https://kaud.io/docs/kouncil/manual/>; rel="canonical"
+#
+# Browsers check with the server for every file on every visit unless told
+# otherwise. These two kinds never change under the same address: a small
+# picture has its original's size in its name (_plugins/thumbs.rb), and a new
+# font gets a new name. They are kept for a year. Give a changed font file a
+# new name too, or returning visitors keep the old one.
+/docs/assets/images/thumbs/*
+  Cache-Control: public, max-age=31536000, immutable
+/docs/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

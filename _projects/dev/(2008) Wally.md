@@ -5,6 +5,8 @@ tools: [Hardware]
 tags: [Audio]
 image: /docs/assets/images/projects/wally/wally-on-5.jpg
 description: Simple analog wobble synthesizer.
+seo_title: "Wally the Wobblesynth: Analog Wobble Synth | K Preston"
+seo_description: "A handheld, fully analog synthesizer for early dubstep wobble sounds. Schematic, manual and quick start guide."
 logo: /docs/assets/images/projects/wally/wally-title.png
 genre: Hardware, Synthesizer, Standalone
 cover: "/docs/assets/images/projects/wally/wally-on-5.jpg"

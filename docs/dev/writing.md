@@ -112,3 +112,24 @@ The other drawings have settings in the same place: the footer's text, the spect
 A contents list, header or Blog Posts section written into a page by hand is kept as it is and not added twice.
 
 The shorthands are in `_plugins/article.rb`, the project header in `_includes/projects/header.html`.
+
+## Search results
+
+Three lines at the top of a file decide how a page looks in Google.
+
+| Line | What it is |
+|---|---|
+| `description` | the sentence under the title, up to 160 characters. Tiles show it too |
+| `seo_title` | the title in Google and the browser tab, up to about 60 characters. The page keeps its own |
+| `seo_description` | the sentence in Google when the tile should say something else |
+
+For `seo_title`, write what somebody would type who has never heard of the project. "Kouncil: Where the Thresholds Come From" is a good title for a reader who is already here, and "Mastering Rules of Thumb vs. 2,499 Released Masters" is one that a stranger can find.
+
+- Put the subject first and leave the project's name for the end, or out.
+- One page per question. Two articles about the same thing compete with each other.
+- Link the article to one or two related ones in a sentence, with words that say what is there.
+- Describe pictures between the `[` and `]`. Image search reads that.
+- Never rename or delete a published file without adding its old address to `legacy_redirects` in `_config.yml`.
+- Run `scripts/check_seo.bat` before publishing.
+
+Releases and shows can go without any of these. They get theirs from their date, links and venue. The rest is in `build_info.md` under "Search engines".

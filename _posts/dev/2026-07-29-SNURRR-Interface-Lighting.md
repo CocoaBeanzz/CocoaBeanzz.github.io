@@ -4,6 +4,7 @@ date: 2026-07-29
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "A lighting system for a 2D plugin interface, where active controls emit light and the edges around them reflect it."
+seo_title: "Real-Time Lighting for Audio Plugin Interfaces"
 image: /docs/assets/images/projects/SNURRR/posts/lighting/light-off-and-on.png
 also_in: [tools]
 ---

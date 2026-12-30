@@ -5,6 +5,8 @@ date: 2026-10-05
 tags: [Audio Programming, Tech, Python, Data, Tech Overview]
 project: "Kouncil"
 description: "Why every pass/fail line in Kouncil is measured from 2,499 released masters instead of written from rules of thumb."
+seo_title: "Mastering Rules of Thumb vs. 2,499 Released Masters"
+seo_description: "DR8, 9 dB PLR, no clipped samples: how common mastering rules hold up when measured against 2,499 released records, and what Kouncil uses instead."
 image: /docs/assets/images/projects/kouncil/product/dlg_profiles.jpg
 also_in: [dev]
 ---

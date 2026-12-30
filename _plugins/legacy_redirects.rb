@@ -9,6 +9,11 @@
 #
 # Other moved pages (/shows/, /about/, ...) are listed by hand under
 # `legacy_redirects` in _config.yml as `old address: new address`.
+#
+# Each redirect is written twice. Cloudflare Pages reads the _redirects file
+# and answers with a real 301, which hands an old address's search ranking to
+# the new one. The redirect page covers the local server, which doesn't know
+# that file.
 module Jekyll
   class LegacyRedirectPage < PageWithoutAFile
     # legacy_url: site-root-relative address the stub is served at.
@@ -21,16 +26,13 @@ module Jekyll
       super(site, site.source, File.dirname(file_path), File.basename(file_path))
 
       self.data = { "layout" => nil, "permalink" => legacy_url }
-      # Meta refresh because GitHub Pages cannot send real 301s. The canonical
-      # link tells search engines which address to keep.
       self.content = <<~HTML
         <!DOCTYPE html>
         <html lang="en">
         <head>
           <meta charset="utf-8">
-          <link rel="canonical" href="#{target_url}">
+          <link rel="canonical" href="#{PublicAddress.of(site, target_url)}">
           <meta http-equiv="refresh" content="0; url=#{target_url}">
-          <meta name="robots" content="noindex">
           <title>#{target_url}</title>
         </head>
         <body>
@@ -41,10 +43,26 @@ module Jekyll
     end
   end
 
+  # The _redirects file: "old new 301" on each line.
+  class RedirectsFile < PageWithoutAFile
+    def initialize(site, redirects)
+      super(site, site.source, "", "_redirects")
+      self.data = { "layout" => nil, "permalink" => "/_redirects" }
+      self.content = redirects.flat_map do |old, target|
+        # /about/ is also asked for as /about. "/" itself has no short form.
+        [old, old.delete_suffix("/")].uniq.reject(&:empty?).map do |from|
+          "#{from} #{PublicAddress.of(site, target)} 301\n"
+        end
+      end.join
+    end
+  end
+
   class LegacyRedirectGenerator < Generator
     safe true
 
     def generate(site)
+      redirects = {}
+
       # Projects and posts: the old address is the new one minus its
       # leading /<department>.
       (site.collections["projects"].docs + site.posts.docs).each do |doc|
@@ -54,12 +72,15 @@ module Jekyll
         legacy_url = doc.url.sub(%r{\A/#{Regexp.escape(section)}(?=/)}, "")
         next if legacy_url == doc.url
 
-        site.pages << LegacyRedirectPage.new(site, legacy_url, doc.url)
+        redirects[legacy_url] = doc.url
       end
 
-      (site.config["legacy_redirects"] || {}).each do |legacy_url, target_url|
+      redirects.merge!(site.config["legacy_redirects"] || {})
+
+      redirects.each do |legacy_url, target_url|
         site.pages << LegacyRedirectPage.new(site, legacy_url, target_url)
       end
+      site.pages << RedirectsFile.new(site, redirects)
     end
   end
 end

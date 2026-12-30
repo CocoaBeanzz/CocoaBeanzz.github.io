@@ -6,6 +6,7 @@ project: K Presto
 style: border
 color: danger
 description: "A detailed walkthrough of the live bass setup used for the Rage Before the Storm tour."
+seo_title: "Live Bass Rig Walkthrough: Numark Orbit and FX Chain | K Presto"
 image: "/docs/assets/images/projects/k-presto/posts/rbts-bass/bass.jpg"
 ---
 

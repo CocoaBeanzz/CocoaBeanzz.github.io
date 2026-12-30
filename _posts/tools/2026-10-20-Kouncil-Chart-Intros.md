@@ -5,6 +5,7 @@ date: 2026-10-20
 tags: [Python, Tech, Tech Overview, Data Visualization]
 project: "Kouncil"
 description: "Bars that grow, curves that rise, heatmaps that fill in: how Kouncil animates its charts in while rendering each one only once."
+seo_title: "Fast Matplotlib Animation Without Redrawing the Chart"
 image: /docs/assets/images/projects/kouncil/posts/chart-intros/intro-frames.png
 also_in: [dev]
 ---

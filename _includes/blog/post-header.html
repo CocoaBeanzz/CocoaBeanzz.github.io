@@ -13,7 +13,7 @@ sorting flag, not a topic, so it is not shown.
 {%- assign read_minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
 <header class="post-header{% if show_cover %} has-cover{% endif %}">
   {%- if show_cover %}
-  <div class="post-picture" id="page-picture"><img src="{{ page.image | thumb: 960 }}" alt=""></div>
+  <div class="post-picture" id="page-picture"><img src="{{ page.image | thumb: 960 }}" alt="" fetchpriority="high"></div>
   {%- endif %}
   <div class="post-heading">
     <h1 class="post-title{% if page.title.size > 27 %} is-long{% endif %}"><span>{{ page.title }}</span></h1>

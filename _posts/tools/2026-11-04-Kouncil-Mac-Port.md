@@ -4,6 +4,7 @@ date: 2026-11-04
 tags: [Python, Tech, Tech Overview]
 project: "Kouncil"
 description: "What porting Kouncil from Windows to macOS took, written down so the next Tkinter port goes faster, for me and maybe for you."
+seo_title: "Porting a Tkinter App from Windows to macOS"
 image: /docs/assets/images/projects/kouncil/posts/mac-port/thumb.png
 also_in: [dev]
 ---

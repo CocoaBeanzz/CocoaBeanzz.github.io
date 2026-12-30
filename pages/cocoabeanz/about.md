@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /cocoabeanz/about/
 weight: 6
+description: "CocoaBeanz is K Preston, who writes game soundtracks of all genres and experimental music, free to download on SoundCloud."
 ---
 
 <div class="about-intro bleed">

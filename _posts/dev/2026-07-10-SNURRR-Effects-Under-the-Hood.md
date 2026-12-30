@@ -6,6 +6,8 @@ updated: 2026-12-29
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "A walkthrough of SNURRR's six effects and the DSP behind how each of them sounds."
+seo_title: "Drum Effects DSP: Resonator, Disperser, Clipper and OTT"
+seo_description: "How six drum effects work inside: expander, resonator, disperser, clipper, OTT and space, with level curves and audio examples."
 image: /docs/assets/images/projects/SNURRR/posts/effects/disperser.png
 also_in: [tools]
 ---

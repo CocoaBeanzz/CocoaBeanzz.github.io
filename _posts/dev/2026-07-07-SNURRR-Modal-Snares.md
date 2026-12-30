@@ -6,6 +6,8 @@ updated: 2026-12-29
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "A modal synthesis engine for snares, with separate models for the drum head, shell, and wires."
+seo_title: "Modal Synthesis of a Snare: Head, Shell and Wires"
+seo_description: "A modal synthesis engine for snare drums, with separate models for the drum head, shell and wires."
 image: /docs/assets/images/projects/SNURRR/posts/modal/modal-graph.png
 also_in: [tools]
 ---

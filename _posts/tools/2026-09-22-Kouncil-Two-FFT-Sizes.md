@@ -5,6 +5,7 @@ date: 2026-09-22
 tags: [Audio Programming, DSP, Tech, Python, Tech Overview]
 project: "Kouncil"
 description: "Why Kouncil's spectrum draws its low end from a second, eight times longer FFT, and the 9 dB correction that makes the two meet."
+seo_title: "Spectrum Analyzer Low-End Resolution: Using Two FFT Sizes"
 image: /docs/assets/images/projects/kouncil/posts/two-ffts/low-end-two-resolutions.png
 also_in: [dev]
 ---

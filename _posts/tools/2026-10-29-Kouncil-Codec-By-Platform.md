@@ -4,6 +4,8 @@ date: 2026-10-29
 tags: [Audio, Mastering, Streaming, Data]
 project: "Kouncil"
 description: "The codec each streaming platform turns your master into, which of them have a lossless tier, and the Bluetooth step that comes after all of them."
+seo_title: "Which Audio Codec Does Each Streaming Service Use?"
+seo_description: "Codecs and bitrates of Spotify, Apple Music, YouTube, Tidal, Amazon Music, Deezer, Qobuz and SoundCloud, which have lossless, and how far each genre's true peak rises."
 image: /docs/assets/images/projects/kouncil/posts/codecs/codec_by_platform.png
 ---
 {%- assign fig = '/docs/assets/images/projects/kouncil/posts/codecs/' | relative_url -%}
@@ -13,6 +15,7 @@ Overview
 The Table
 Lossless Is Opt-In
 Then Bluetooth
+True Peak Overshoot
 What to Do With It
 {% endcapture %}
 {% include elements/list.html title="" type="toc" %}
@@ -66,6 +69,19 @@ Whatever the app plays, wireless headphones encode it again before it reaches yo
 So a lossless stream over AirPods is AAC, and an Apple Music stream over AirPods is AAC encoded twice.
 For most listeners most of the time, the last codec in the chain is the one in their headphones.
 
+### **True Peak Overshoot**
+The tracks behind [Kouncil's genre profiles](/tools/blog/How-The-Profiles-Were-Built) all went through eight of these encodes and decodes, so I can say how far the peaks actually move.
+Taking the worst codec for each track, the typical rise is 1.4 dB in genres with a median above -14 LUFS and 0.4 dB in the quieter ones.
+A limiter lines up a dense master's peaks right under its ceiling, so almost any change to the waveform pushes some of them over it.
+
+<img src="{{ '/docs/assets/images/projects/kouncil/posts/loudness/codec-true-peak-rise.png' | relative_url }}" alt="Scatter chart of 85 genres. The true peak rise stays under 1 dB up to about -13 LUFS, then climbs to 2.6 dB for K-pop">
+Median loudness against median true peak rise in the worst codec. Each dot is one of 85 genres.
+{: .figure-caption}
+
+Spotify asks for a true peak under -1 dBTP, or under -2 dBTP if the master is louder than -14 LUFS, and these numbers support the split.
+2 dB covers the median of all but eight genres, though in 37 of the 51 louder ones, one track in ten still rises further than that.
+An overshoot only clips when normalization is off or the decoder's output is converted to integers before the gain is applied, and you can't control either from the master.
+
 ### **What to Do With It**
 You can't choose a listener's codec, but you can check what each one does to your master before you release it.
 Every codec handles a dense, limited master a little differently: how far the true peak climbs, how much pre-echo smears the transients, how much the stereo image narrows.
@@ -74,4 +90,4 @@ Every codec handles a dense, limited master a little differently: how far the tr
 You can listen to every version, and to only what each codec changed.
 Most masters come through fine. The point is knowing which of yours don't, while you can still do something about it.
 
-Sources: [Spotify audio quality](https://support.spotify.com/us/article/audio-quality/), [Spotify loudness normalization](https://support.spotify.com/au/artists/article/loudness-normalization/), [Spotify Lossless launch](https://alternativeto.net/news/2025/9/spotify-finally-launches-lossless-audio-streaming-for-all-premium-users-at-no-extra-cost/).
+Sources: [Spotify audio quality](https://support.spotify.com/us/article/audio-quality/), [Spotify loudness normalization](https://support.spotify.com/au/artists/article/loudness-normalization/), [Spotify true peak recommendation](https://support.spotify.com/us/artists/article/track-not-as-loud-as-others/), [Spotify Lossless launch](https://alternativeto.net/news/2025/9/spotify-finally-launches-lossless-audio-streaming-for-all-premium-users-at-no-extra-cost/).

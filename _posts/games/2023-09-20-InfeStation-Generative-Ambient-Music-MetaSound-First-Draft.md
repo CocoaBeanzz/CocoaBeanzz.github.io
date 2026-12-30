@@ -6,6 +6,7 @@ project: InfeStation
 style: border
 color: danger
 description: "Building a generative ambient horror soundtrack with MetaSounds in Unreal Engine 5."
+seo_title: "Generative Ambient Music with MetaSounds in UE5: First Draft"
 image: "/docs/assets/images/projects/infestation/posts/InfeStation-Generative-Ambient-Music-MetaSound-First-Draft/postpreview.png"
 also_in: [dev]
 ---

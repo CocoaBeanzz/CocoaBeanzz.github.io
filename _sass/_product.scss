@@ -22,19 +22,20 @@
 //      to the screen; the masthead over it uses the header grammar of the
 //      app and of kaud.io (a wordmark, a rule, two lines beside it).
 
-// The app's faces (fontlib.py): the manual already serves them and three of
-// the characters' hands; Vexie's is under assets.
-$kp-fonts: "/docs/kouncil/manual/fonts/";
-@font-face { font-family: "Kouncil Serif"; src: url("#{$kp-fonts}LiberationSerif-Bold.ttf"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Kouncil Serif"; src: url("#{$kp-fonts}LiberationSerif-Regular.ttf"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Kouncil Sans"; src: url("#{$kp-fonts}DINish/DINish-Regular.ttf"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Kouncil Sans"; src: url("#{$kp-fonts}DINish/DINish-Bold.ttf"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Kouncil Mono"; src: url("#{$kp-fonts}Iosevka_Term/IosevkaTerm-Regular.ttf"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Kouncil Mono"; src: url("#{$kp-fonts}Iosevka_Term/IosevkaTerm-Bold.ttf"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Kouncil Taylor"; src: url("#{$kp-fonts}Patrick_Hand/PatrickHand-Regular.ttf"); font-display: swap; }
-@font-face { font-family: "Kouncil Vexie"; src: url("/docs/assets/fonts/Coming_Soon/ComingSoon-Regular.ttf"); font-display: swap; }
-@font-face { font-family: "Kouncil Kate"; src: url("#{$kp-fonts}Architects_Daughter/ArchitectsDaughter-Regular.ttf"); font-display: swap; }
-@font-face { font-family: "Kouncil K0ndukt0r"; src: url("#{$kp-fonts}Share_Tech/ShareTech-Regular.ttf"); font-display: swap; }
+// The app's faces (fontlib.py). The first three are the site's own, from the
+// folder $site-fonts names in _fonts.scss, so a visitor loads each only once.
+// The rest are the characters' handwriting.
+$kp-fonts: "/docs/assets/fonts/kouncil/";
+@font-face { font-family: "Kouncil Serif"; src: url("#{$site-fonts}LiberationSerif-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Kouncil Serif"; src: url("#{$site-fonts}LiberationSerif-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kouncil Sans"; src: url("#{$site-fonts}DINish-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kouncil Sans"; src: url("#{$site-fonts}DINish-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Kouncil Mono"; src: url("#{$site-fonts}IosevkaTerm-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kouncil Mono"; src: url("#{$site-fonts}IosevkaTerm-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Kouncil Taylor"; src: url("#{$kp-fonts}PatrickHand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kouncil Vexie"; src: url("#{$kp-fonts}ComingSoon-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kouncil Kate"; src: url("#{$kp-fonts}ArchitectsDaughter-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kouncil K0ndukt0r"; src: url("#{$kp-fonts}ShareTech-Regular.woff2") format("woff2"); font-display: swap; }
 
 .kp {
   // The Kouncil skin.

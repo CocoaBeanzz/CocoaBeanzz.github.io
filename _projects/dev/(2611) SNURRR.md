@@ -8,6 +8,7 @@ tools: [C++, iPlug2, DSP, VST3]
 tags: [Audio, Instrument, Tool]
 image: /docs/assets/images/projects/SNURRR/snurrr-sampler-page.png
 description: Snare and texture instrument built on spectral phase randomization, with two samplers, a synthesized body and a drum decomposer.
+seo_title: "SNURRR: Snare Synth and Texture Plugin (VST3, CLAP, AAX)"
 cover: /docs/assets/images/projects/SNURRR/snurrr-sampler-page.png
 ---
 

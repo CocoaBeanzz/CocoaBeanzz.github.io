@@ -21,13 +21,13 @@ Pass embed="true" inside a post, which has its own title and cover.
 {%- if top.banner %}
 {%- assign banner_depth = top.banner | depth %}
 <header class="hero bleed project-hero project-top">
-  <div class="hero-frame" id="page-picture"><img class="hero-image is-showing"{% if banner_depth %} data-depth="{{ banner_depth | relative_url }}"{% endif %} src="{{ top.banner | thumb: 1920 }}" srcset="{{ top.banner | thumb: 1200 }} 1200w, {{ top.banner | thumb: 1920 }} 1920w" sizes="100vw" alt=""></div>
+  <div class="hero-frame" id="page-picture"><img class="hero-image is-showing"{% if banner_depth %} data-depth="{{ banner_depth | relative_url }}"{% endif %} src="{{ top.banner | thumb: 1920 }}" srcset="{{ top.banner | thumb: 800 }} 800w, {{ top.banner | thumb: 1200 }} 1200w, {{ top.banner | thumb: 1920 }} 1920w" sizes="100vw" alt="" fetchpriority="high"></div>
   <script type="module" src="{{ '/assets/js/banner-depth.js' | relative_url }}"></script>
   <div class="hero-intro"><div>
 {%- else %}
 <header class="post-header project-top{% if top_cover %} has-cover{% endif %}">
   {%- if top_cover %}
-  <div class="post-picture" id="page-picture"><img src="{{ top_cover | thumb: 960 }}" alt=""></div>
+  <div class="post-picture" id="page-picture"><img src="{{ top_cover | thumb: 960 }}" alt="" fetchpriority="high"></div>
   {%- endif %}
   <div class="post-heading">
 {%- endif %}

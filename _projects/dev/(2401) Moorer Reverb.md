@@ -5,6 +5,8 @@ tools: [C++, JUCE, DSP]
 tags: [Audio, Tool, Highlight]
 image: /docs/assets/images/projects/moorer-reverb/moorer-1.png
 description: Realtime delay-based stereo reverb.
+seo_title: "Moorer Reverb in C++ and JUCE: Principle and Design"
+seo_description: "A real-time stereo reverb in C++ after James A. Moorer's paper About This Reverberation Business, with lowpass comb and allpass filters."
 genre: Software, Effect, Standalone
 cover: "/docs/assets/images/projects/moorer-reverb/moorer-1.png"
 ---

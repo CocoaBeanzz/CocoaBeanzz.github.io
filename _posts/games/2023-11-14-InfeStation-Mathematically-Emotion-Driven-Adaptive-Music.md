@@ -6,6 +6,8 @@ project: InfeStation
 style: border
 color: danger
 description: "Generative music driven by an emotional algorithm."
+seo_title: "Emotion-Driven Adaptive Music: The PAD Model in MetaSounds"
+seo_description: "Generative game music driven by the PAD model of emotion (pleasure, arousal, dominance), built with MetaSounds in Unreal Engine 5 for InfeStation."
 image: "/docs/assets/images/projects/infestation/posts/InfeStation-Mathematically-Emotion-Driven-Adaptive-Music/InfeStation_e_11_edit.png"
 also_in: [dev]
 ---

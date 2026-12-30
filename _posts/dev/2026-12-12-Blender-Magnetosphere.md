@@ -5,6 +5,8 @@ date: 2026-12-12
 image: /docs/assets/images/projects/magnetosphere/final-frame.jpg
 tags: [Blender, Geometry Nodes, Audio Programming, Tech, Tech Overview]
 description: "A 3D take on the iconic iTunes visualizer in Blender 5.3 with Geometry Nodes."
+seo_title: "iTunes Magnetosphere Visualizer in Blender Geometry Nodes"
+seo_description: "A breakdown of a 3D recreation of the iTunes Magnetosphere visualizer in Blender 5.3 Geometry Nodes: audio analysis, particle simulation, trails and materials."
 ---
 
 ## Overview

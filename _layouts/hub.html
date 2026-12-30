@@ -27,7 +27,7 @@ logo as a way back to kaud.io.
         {% for hub_section in hub_sections %}
         {%- assign hub_children = site.data.sections | where: "parent", hub_section.id %}
         <div class="hub-panel">
-            <img class="hub-panel-image" src="{{ hub_section.hero | thumb: 1920 | relative_url }}" srcset="{{ hub_section.hero | thumb: 1200 | relative_url }} 1200w, {{ hub_section.hero | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""
+            <img class="hub-panel-image" src="{{ hub_section.hero | thumb: 1920 | relative_url }}" srcset="{{ hub_section.hero | thumb: 800 | relative_url }} 800w, {{ hub_section.hero | thumb: 1200 | relative_url }} 1200w, {{ hub_section.hero | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""{% if forloop.first %} fetchpriority="high"{% endif %}
                  {%- if hub_section.hero_position %} style="object-position: {{ hub_section.hero_position }};"{% endif %}>
             {%- unless forloop.first %}<span class="hub-trace"></span>{% endunless %}
             <div class="hub-panel-text">

@@ -6,6 +6,8 @@ updated: 2026-12-29
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "How SNURRR's spectral processor turns a slice of audio into a seamless texture with a single FFT."
+seo_title: "Random-Phase FFT Textures: Turn Any Sound into a Loop"
+seo_description: "How to turn a slice of audio into a seamless texture with one FFT: keep the magnitude spectrum, randomize the phases, invert. With audio examples."
 image: /docs/assets/images/projects/SNURRR/posts/smurrr/smurrr-page.png
 also_in: [tools]
 ---

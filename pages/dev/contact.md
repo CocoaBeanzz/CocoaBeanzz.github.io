@@ -3,6 +3,7 @@ layout: page
 title: Contact
 permalink: /dev/contact/
 weight: 5
+description: "Contact K Preston about audio programming, game audio and music."
 ---
 
 <div class="about-intro bleed">

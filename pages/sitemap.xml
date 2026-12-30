@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+{%- comment -%}
+Every page search engines should list, at its public address. Left out:
+redirect pages (no layout), feeds, pages with `noindex: true`, links to other
+sites, and posts that only embed a project page (_plugins/public_address.rb).
+Announced in robots.txt. A page's cover is listed with it for image search, as
+the same small copy link previews use.
+{%- endcomment -%}
+{%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{%- for entry in site.html_pages %}
+{%- if entry.layout and entry.noindex != true and entry.external_url == nil %}
+<url><loc>{{ entry.url | public_url | xml_escape }}</loc>{% if entry.image %}<image:image><image:loc>{{ entry.image | thumb: 1200, "jpg" | absolute_url | xml_escape }}</image:loc></image:image>{% endif %}</url>
+{%- endif %}
+{%- endfor %}
+{%- for entry in site.projects %}
+{%- if entry.noindex != true and entry.external_url == nil %}
+<url><loc>{{ entry.url | public_url | xml_escape }}</loc>{% if entry.image %}<image:image><image:loc>{{ entry.image | thumb: 1200, "jpg" | absolute_url | xml_escape }}</image:loc></image:image>{% endif %}</url>
+{%- endif %}
+{%- endfor %}
+{%- for entry in site.posts %}
+{%- if entry.canonical_path == entry.url and entry.noindex != true and entry.external_url == nil %}
+{%- assign changed = entry.updated | default: entry.date %}
+{%- assign changed_day = changed | date: "%Y%m%d" | plus: 0 %}
+<url><loc>{{ entry.url | public_url | xml_escape }}</loc>{% if changed_day <= today %}<lastmod>{{ changed | slice: 0, 10 }}</lastmod>{% endif %}{% if entry.image %}<image:image><image:loc>{{ entry.image | thumb: 1200, "jpg" | absolute_url | xml_escape }}</image:loc></image:image>{% endif %}</url>
+{%- endif %}
+{%- endfor %}
+<url><loc>{{ "/docs/kouncil/manual/" | public_url }}</loc></url>
+</urlset>

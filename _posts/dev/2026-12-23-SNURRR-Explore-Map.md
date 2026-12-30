@@ -4,6 +4,7 @@ date: 2026-12-23
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "A page for navigating mutations of a sound on a map, which are selected and arranged by analyzing their audio."
+seo_title: "Drum Sound Variations: Mutating and Mapping Presets"
 image: /docs/assets/images/projects/SNURRR/posts/explore/listened.png
 also_in: [tools]
 ---

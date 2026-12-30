@@ -5,6 +5,7 @@ tools: [Unity, FMOD Core]
 tags: [Video Game]
 genre: Platformer, Puzzle
 description: One sentence for tiles and link previews.
+seo_title: "What a stranger would search for"   # optional, see "Search results" in writing.md
 image: /docs/assets/images/projects/name/tile.png
 banner: /docs/assets/images/projects/name/screenshot.png   # optional, a wide screenshot for the showcase
 cover: /docs/assets/images/projects/name/cover.png   # optional, `image` is used without it

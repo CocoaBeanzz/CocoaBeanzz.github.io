@@ -1,6 +1,8 @@
 ---
 layout: default
 permalink: /kpresto/
+seo_title: "K Presto | Electronic Music with Metal and Baroque Influences"
+description: "K Presto is a lil bonk bonk rave frog who makes silly bouncy scratchy screamy thrashy electronic music with metal and baroque influences."
 ---
 
 {% capture hero_intro %}

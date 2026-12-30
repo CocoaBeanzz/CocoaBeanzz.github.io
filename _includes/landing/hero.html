@@ -29,7 +29,7 @@ the article or project it comes from and links there.
     <div class="hero-frame{% if section.heroes.size > 1 %} hero-slides{% endif %}" data-slideshow data-slideshow-interval="8000">
         {%- for hero in section.heroes %}
         {%- assign hero_depth = hero.image | depth %}
-        <img class="hero-image{% if forloop.first %} is-showing{% endif %}{% unless hero_depth %} is-flat{% endunless %}" src="{{ hero.image | thumb: 1920 | relative_url }}" srcset="{{ hero.image | thumb: 1200 | relative_url }} 1200w, {{ hero.image | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""{% if hero_depth %} data-depth="{{ hero_depth | relative_url }}"{% endif %} style="object-position: {{ hero.position }};"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        <img class="hero-image{% if forloop.first %} is-showing{% endif %}{% unless hero_depth %} is-flat{% endunless %}" src="{{ hero.image | thumb: 1920 | relative_url }}" srcset="{{ hero.image | thumb: 800 | relative_url }} 800w, {{ hero.image | thumb: 1200 | relative_url }} 1200w, {{ hero.image | thumb: 1920 | relative_url }} 1920w" sizes="100vw" alt=""{% if hero_depth %} data-depth="{{ hero_depth | relative_url }}"{% endif %} style="object-position: {{ hero.position }};"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
         {%- endfor %}
     </div>
     {%- comment -%} One label per image. Only the one of the image on show can be seen and reached (is-showing). {%- endcomment %}

@@ -5,6 +5,7 @@ date: 2026-12-26
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "Using the reassignment method to resolve fast pitch sweeps in the spectrogram of a drum."
+seo_title: "Reassigned Spectrograms for Drums and Fast Pitch Sweeps"
 image: /docs/assets/images/projects/SNURRR/posts/reassigned/discs.png
 also_in: [tools]
 ---

@@ -1,6 +1,8 @@
 ---
 layout: default
 permalink: /cocoabeanz/
+seo_title: "CocoaBeanz | Game Soundtracks and Experimental Music"
+description: "Game soundtracks of all genres and all kinds of fun experimental stuff by K Preston. Everything is free to download on SoundCloud."
 ---
 
 {% capture hero_intro %}

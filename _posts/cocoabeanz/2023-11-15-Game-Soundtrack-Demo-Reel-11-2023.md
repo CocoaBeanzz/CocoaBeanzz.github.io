@@ -1,5 +1,6 @@
 ---
 title: "Game Soundtrack Demo Reel (11/2023)"
+seo_title: "Game Composer Demo Reel, November 2023 | CocoaBeanz"
 date: 2023-11-15
 tags: [Composition, Sound Design, Highlight]
 project: Independent Music

@@ -5,6 +5,7 @@ date: 2026-12-29
 tags: [Audio Programming, DSP, Tech, C++, Tech Overview]
 project: "SNURRR"
 description: "Five spectral controls for SNURRR's random-phase textures, including partial phase randomization, noise separation, and cross-synthesis."
+seo_title: "Shaping Random-Phase Textures: Noise Split, Cross-Synthesis"
 image: /docs/assets/images/projects/SNURRR/posts/shaping/shape.png
 also_in: [tools]
 ---

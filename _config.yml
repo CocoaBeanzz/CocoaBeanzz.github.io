@@ -9,6 +9,9 @@ repository          : CocoaBeanzz/CocoaBeanzz.github.io     # Change to <your-us
 open_new_tab        : true                             # Opens external URLs in new tab (works for posts, projects and navbar only)
 future              : true
 
+include:
+  - _headers                                            # Jekyll skips names starting with _ unless listed
+
 exclude:
   - vendor
   - vendor/bundle
@@ -17,6 +20,10 @@ exclude:
 plugins:
   - jemoji
   - jekyll-readme-index
+
+### Stylesheet ###
+sass:
+  style: compressed                                     # smaller download. Use "expanded" to read the finished CSS
 
 ### Navbar Settings ###
 nav_exclude:                                            # The following paths are excluded from navbar
@@ -166,6 +173,16 @@ legacy_redirects:
   /blog/I-Wanna-Be-a-Frog-Ks-Bouncy-House-Remix-Out-Now-copy: /kpresto/blog/I-Wanna-Be-a-Frog-Ks-Bouncy-House-Remix-Out-Now
   /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Restrospective: /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Retrospective
   /blog/InfeStation-Generative-Ambient-Music-MetaSound-Restrospective: /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Retrospective
+  # Projects and posts that were renumbered, renamed or taken down. Search
+  # engines still list some of these. scripts/check_seo.rb names any more
+  # that go missing.
+  /projects/2403-moorer-reverb: /dev/projects/2401-moorer-reverb
+  /projects/1-infestation: /games/projects/2312-infestation
+  /projects/2504-cats-n-critters: /games/projects/2502-cats-n-critters
+  /blog/InfeStation-Generative-Combat-Music-MetaSound-Restrospective: /games/blog/InfeStation-Generative-Ambient-Music-MetaSound-Retrospective
+  /blog/K-Presto-BLiND-SanDiego: /kpresto/shows/
+  /kpresto/blog/K-Presto: /kpresto/about/
+  /tools/kouncil-beta/: /kouncil/download/
   /dev/projects/2610-kouncil: /tools/projects/2610-kouncil   # moved to Tools when it became a product page
   /kouncil/: https://tools.kaud.io/projects/2610-kouncil   # the address the posts give; the Worker answers first with a 301 once deployed
 

@@ -5,6 +5,7 @@ date: 2026-10-02
 tags: [Audio Programming, DSP, Tech, Python, Tech Overview]
 project: "Kouncil"
 description: "Letting a user drag a band-pass filter across a mastered track in real time: two ways it fails, and how Kouncil gets around both."
+seo_title: "Real-Time Band-Pass Filter Sweeps Without Clicks"
 image: /docs/assets/images/projects/kouncil/posts/band-audition/band-over-full-scale.png
 also_in: [dev]
 ---

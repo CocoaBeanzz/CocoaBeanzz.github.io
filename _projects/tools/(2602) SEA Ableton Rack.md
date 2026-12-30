@@ -4,6 +4,8 @@ role: Developer (Solo)
 tags: [Audio, Tool]
 image: /docs/assets/images/projects/sea-ableton-rack/thumb.png
 description: Spectral-Encoded Alphabet for Ableton Live.
+seo_title: "Write Letters in a Spectrogram: SEA Rack for Ableton Live"
+seo_description: "The whole alphabet as audio that spells itself out on a spectrogram, playable from C2 up in an Ableton Live rack."
 genre: Instrument, Ableton Rack
 cover: "/docs/assets/images/projects/sea-ableton-rack/thumb.png"
 links:
