@@ -209,17 +209,23 @@
   }
 }
 
-// Posts as entries: picture beside text, in two columns, the newest one large
+// Posts as entries: text with its picture on the right, in two columns, the newest one large
 // across the top. The blog listing (blog/index.html) and the band of posts on a
 // landing (blog/highlights.html), which puts the large one beside the others.
+//
+// Thumbnails come in every shape and are shown whole. They share the right
+// edge, so the space a narrow one leaves joins the end of the text lines, and
+// they share an area (--picture squared), so a cover and a wide chart weigh
+// the same.
 .post-entries {
+  --picture: 7.5rem; // the side of a square one
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 clamp(2rem, 4vw, 4rem);
 
   .tile {
     display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto 1fr;
     column-gap: 1.5rem;
     height: 100%;
@@ -229,8 +235,9 @@
 
   .tile-media {
     grid-row: 1 / -1;
+    grid-column: 2;
     align-self: start;
-    width: calc(min(100%, 7.9rem * var(--ratio, 1.33)));
+    width: calc(var(--picture) * min(1.7, sqrt(var(--ratio, 1.33)))); // the cap is for strips
     aspect-ratio: var(--ratio, 1.33);
     margin: 0;
     background: none;
@@ -239,11 +246,11 @@
   // Whole: many posts carry album covers and posters.
   .tile-image {
     object-fit: contain;
-    object-position: left top;
+    object-position: right top; // for pictures from other sites, whose shape isn't known
   }
 
   .tile > :not(.tile-media) {
-    grid-column: 2;
+    grid-column: 1;
   }
 
   .tile-title {
@@ -266,7 +273,7 @@
 
     .tile {
       // The picture in its own shape, the text right beside it.
-      grid-template-columns: calc(min(58%, 25rem * var(--ratio, 1.5))) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) calc(min(58%, 25rem * var(--ratio, 1.5)));
       grid-template-rows: auto auto 1fr;
       column-gap: clamp(2rem, 3.5vw, 3.5rem);
       padding: 0 0 3rem;
@@ -309,12 +316,9 @@
 
     .tile-media {
       grid-row: auto;
+      grid-column: 1;
       width: calc(min(100%, 36rem * var(--ratio, 1.5)));
       margin-bottom: 1.5rem;
-    }
-
-    .tile > :not(.tile-media) {
-      grid-column: 1;
     }
 
     .tile-title {
@@ -348,6 +352,7 @@
 
 @media (min-width: 992px) {
   .post-entries.by-year {
+    --picture: 9rem;
     grid-template-columns: minmax(0, 1fr);
 
     .listing-item {
@@ -357,7 +362,6 @@
 
     // Space keeps the rows apart. Only a new year gets a line.
     .tile {
-      grid-template-columns: 13rem minmax(0, 1fr);
       padding: 1.1rem 0;
       border: 0;
     }
@@ -427,12 +431,12 @@
 
 @media (max-width: 575.98px) {
   .post-entries {
+    --picture: 5.25rem;
+
     .tile {
-      grid-template-columns: 6.5rem minmax(0, 1fr);
       column-gap: 1rem;
       padding: 1.1rem 0;
     }
-
 
     .tile-title {
       font-size: 1.1rem;

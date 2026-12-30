@@ -2,7 +2,8 @@
 // matter). An angular frame with a white barrier-tape flag on it, the one solid
 // white mark on the site, so it can't be taken for a date or a genre. Not
 // purple: it is not a control.
-//   .dev-tag      on a picture: tiles, post entries, the showcase
+//   .dev-tag      on a picture: project tiles, the showcase
+//   .is-quiet     on it: the small version for posts about the project
 //   .dev-notice   across the project's own page (_includes/projects/header.html)
 
 // The frame is not finished either: its right side has gaps, at the height where
@@ -59,20 +60,12 @@ $tape: repeating-linear-gradient(-45deg, #fff 0 5px, #000 5px 10px);
   background-position: left, 0 0;
   clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0 100%);
 
-  // Pictures here are too small for the tape as well.
-  .post-entries .listing-item:not(.is-lead) & {
-    padding: 0.2rem 0.4rem;
+  // No tape, no cut corner.
+  &.is-quiet {
+    padding: 0.1rem 0.3rem;
     background: #fff;
-    font-size: 0.75rem;
-  }
-
-  // On a phone the lead entry's picture is as small as the rest.
-  @media (max-width: 575.98px) {
-    .post-entries .listing-item & {
-      padding: 0.15rem 0.35rem;
-      background: #fff;
-      font-size: 0.65rem;
-    }
+    clip-path: none;
+    font-size: 0.6rem;
   }
 
   .deck-showcase & {
@@ -108,6 +101,30 @@ $damage:
   "...............##=##"
   ".................#.#";
 
+// The same for posts, in finer blocks (32 across, 20 down) that thin out from
+// the right edge. Nothing floats or moves.
+$damage-quiet:
+  "............................#..#"
+  "..........................#..#.#"
+  ".............................##."
+  "........................#..#.###"
+  "...........................#.#.#"
+  "......................#...#..###"
+  "..........................#.##.#"
+  ".........................#..#.##"
+  "....................#......#.###"
+  "...........................##.##"
+  ".......................#..#..#.#"
+  "............................#.##"
+  ".........................#....##"
+  "...........................#.#.#"
+  ".............................#.#"
+  "..........................#...#."
+  "..............................##"
+  "............................#..#"
+  "...............................#"
+  ".............................#..";
+
 // Every other moment of a jump, neighboring rows trade places, which moves the
 // ragged edge without needing a second map.
 $damage-jumped: ();
@@ -116,14 +133,15 @@ $damage-jumped: ();
 }
 
 // The outlines of all blocks marked with one of $marks, one after the other,
-// with neighbors in a row joined. The lines between outlines run along the right
+// with neighbors in a row joined. $tall is a block's height. The lines between outlines run along the right
 // edge and have no width, so they don't show.
-@function block-outlines($map, $marks) {
+@function block-outlines($map, $marks, $tall: 8%) {
   $points: ();
+  $wide: 100% / str-length(nth($map, 1));
   @for $row from 1 through length($map) {
     $blocks: nth($map, $row);
-    $top: ($row - 1) * 8%;
-    $bottom: $row * 8%;
+    $top: ($row - 1) * $tall;
+    $bottom: $row * $tall;
     $start: null; // the column where the current run of marked blocks began
     @for $column from 1 through str-length($blocks) + 1 {
       // Past the end this is an empty string, which closes a run at the edge.
@@ -132,8 +150,8 @@ $damage-jumped: ();
       @if $marked and $start == null {
         $start: $column;
       } @else if not $marked and $start != null {
-        $left: ($start - 1) * 5%;
-        $right: ($column - 1) * 5%;
+        $left: ($start - 1) * $wide;
+        $right: ($column - 1) * $wide;
         $points: join($points, (100% $top, $left $top, $left $bottom, $right $bottom, $right $top, 100% $top), comma);
         $start: null;
       }
@@ -143,8 +161,8 @@ $damage-jumped: ();
 }
 
 // Everything but the blocks, and only the blocks, as clip-paths.
-@function without-blocks($map) {
-  @return polygon(evenodd, 100% 0, 0 0, 0 100%, 100% 100%, 100% 0, #{block-outlines($map, "#o=")});
+@function without-blocks($map, $tall: 8%) {
+  @return polygon(evenodd, 100% 0, 0 0, 0 100%, 100% 100%, 100% 0, #{block-outlines($map, "#o=", $tall)});
 }
 
 @function only-blocks($marks) {
@@ -152,8 +170,12 @@ $damage-jumped: ();
 }
 
 // Nothing behind the holes, or they would be gray.
-.tile-media:has(.dev-glitch) {
+.tile-media:has(.dev-tag) {
   background: none;
+}
+
+.tile-media > img:has(~ .is-quiet) {
+  clip-path: without-blocks($damage-quiet, 5%);
 }
 
 .tile-media > img:has(~ .dev-glitch),
@@ -206,7 +228,7 @@ $damage-jumped: ();
 }
 
 // The picture's frame, just outside it, in place of the trim marks.
-.page .tile-media:has(.dev-tag)::after {
+.page .tile-media:has(.dev-glitch)::after {
   @include angular-frame($gap: 0.65rem);
   @include unfinished-edge;
 }
@@ -237,7 +259,7 @@ $damage-jumped: ();
 }
 
 // One frame at a time: no brackets around a picture that has its own.
-.page .tile-media:has(.dev-tag)::before,
+.page .tile-media:has(.dev-glitch)::before,
 .deck-window:has(.is-current .dev-tag) .deck-frame::before {
   display: none;
 }

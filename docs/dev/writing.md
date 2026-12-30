@@ -52,6 +52,7 @@ Leave an empty line above and below.
 | `![what it shows](/docs/assets/.../a.png "Caption")` | a picture with a caption |
 | `![what it shows](/docs/assets/.../clip.mp4 "Caption")` | a silent clip that plays by itself while in view and repeats, like a GIF but sharper and smaller. A click pauses it |
 | two or more of those on consecutive lines | the pictures side by side |
+| `![Name](/docs/assets/audio/.../a.mp3)` | a short sound with its name and waveform. Several on consecutive lines are for comparing: they share one scale for time and level. Give the last one a `"Caption"` |
 | a game's description from its Steam page, as HTML inside `<div class="row"><div class="col">` ... `</div></div>` | a row per heading, each clip beside its text |
 
 A link inside a sentence, or one with its own words, stays a link.

@@ -184,8 +184,8 @@
   // photo on show fills up over its time, and pressing one goes to its photo.
   // With reduced motion nothing changes by itself, but the segments still work.
   //
-  // A photo that is a link (landing/hero.html) stays while it is pointed at or
-  // has the keyboard's focus, so it can't change under a click.
+  // A photo stays while its label (landing/hero.html) is pointed at or has the
+  // keyboard's focus, so the link can't change under a click.
   function initSlideshow(frame) {
     var photos = Array.prototype.slice.call(frame.querySelectorAll("img"));
     if (photos.length < 2) return;
@@ -193,7 +193,7 @@
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var interval = parseInt(frame.getAttribute("data-slideshow-interval"), 10) || SLIDESHOW_INTERVAL_MS;
     var hero = frame.closest(".hero");
-    var links = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero-link")) : [];
+    var links = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero-caption")) : [];
     var segments = [];
     var current = 0;
     var timer = null;

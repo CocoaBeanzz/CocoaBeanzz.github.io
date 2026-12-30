@@ -76,80 +76,57 @@
   }
 }
 
-// The image's link (hero.html), over the whole image and under the intro. Its
-// caption stands on black like the intro, at the other side of the photo, and
-// shows while the image is pointed at.
-.hero-link {
+// Names the image on show and links to where it comes from (hero.html). A quiet
+// label above the segments that appears while the hero is pointed at. The
+// description opens once the label itself is.
+.hero-caption {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  overflow: hidden;
+  right: calc(max(var(--gutter), (var(--window) - var(--page-max)) / 2)); // in line with the segments
+  bottom: 3rem; // clears the segments
+  max-width: 15rem; // more would reach under the intro
+  padding: 0.4rem 0.7rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
   visibility: hidden;
+  opacity: 0;
+  transition: opacity 180ms ease;
 
   &.is-showing {
     visibility: visible;
   }
 
+  .hero:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(0, 0, 0, 0.85);
+    color: var(--text);
+    text-decoration: none; // only the title is underlined
+  }
+
   &:focus-visible {
     outline: 2px solid var(--accent-text);
-    outline-offset: -4px;
-  }
-}
-
-.hero-caption {
-  position: absolute;
-  right: 0;
-  bottom: 4.25rem; // clears the segments
-  isolation: isolate; // keeps the black, at z-index -1, above the photo
-  max-width: min(34rem, 60%);
-  padding: 1rem calc(max(var(--gutter), (var(--window) - var(--page-max)) / 2)) 1rem 1.5rem;
-  color: var(--text);
-  opacity: 0;
-  transform: translateX(1.5rem);
-  transition: opacity 180ms ease, transform 180ms ease;
-
-  // The black. Its edge runs parallel to the notch in the intro's, and leans
-  // out to the left from the text's lower corner, so it never cuts into it.
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: -100vw;
-    bottom: 0;
-    left: 0;
-    z-index: -1;
-    border: solid var(--lit);
-    border-width: 1px 0 1px 1.4px;
-    background: var(--bg);
-    transform: skewX(45deg);
-    transform-origin: bottom left;
   }
 
-  .hero-link:hover &,
-  .hero-link:focus-visible & {
-    opacity: 1;
-    transform: none;
-  }
-
-  // The intro reaches under the segments here, and would cover its start.
-  @media (max-width: 1599.98px) {
-    top: 2.5rem; // clears the navbar's notch
+  // The intro reaches under the segments here.
+  @media (max-width: 1259.98px) {
+    top: 2rem; // clears the navbar's notch
     bottom: auto;
   }
 
   // Nothing to point with, so the title is always there.
   @media (hover: none) {
     opacity: 1;
-    transform: none;
   }
 
   @media (max-width: 767.98px) {
-    top: 3.25rem; // under the segments, which are at the top here
-    max-width: 85%;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    top: 2.75rem; // under the segments, which are at the top here
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -157,25 +134,29 @@
   }
 }
 
-.hero-caption-title,
-.hero-caption-text {
-  display: block;
-}
-
 .hero-caption-title {
+  display: block;
   color: #fff;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.25;
+
+  .hero-caption:hover & {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .hero-caption-text {
-  margin-top: 0.3rem;
-  font-size: 1rem;
-  line-height: 1.4;
+  display: none;
+  margin-top: 0.2rem;
+
+  .hero-caption:hover &,
+  .hero-caption:focus-visible & {
+    display: block;
+  }
 
   @media (hover: none) {
-    display: none;
+    .hero-caption:hover & {
+      display: none; // a tap counts as pointing, and is already leaving the page
+    }
   }
 }
 
