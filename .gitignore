@@ -67,3 +67,4 @@ __pycache__
 # Copies the article editor makes before each save #
 ###################################################
 .article-backups/
+/docs/dev
