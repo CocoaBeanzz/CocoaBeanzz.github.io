@@ -12,7 +12,7 @@ and project pages. Styles: _sass/_tiles.scss.
         {%- endif -%}
         {%- if post.project -%}
         {%- assign card_project = site.projects | where: "name", post.project | first -%}
-        {%- if card_project.in_development %}{% assign dev_picture = post.image | thumb: 960 %}{% include elements/in-development.html src=dev_picture %}{% endif -%}
+        {%- if card_project.in_development %}{% include elements/in-development.html quiet=true %}{% endif -%}
         {%- endif -%}
     </div>
     <span class="eyebrow">

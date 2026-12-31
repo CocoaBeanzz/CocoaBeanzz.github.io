@@ -6,6 +6,7 @@ updated: 2026-11-26
 tags: [Audio Programming, Tech, DSP, Python, Tech Overview]
 project: "Kouncil"
 description: "Every analysis algorithm in Kouncil, the mastering analyzer: loudness, dynamics, spectral, perceptual, stereo, codec simulation and render QC."
+seo_title: "Audio Analysis Algorithms: LUFS, True Peak, Dynamics, Codecs"
 image: /docs/assets/images/projects/kouncil/product/chart_resonances.jpg
 also_in: [dev]
 ---

@@ -4,6 +4,8 @@ date: 2026-09-16
 tags: [Audio Programming, Tech, Design, Writing, Python]
 project: "Kouncil"
 description: "Kouncil's data-driven music feedback dialogue system."
+seo_title: "Written Mix Feedback Without AI: The Kouncil Members"
+seo_description: "How Kouncil turns measurements of a master into written feedback for four levels of experience, with a script and no language model."
 image: /docs/assets/images/projects/kouncil/product/tab_kouncil.jpg
 also_in: [dev]
 ---

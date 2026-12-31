@@ -1,6 +1,8 @@
 ---
 layout: default
 permalink: /games/
+seo_title: "Game Audio, Soundtracks and Adaptive Music | KAUD.io"
+description: "Game soundtracks, sound design and audio programming by K Preston, with adaptive scores in Unreal, FMOD and custom engines."
 ---
 
 {% capture hero_intro %}

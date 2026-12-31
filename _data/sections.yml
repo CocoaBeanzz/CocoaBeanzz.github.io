@@ -17,10 +17,9 @@
 #               position: "center 20%"
 #               link: /dev/blog/Some-Article
 #               caption: "One short sentence."
-#         `link` is the article or project the image comes from. Clicking the
-#         banner goes there, and pointing at it shows that page's title with
-#         `caption` under it. Without a caption the page's own description is
-#         used. Put the best image first, since few visitors wait for the rest.
+#         `link` is the article or project the image comes from. A small label
+#         on the banner shows that page's title and links there. Pointing at
+#         the label adds `caption`, or without one the page's description. Put the best image first, since few visitors wait for the rest.
 # hero_position
 #         Optional. The same crop setting for a single `hero`, or the default
 #         for list entries that do not set their own. A CSS object-position
@@ -121,6 +120,10 @@
     - image: /docs/assets/images/projects/kouncil/product/beauty/02_t3v_resonance_dive_photo.png
       link: /tools/projects/2610-kouncil
       caption: "A mastering analyzer that tells you if your master is ready, and explains why."
+    - image: /docs/assets/images/projects/SNURRR/posts/explore/listened.png
+      position: "center 60%"
+      link: /dev/blog/SNURRR-Explore-Map
+      caption: "Mutations of a drum sound, each drawn as its spectrogram."
     - image: /docs/assets/images/projects/ableton-optimizer/posts/set-lag/cover.png
       link: /tools/blog/Reverse-Engineering-Ableton-Live-Project-Files
       caption: "An Ableton Live set as the XML it is saved in, colored by track."
@@ -167,6 +170,10 @@
   hero:
     - image: /docs/assets/images/projects/magnetosphere/final-frame.jpg
       link: /dev/blog/Blender-Magnetosphere
+    - image: /docs/assets/images/projects/SNURRR/posts/explore/dropped-outlines.png
+      position: "center 90%"
+      link: /dev/blog/SNURRR-Explore-Map
+      caption: "Early designs for drawing drum sounds as radial spectrograms."
     - image: /docs/assets/images/projects/ableton-optimizer/posts/set-lag/cover.png
       link: /tools/blog/Reverse-Engineering-Ableton-Live-Project-Files
       caption: "An Ableton Live set as the XML it is saved in, colored by track."
@@ -174,6 +181,10 @@
       position: "center 30%"
       link: /dev/projects/2611-snurrr
       caption: "A snare and texture instrument built on spectral phase randomization."
+    - image: /docs/assets/images/projects/SNURRR/posts/shaping/shape.png
+      position: "center 95%"
+      link: /dev/blog/SNURRR-Shaping-Random-Phase-Textures
+      caption: "A drum break, and the texture made from it."
     - image: /docs/assets/images/projects/wally/wally-on-5.jpg
       link: /dev/projects/2008-wally
     - image: /docs/assets/images/projects/kouncil/product/beauty/05_t3v_album_turn_photo.png

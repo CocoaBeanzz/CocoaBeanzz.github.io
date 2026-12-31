@@ -1,0 +1,79 @@
+{%- comment -%}
+What the page is, in the form search engines read (schema.org JSON-LD).
+Included by head.html, which sets public_address, image, description and
+title_brand. Everything comes from front matter that is there already.
+
+    kaud.io            WebSite, which gives the site its name in results
+    landing, About     the artist or person, from _data/profiles.yml
+    post               BlogPosting
+    show               MusicEvent, a post with a `location`
+    release            MusicAlbum, or MusicRecording for a single SoundCloud track
+    game               VideoGame
+    product with a buy_url   SoftwareApplication with its price
+
+Other pages have none of these. Pages inside a department also get a
+BreadcrumbList, the "K Preston > Blog" path Google shows in place of the
+address. Test with https://search.google.com/test/rich-results
+{%- endcomment -%}
+{%- assign person = site.data.profiles | where: "name", "K Preston" | first -%}
+{%- assign profile = site.data.profiles | where: "name", title_brand | first | default: person -%}
+{%- assign landing = page.section | prepend: "/" | append: "/" -%}
+{%- assign plain_description = description | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&amp;", "&" -%}
+{%- capture facts -%}
+    {%- if page.noindex or page.external_url -%}
+    {%- elsif page.url == "/" -%}
+        "@type": "WebSite", "name": {{ site.title | jsonify }}
+    {%- elsif page.url == profile.about or page.url == landing and profile.name == title_brand and page.section != "music" -%}
+        "@type": {{ profile.type | jsonify }}, "name": {{ profile.name | jsonify }}, "sameAs": {{ profile.same_as | jsonify }}
+        {%- if profile.type == "MusicGroup" %}, "member": { "@type": "Person", "name": {{ person.name | jsonify }}, "url": {{ person.about | public_url | jsonify }} }{% endif %}
+    {%- elsif page.location -%}
+        {%- comment -%} `location` is "Venue | City", or only a city. A venue can have a | in its name. {%- endcomment -%}
+        {%- assign city = page.location | split: " | " | last -%}
+        {%- assign city_part = city | prepend: " | " -%}
+        {%- assign venue = page.location | replace: city_part, "" -%}
+        "@type": "MusicEvent", "name": {{ page.title | jsonify }}, "startDate": "{{ page.date | slice: 0, 10 }}",
+        "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": { "@type": "Place", "name": {{ venue | jsonify }}, "address": {{ city | jsonify }} },
+        "performer": { "@type": {{ profile.type | jsonify }}, "name": {{ profile.name | jsonify }}, "url": {{ profile.about | public_url | jsonify }} }
+    {%- elsif page.collection == "posts" -%}
+        "@type": "BlogPosting", "headline": {{ page.title | jsonify }},
+        "datePublished": "{{ page.date | slice: 0, 10 }}", "dateModified": "{{ page.updated | default: page.date | slice: 0, 10 }}",
+        "author": { "@type": {{ profile.type | jsonify }}, "name": {{ profile.name | jsonify }}, "url": {{ profile.about | public_url | jsonify }} }
+    {%- elsif page.layout == "release" -%}
+        "@type": "{% if page.soundcloud contains 'tracks/' %}MusicRecording{% else %}MusicAlbum{% endif %}", "name": {{ page.name | jsonify }},
+        {% if page.released %}"datePublished": "{{ page.released | slice: 0, 10 }}",{% endif %}
+        {% if page.links %}"sameAs": {{ page.links | map: "url" | jsonify }},{% endif %}
+        "byArtist": { "@type": {{ profile.type | jsonify }}, "name": {{ profile.name | jsonify }}, "url": {{ profile.about | public_url | jsonify }} }
+    {%- elsif page.collection == "projects" and page.section == "games" -%}
+        "@type": "VideoGame", "name": {{ page.full_name | default: page.name | jsonify }},
+        {% if page.genre %}"genre": {{ page.genre | split: ", " | jsonify }},{% endif %}
+        "contributor": { "@type": "Person", "name": {{ person.name | jsonify }}, "url": {{ person.about | public_url | jsonify }} }
+    {%- elsif page.collection == "projects" and page.buy_url -%}
+        "@type": "SoftwareApplication", "name": {{ page.name | jsonify }},
+        "applicationCategory": "MultimediaApplication", "operatingSystem": {{ page.platforms | jsonify }},
+        "offers": { "@type": "Offer", "price": "{{ page.price_launch | default: page.price_full | remove: '$' }}", "priceCurrency": "USD", "url": {{ page.buy_url | jsonify }} },
+        "author": { "@type": "Person", "name": {{ person.name | jsonify }}, "url": {{ person.about | public_url | jsonify }} }
+    {%- endif -%}
+{%- endcapture -%}
+{%- if facts != "" -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", {{ facts }}, "url": {{ public_address | jsonify }}, "image": {{ image | jsonify }}, "description": {{ plain_description | jsonify }} }
+</script>
+{%- endif -%}
+
+{%- comment -%}
+The path to this page: the department, the tab it is under, the page. The tab
+is whatever page sits at this address without its last part.
+{%- endcomment -%}
+{%- assign last_part = page.url | split: "/" | last -%}
+{%- assign tab_url = page.url | split: last_part | first -%}
+{%- assign tab = site.html_pages | where: "url", tab_url | first -%}
+{%- if head_section and page.collection and tab.title and page.noindex != true and page.external_url == nil %}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": {{ title_brand | jsonify }}, "item": {{ landing | public_url | jsonify }} },
+  { "@type": "ListItem", "position": 2, "name": {{ tab.title | jsonify }}, "item": {{ tab_url | public_url | jsonify }} },
+  { "@type": "ListItem", "position": 3, "name": {{ page.name | default: page.title | jsonify }} }
+] }
+</script>
+{%- endif -%}

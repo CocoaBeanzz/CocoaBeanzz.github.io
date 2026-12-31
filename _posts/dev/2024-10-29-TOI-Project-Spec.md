@@ -6,6 +6,7 @@ project: TOI
 style: border
 color: warning
 description: "Project outline for an instrument of unconventional synthesis algorithms."
+seo_title: "TOI: Specification for an Experimental Synthesis VST"
 image: "/docs/assets/images/projects/toi/posts/TOI-Project-Spec/toi-projectspec-ui.png"
 ---
 

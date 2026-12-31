@@ -3,6 +3,8 @@ layout: page
 title: Code Sample
 permalink: /dev/code_sample/
 weight: 3
+seo_title: "C++ Code Sample: Game Audio Engine | K Preston"
+description: "AudioSource.cpp from the custom C++ audio engine written for Inline: Out of Time."
 ---
 
 # Code Sample

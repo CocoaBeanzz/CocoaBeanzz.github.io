@@ -4,6 +4,7 @@ date: 2026-10-13
 tags: [Audio Programming, DSP, Tech, Python, Tech Overview]
 project: "Kouncil"
 description: "Three audio problems in Kouncil that other fields had already worked through: finding clicks, telling resonances from notes, and lining up a codec's output. One of the borrowed methods didn't survive real masters."
+seo_title: "Detecting Clicks, Resonances and Codec Delay in Audio"
 image: /docs/assets/images/projects/kouncil/posts/borrowed/sbc-alignment.png
 also_in: [dev]
 ---

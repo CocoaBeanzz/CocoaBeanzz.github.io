@@ -29,6 +29,7 @@ claims:
   - title: Glue an album together.
     text: Load the whole EP. Spot the track that jumps out, drag the order around, and audition every transition straight from the sequence chart.
     image: /docs/assets/images/projects/kouncil/product/fb_compare.jpg
+seo_title: "Kouncil: Mastering Analyzer for Windows and Mac | KAUD.io"
 ---
 {%- assign img = '/docs/assets/images/projects/kouncil/product/' | relative_url -%}
 {%- comment -%}
@@ -49,6 +50,10 @@ assets/js/product.js):
   Scroll        data-scroll elements get --p (0..1) from their place in the
                 window: the hero's screenshot leans back as it leaves, the
                 skins fan out, the chart columns drift apart.
+
+  Pictures      `img | append: 'name.jpg' | thumb: 1920` serves name.jpg from
+                the product folder as WebP, about a third of the size. After
+                changing or adding one, run python scripts/make_thumbs.py.
 {%- endcomment -%}
 
 <div class="kp" data-voice="casual">
@@ -78,11 +83,11 @@ assets/js/product.js):
   </div>
   <div class="kp-hero-stage">
     <div class="kp-hero-tilt">
-      <video class="kp-hero-shot" data-clip="load" src="{{ img }}tab_overview_playing.mp4" poster="{{ img }}tab_overview_playing_start.jpg" data-still="{{ img }}tab_overview_playing.jpg" width="1920" height="1080" muted playsinline autoplay preload="auto" role="img" aria-label="Kouncil's Overview coming up and playing: headline metrics, the health score, three charts, live meters and the waveform"></video>
+      <video class="kp-hero-shot" data-clip="load" src="{{ img }}tab_overview_playing.mp4" poster="{{ img | append: 'tab_overview_playing_start.jpg' | thumb: 1920 }}" data-still="{{ img | append: 'tab_overview_playing.jpg' | thumb: 1920 }}" width="1920" height="1080" muted playsinline autoplay preload="auto" role="img" aria-label="Kouncil's Overview coming up and playing: headline metrics, the health score, three charts, live meters and the waveform"></video>
       <span class="kp-hero-playhead" aria-hidden="true"></span>
     </div>
-    <img class="kp-hero-peek kp-peek-1" src="{{ img }}figure_casual_a.png" alt="">
-    <img class="kp-hero-peek kp-peek-2" src="{{ img }}figure_robot_a.png" alt="">
+    <img class="kp-hero-peek kp-peek-1" src="{{ img | append: 'figure_casual_a.png' | thumb: 1920 }}" alt="">
+    <img class="kp-hero-peek kp-peek-2" src="{{ img | append: 'figure_robot_a.png' | thumb: 1920 }}" alt="">
   </div>
   <div class="kp-hero-row kp-col">
     <p class="kp-lede">Loudness, tone, stereo, dynamics and real codec tests, judged against 3,020 acclaimed masters and explained four ways, from "it sounds a bit loud" to the BS.1770 math.</p>
@@ -91,7 +96,7 @@ assets/js/product.js):
       {%- for line in welcome -%}
       {%- assign w = line | split: "|" %}
       <figure class="kp-welcome-one kp-{{ w[0] }}{% if forloop.first %} is-on{% endif %}">
-        <img src="{{ img }}figure_{{ w[0] }}_a.png" alt="{{ w[1] }}">
+        <img src="{{ img | append: 'figure_' | append: w[0] | append: '_a.png' | thumb: 1920 }}" alt="{{ w[1] }}">
         <p class="kp-says-bubble"><span class="kp-says-name">{{ w[1] }}</span>{{ w[2] }}</p>
       </figure>
       {%- endfor %}
@@ -122,25 +127,25 @@ assets/js/product.js):
       {%- assign m = member | split: "|" %}
       <button type="button" class="kp-member kp-{{ m[0] }} kp-reveal" data-voice="{{ m[0] }}" aria-pressed="{% if m[0] == 'casual' %}true{% else %}false{% endif %}">
         <span class="kp-member-art">
-          <img class="kp-member-calm" src="{{ img }}figure_{{ m[0] }}_b.png" alt="" loading="lazy">
-          <img class="kp-member-happy" src="{{ img }}figure_{{ m[0] }}_a.png" alt="" loading="lazy">
+          <img class="kp-member-calm" src="{{ img | append: 'figure_' | append: m[0] | append: '_b.png' | thumb: 1920 }}" alt="" loading="lazy">
+          <img class="kp-member-happy" src="{{ img | append: 'figure_' | append: m[0] | append: '_a.png' | thumb: 1920 }}" alt="" loading="lazy">
         </span>
         <span class="kp-member-cap"><b>{{ m[1] }}</b><span>{{ m[2] }}</span><q>{{ m[3] }}</q></span>
       </button>
       {%- endfor %}
     </div>
   </div>
-  <video class="kp-cast-scene kp-reveal" data-scrub data-start="{{ img }}fb_kouncil_start.jpg" src="{{ img }}fb_kouncil.mp4" poster="{{ img }}fb_kouncil.jpg" muted playsinline preload="none" role="img" aria-label="The Kouncil tab: the four characters, each with their take on the track"></video>
+  <video class="kp-cast-scene kp-reveal" data-scrub data-start="{{ img | append: 'fb_kouncil_start.jpg' | thumb: 1920 }}" src="{{ img }}fb_kouncil.mp4" poster="{{ img | append: 'fb_kouncil.jpg' | thumb: 1920 }}" muted playsinline preload="none" role="img" aria-label="The Kouncil tab: the four characters, each with their take on the track"></video>
 </section>
 
 <!-- ═══ Voice switch ═══════════════════════════════════════════════════ -->
 <nav class="kp-voices" aria-label="Explain it like I'm">
   <span class="kp-voices-label">Explain it like I'm</span>
   <div class="kp-voices-options">
-    <button type="button" data-voice="listener" aria-pressed="false"><img src="{{ img }}face_listener_a.png" alt=""><span>a listener</span></button>
-    <button type="button" data-voice="casual" aria-pressed="true"><img src="{{ img }}face_casual_a.png" alt=""><span>a musician</span></button>
-    <button type="button" data-voice="engineer" aria-pressed="false"><img src="{{ img }}face_engineer_a.png" alt=""><span>an engineer</span></button>
-    <button type="button" data-voice="robot" aria-pressed="false"><img src="{{ img }}face_robot_a.png" alt=""><span>a scientist</span></button>
+    <button type="button" data-voice="listener" aria-label="Explain it like I'm a listener" aria-pressed="false"><img src="{{ img | append: 'face_listener_a.png' | thumb: 1920 }}" alt=""><span>a listener</span></button>
+    <button type="button" data-voice="casual" aria-label="Explain it like I'm a musician" aria-pressed="true"><img src="{{ img | append: 'face_casual_a.png' | thumb: 1920 }}" alt=""><span>a musician</span></button>
+    <button type="button" data-voice="engineer" aria-label="Explain it like I'm an engineer" aria-pressed="false"><img src="{{ img | append: 'face_engineer_a.png' | thumb: 1920 }}" alt=""><span>an engineer</span></button>
+    <button type="button" data-voice="robot" aria-label="Explain it like I'm a scientist" aria-pressed="false"><img src="{{ img | append: 'face_robot_a.png' | thumb: 1920 }}" alt=""><span>a scientist</span></button>
   </div>
 </nav>
 
@@ -156,7 +161,7 @@ assets/js/product.js):
       {% include product/says.html voice="engineer" text="Five headline metrics against target, a health score and prioritized findings with fixes. Profile-aware, so a dense genre isn't punished for being dense." %}
       {% include product/says.html voice="robot" text="Health = 100 &minus; &Sigma; deductions over loudness error, true-peak excess, DR, clipping, correlation, mono loss, harshness and more. None inside the active profile's range, then more the further past it a figure sits. A polish term adds each figure's distance, in the genre's standard deviations, from where a great master of the genre sits. Rounded once, at the end." %}
     </div>
-    <figure class="kp-feature-media"><video data-scrub data-start="{{ img }}fb_overview_left_start.jpg" src="{{ img }}fb_overview_left.mp4" poster="{{ img }}fb_overview_left.jpg" muted playsinline preload="none" role="img" aria-label="Headline metrics with their gauges, the health score and the findings"></video></figure>
+    <figure class="kp-feature-media"><video data-scrub data-start="{{ img | append: 'fb_overview_left_start.jpg' | thumb: 1920 }}" src="{{ img }}fb_overview_left.mp4" poster="{{ img | append: 'fb_overview_left.jpg' | thumb: 1920 }}" muted playsinline preload="none" role="img" aria-label="Headline metrics with their gauges, the health score and the findings"></video></figure>
   </div>
   <div class="kp-feature-run" aria-hidden="true"></div>
 </section>
@@ -171,7 +176,7 @@ assets/js/product.js):
       {% include product/says.html voice="engineer" text="Band audition on every spectrum, level-matched A/B with synced playheads, range and loop, a dim switch, live goniometer, spectrum and loudness meter, and a choice of output device. Click any frequency graph to solo a region, click any time graph to jump that section." %}
       {% include product/says.html voice="robot" text="A log-frequency band-pass that glides with coefficient crossfades and a look-ahead limiter behind it. Playback runs in its own process over shared memory, so analysis never causes a dropout." %}
     </div>
-    <figure class="kp-feature-media"><video data-scrub data-start="{{ img }}fb_loudness_start.jpg" src="{{ img }}fb_loudness.mp4" poster="{{ img }}fb_loudness.jpg" muted playsinline preload="none" role="img" aria-label="The Loudness tab coming up and playing"></video></figure>
+    <figure class="kp-feature-media"><video data-scrub data-start="{{ img | append: 'fb_loudness_start.jpg' | thumb: 1920 }}" src="{{ img }}fb_loudness.mp4" poster="{{ img | append: 'fb_loudness.jpg' | thumb: 1920 }}" muted playsinline preload="none" role="img" aria-label="The Loudness tab coming up and playing"></video></figure>
   </div>
   <div class="kp-feature-run" aria-hidden="true"></div>
 </section>
@@ -186,7 +191,7 @@ assets/js/product.js):
       {% include product/says.html voice="engineer" text="Per-metric reference ranges and an average spectrum from 3,020 acclaimed masters. Best Match names the closest genre by tonal fit. Build a profile from your own references and share it as one file." %}
       {% include product/says.html voice="robot" text="Each profile stores mean, median, trimmed mean, &sigma;, quartiles and percentiles per metric. Target and range methods are chosen after the fact, without rebuilding." %}
     </div>
-    <figure class="kp-feature-media"><img src="{{ img }}dlg_profiles.jpg" alt="The Profile Library" loading="lazy"></figure>
+    <figure class="kp-feature-media"><img src="{{ img | append: 'dlg_profiles.jpg' | thumb: 1920 }}" alt="The Profile Library" loading="lazy"></figure>
   </div>
   <div class="kp-feature-run" aria-hidden="true"></div>
 </section>
@@ -201,7 +206,7 @@ assets/js/product.js):
       {% include product/says.html voice="engineer" text="Every track's metrics side by side with outliers flagged, overlaid spectra and width, and the loudness step at every join of the running order." %}
       {% include product/says.html voice="robot" text="Outliers by &sigma; against the album mean, per metric. Radar axes normalized to the profile's range, so a conforming track draws a circle." %}
     </div>
-    <figure class="kp-feature-media"><video data-scrub data-start="{{ img }}fb_compare_start.jpg" src="{{ img }}fb_compare.mp4" poster="{{ img }}fb_compare.jpg" muted playsinline preload="none" role="img" aria-label="The Compare tab with a thirteen-track album"></video></figure>
+    <figure class="kp-feature-media"><video data-scrub data-start="{{ img | append: 'fb_compare_start.jpg' | thumb: 1920 }}" src="{{ img }}fb_compare.mp4" poster="{{ img | append: 'fb_compare.jpg' | thumb: 1920 }}" muted playsinline preload="none" role="img" aria-label="The Compare tab with a thirteen-track album"></video></figure>
   </div>
   <div class="kp-feature-run" aria-hidden="true"></div>
 </section>
@@ -216,7 +221,7 @@ assets/js/product.js):
       {% include product/says.html voice="engineer" text="Eight real encode and decode paths, Bluetooth chains included. True-peak overshoot, transient fidelity, stereo collapse and pre-echo per codec, and you can listen to each." %}
       {% include product/says.html voice="robot" text="ffmpeg round-trips aligned to the sample by cross-correlation. Error spectra against a quarter-Bark masking threshold; artifacts scored against each codec's own baseline." %}
     </div>
-    <figure class="kp-feature-media"><video data-scrub data-start="{{ img }}fb_codec_start.jpg" src="{{ img }}fb_codec.mp4" poster="{{ img }}fb_codec.jpg" muted playsinline preload="none" role="img" aria-label="The Codec tab: summary, scorecard, error spectrum, artifact timeline and the Listen rows"></video></figure>
+    <figure class="kp-feature-media"><video data-scrub data-start="{{ img | append: 'fb_codec_start.jpg' | thumb: 1920 }}" src="{{ img }}fb_codec.mp4" poster="{{ img | append: 'fb_codec.jpg' | thumb: 1920 }}" muted playsinline preload="none" role="img" aria-label="The Codec tab: summary, scorecard, error spectrum, artifact timeline and the Listen rows"></video></figure>
   </div>
   <div class="kp-feature-run" aria-hidden="true"></div>
 </section>
@@ -231,7 +236,7 @@ assets/js/product.js):
       {% include product/says.html voice="engineer" text="Text, image and PDF reports that name the target and profile, snapshots and profiles as single files, and a page editor for layouts you place by hand." %}
       {% include product/says.html voice="robot" text="Quick, automatic text, image, and PDF layouts and a multi-page editor for custom showcases." %}
     </div>
-    <figure class="kp-feature-media"><img src="{{ img }}dlg_export_advanced.jpg" alt="The export page editor" loading="lazy"></figure>
+    <figure class="kp-feature-media"><img src="{{ img | append: 'dlg_export_advanced.jpg' | thumb: 1920 }}" alt="The export page editor" loading="lazy"></figure>
   </div>
   <div class="kp-feature-run" aria-hidden="true"></div>
 </section>
@@ -259,7 +264,7 @@ assets/js/product.js):
       </dl>
     </div>
     <dl class="kp-human-list">
-      <div><dt><p class="kp-human-sign"><span>Designed and built by</span><img src="{{ img }}signature_k.png" alt="K Presto's signature" loading="lazy" width="80%"></p></dd></div>
+      <div><dt><p class="kp-human-sign"><span>Designed and built by</span><img src="{{ img | append: 'signature_k.png' | thumb: 1920 }}" alt="K Presto's signature" loading="lazy" width="80%"></p></dd></div>
       <div><dd><p class="kp-human-sign"><span>Character design and illustration by</span><img src="{{ img | append: 'signature_uneasylex.png' | thumb: 960 }}" alt="UneasyLex's signature" loading="lazy" width="80%"></p></dd></div>
     </dl>
     {% include product/says.html voice="robot" always="true" text="I'm the only robot here. I'm drawn by hand, and I read from a script." %}
@@ -300,7 +305,7 @@ assets/js/product.js):
       {%- assign place = forloop.index0 | modulo: 4 -%}
       {%- if place == column -%}
       {%- assign c = chart | split: ":" %}
-      <figure class="kp-chart" style="--i: {{ forloop.index0 | divided_by: 4 }}"><video data-scrub data-start="{{ img }}chart_{{ c[0] }}_start.jpg" src="{{ img }}chart_{{ c[0] }}.mp4" poster="{{ img }}chart_{{ c[0] }}.jpg" muted playsinline preload="none" role="img" aria-label="{{ c[1] }}"></video><figcaption>{{ c[1] }}</figcaption></figure>
+      <figure class="kp-chart" style="--i: {{ forloop.index0 | divided_by: 4 }}"><video data-scrub data-start="{{ img | append: 'chart_' | append: c[0] | append: '_start.jpg' | thumb: 1920 }}" src="{{ img }}chart_{{ c[0] }}.mp4" poster="{{ img | append: 'chart_' | append: c[0] | append: '.jpg' | thumb: 1920 }}" muted playsinline preload="none" role="img" aria-label="{{ c[1] }}"></video><figcaption>{{ c[1] }}</figcaption></figure>
       {%- endif -%}
       {%- endfor %}
     </div>
@@ -328,7 +333,7 @@ assets/js/product.js):
   <div class="kp-skin-stack" data-scroll="enter">
     {%- for skin in skins -%}
     {%- assign s = skin | split: "|" %}
-    <img class="kp-skin{% if forloop.first %} is-front{% endif %}" style="--i: {{ forloop.index0 }}" src="{{ img }}fb_skin-{{ s[0] }}.jpg" alt="Kouncil in the {{ s[1] }} skin" loading="lazy">
+    <img class="kp-skin{% if forloop.first %} is-front{% endif %}" style="--i: {{ forloop.index0 }}" src="{{ img | append: 'fb_skin-' | append: s[0] | append: '.jpg' | thumb: 1920 }}" alt="Kouncil in the {{ s[1] }} skin" loading="lazy">
     {%- endfor %}
   </div>
 </section>

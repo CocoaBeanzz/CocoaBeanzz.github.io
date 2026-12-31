@@ -18,6 +18,6 @@ choice on the page as data-voice. The names and faces are the app's own.
   {%- if parts[0] == include.voice -%}{%- assign kp_name = parts[1] -%}{%- endif -%}
 {%- endfor -%}
 <div class="kp-says kp-{{ include.voice }}{% if include.always %} kp-says-always{% else %} kp-voiced{% endif %}" data-voice="{{ include.voice }}">
-  <img class="kp-says-face" src="{{ '/docs/assets/images/projects/kouncil/product/face_' | append: include.voice | append: '_a.png' | relative_url }}" alt="" loading="lazy">
+  <img class="kp-says-face" src="{{ '/docs/assets/images/projects/kouncil/product/face_' | append: include.voice | append: '_a.png' | thumb: 320 | relative_url }}" alt="" loading="lazy">
   <p class="kp-says-bubble"><span class="kp-says-name">{{ kp_name }}</span>{{ include.text }}</p>
 </div>

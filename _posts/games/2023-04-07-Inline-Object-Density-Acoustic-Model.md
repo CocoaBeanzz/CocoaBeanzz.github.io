@@ -7,6 +7,8 @@ project: "Inline: Out of Time"
 style: border
 color: warning
 description: "Deconstruction and analysis of Inline: Out of Time's highly optimized environmentally-driven acoustic model."
+seo_title: "Game Reverb from Object Density: An Acoustic Model (Inline)"
+seo_description: "An inexpensive acoustic model for games that sets echo and reverb from how many objects are near the listener. Algorithm, test data and optimizations."
 image: "/docs/assets/images/projects/inline-out-of-time/posts/inline-acousticmodel-postpreview.png"
 also_in: [dev]
 ---

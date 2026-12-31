@@ -5,6 +5,8 @@ date: 2026-12-12
 image: /docs/assets/images/projects/magnetosphere/final-frame.jpg
 tags: [Blender, Geometry Nodes, Audio Programming, Tech, Tech Overview]
 description: "A 3D take on the iconic iTunes visualizer in Blender 5.3 with Geometry Nodes."
+seo_title: "iTunes Magnetosphere Visualizer in Blender Geometry Nodes"
+seo_description: "A breakdown of a 3D recreation of the iTunes Magnetosphere visualizer in Blender 5.3 Geometry Nodes: audio analysis, particle simulation, trails and materials."
 ---
 
 ## Overview
@@ -39,7 +41,7 @@ I used this model as a starting point rather than trying to match the original r
 - The original composited flat shapes additively, while this is a 3D scene with perspective and occlusion.
 
 ![Three black spheres with glowing particles and bright streaks bursting out between them](/docs/assets/images/projects/magnetosphere/hodgin-itunes-visualizer.jpg "The original in iTunes. Image by Robert Hodgin, cropped from his project page.")
-![Three cores wrapped in looping particle orbits, with trails streaming between them on black](/docs/assets/images/projects/magnetosphere/recreation-frame.jpg "The recreation, rendered with the settings in this walkthrough.")
+![Three violet spheres on black, with bright trails and particles streaming outward around them](/docs/assets/images/projects/magnetosphere/recreation-frame.jpg "The recreation, rendered with the settings in this walkthrough.")
 
 ## Audio Analysis
 Sample Sound Frequencies runs a windowed FFT on a Sound datablock at a given time and returns the magnitude within a frequency range. Previously, this kind of project required either an external analyzer or an F-curve baked for every band. With the analysis inside the node tree, changing the song only requires swapping the datablock.

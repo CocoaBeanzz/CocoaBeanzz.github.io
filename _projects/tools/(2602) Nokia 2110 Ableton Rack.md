@@ -4,6 +4,8 @@ role: Developer (Solo)
 tags: [Audio, Tool]
 image: /docs/assets/images/projects/nokia-2110-ableton-rack/thumb.png
 description: The sound of 1994 in your DAW!
+seo_title: "Nokia 2110 Ringtone Synth for Ableton Live | KAUD.io"
+seo_description: "The 1994 Nokia 2110 ringtone rebuilt with additive and wavetable synthesis as an Ableton Live rack, with note and ringtone samples."
 platforms: Ableton Live 12 (Suite for convolution) and Vital
 full_name: "K Presto's Nokia 2110 Ableton Rack"
 genre: Instrument, Ableton Rack

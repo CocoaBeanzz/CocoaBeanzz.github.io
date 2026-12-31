@@ -10,6 +10,8 @@
         department landing         "Development | K Preston"
         landing named like itself  "K Presto", not "K Presto | K Presto"
         kaud.io itself             "KAUD.io"
+        title that says it already "K Presto: Fallen Out Now!", nothing added
+        `seo_title` in front matter  used as it is, in place of all that
     {%- endcomment -%}
     {%- comment -%} Guarded because `where` with a nil value matches the first department. {%- endcomment -%}
     {%- assign head_section = nil -%}
@@ -22,12 +24,45 @@
     {%- else -%}
         {%- assign title_lead = page.title | default: head_section.title -%}
     {%- endif -%}
-    {%- if title_lead and title_lead != title_brand -%}
+    {%- if title_lead contains title_brand -%}
+        {%- assign title = title_lead | escape -%}
+    {%- elsif title_lead -%}
         {%- assign title = title_lead | append: " | " | append: title_brand | escape -%}
     {%- else -%}
         {%- assign title = title_brand | escape -%}
     {%- endif %}
-    {% assign description = page.description | default: site.description | strip_html | strip_newlines | truncate: 160 %}
+    {%- if page.seo_title %}{% assign title = page.seo_title | escape %}{% endif -%}
+
+    {%- comment -%}
+    The text under the title in search results and link previews. It is the
+    page's `seo_description`, or its `description`, which tiles show as well.
+    Without either:
+        release   "Fallen by K Presto, released 21 May 2024. Lyrics, and where to listen: Spotify, ..."
+        show      "K Presto live at The Foundry, Cleveland, OH USA, 18 August 2025."
+                  also once the show is over, if its own still says tickets are on sale
+        game      its description, then "Composer: K Preston. Genre: ..."
+        others    the site's description in _config.yml
+    {%- endcomment -%}
+    {%- assign description = page.seo_description | default: page.description -%}
+    {%- if page.location -%}
+        {%- assign show_day = page.date | date: "%Y%m%d" | plus: 0 -%}
+        {%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
+        {%- if description contains "on sale now" and show_day < today -%}{%- assign description = nil -%}{%- endif -%}
+        {%- unless description -%}
+            {%- capture description -%}K Presto live at {{ page.location | replace: " | ", ", " }}, {{ page.date | date_to_long_string }}.{%- endcapture -%}
+        {%- endunless -%}
+    {%- elsif page.layout == "release" and description == nil -%}
+        {%- assign release_text = page.content | strip -%}
+        {%- capture description -%}
+            {{ page.name }} by {{ title_brand }}
+            {%- if page.released %}, released {{ page.released | date_to_long_string }}{% endif %}.
+            {%- if page.links %} {% if release_text != "" and page.body != "notes" %}Lyrics, and where to listen{% else %}Where to listen{% endif %}: {{ page.links | map: "label" | join: ", " }}.{% endif -%}
+        {%- endcapture -%}
+    {%- elsif page.collection == "projects" and page.section == "games" and page.role and page.seo_description == nil -%}
+        {%- capture description -%}{{ page.description }} {{ page.role }}: K Preston. Genre: {{ page.genre }}.{%- endcapture -%}
+    {%- endif -%}
+    {%- assign description = description | default: site.description | strip_html | strip_newlines | strip | truncate: 160 | escape_once %}
+    {%- assign public_address = page.canonical_path | default: page.url | public_url %}
     {%- comment -%}
     Link previews need a full address, and most apps give up on images over
     a few MB, so they get a small JPEG copy (_plugins/thumbs.rb).
@@ -38,7 +73,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta property="og:type" content="website">
+    {%- if page.noindex or page.external_url %}
+    <meta name="robots" content="noindex">
+    {%- else %}
+    <link rel="canonical" href="{{ public_address }}">
+    {%- endif %}
+
+    <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:url" content="{{ public_address }}">
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:image" content="{{ image }}">
@@ -50,6 +93,7 @@
     <link rel="alternate" type="application/rss+xml" title="{{ title_brand | escape }}" href="{{ head_section.id | prepend: '/' | append: '/feed.xml' | relative_url }}">
     {%- endif %}
     <meta name="description" content="{{ description }}">
+    {% include structured-data.html %}
 
     <link rel="shortcut icon" type="image/x-icon" href="{{ '/docs/assets/images/site/favicon-k.ico' | relative_url }}">
 
@@ -66,8 +110,16 @@
     <!-- Page transitions between departments. Has to run before the first frame. -->
     <script src="{{ '/assets/js/transitions.js' | relative_url }}"></script>
 
+    {%- comment -%}
+    Everything from outside comes from one host, so the browser connects once.
+    The icons and the code colors load without holding up the page: a print
+    stylesheet isn't waited for, and onload turns it into a normal one.
+    {%- endcomment %}
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
     <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" media="print" onload="this.media='all'">
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
@@ -75,9 +127,9 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css" media="print" onload="this.media='all'">
     <!-- No languages to guess from: a block without one in the markdown stays plain. -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" onload="hljs.configure({ languages: [] }); hljs.highlightAll()"></script>
+    <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js" onload="hljs.configure({ languages: [] }); hljs.highlightAll()"></script>
 
     {%- comment -%}
     Equations, only on pages that set `math: true` in front matter. Write them
@@ -86,9 +138,9 @@
     auto-render script finds and draws with KaTeX.
     {%- endcomment -%}
     {%- if page.math %}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body)"></script>
     {%- endif %}
 
 </head>

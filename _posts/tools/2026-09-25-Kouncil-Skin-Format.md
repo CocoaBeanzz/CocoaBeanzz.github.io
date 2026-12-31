@@ -4,6 +4,7 @@ date: 2026-09-25
 tags: [Tech, Design, Python, Tech Overview]
 project: "Kouncil"
 description: "How Kouncil's skins became a small shared format: colors by role and rank instead of by widget, derived defaults, and why a heatmap's two colors have to be neighbors."
+seo_title: "A Color Skin Format That Audio Apps Can Share"
 image: /docs/assets/images/projects/kouncil/posts/skins/skin-grid.png
 also_in: [dev]
 ---

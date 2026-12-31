@@ -7,6 +7,7 @@ project: "Inline: Out of Time"
 style: border
 color: warning
 description: "Breaking down the formulae driving Inline: Out of Time's stereo imaging."
+seo_title: "Positional Game Audio: Panning, Distance, Doppler Formulas"
 image: "/docs/assets/images/projects/inline-out-of-time/posts/inline-positionalsound-postpreview.png"
 also_in: [dev]
 math: true

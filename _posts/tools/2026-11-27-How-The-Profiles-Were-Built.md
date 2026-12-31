@@ -5,6 +5,8 @@ date: 2026-11-27
 tags: [Python, Tech, Tech Overview]
 project: "Kouncil"
 description: "Which tracks are in Kouncil's genre profiles, what evidence each one needed to get in, and how most of the first library failed that bar."
+seo_title: "LUFS by Genre: 85 Mastering Profiles and How They Were Built"
+seo_description: "Median loudness, true peak and PLR of 85 genres, measured from over 3,000 released masters, and the evidence each track needed to get in."
 image: /docs/assets/images/projects/kouncil/posts/curation/thumb.png
 also_in: [dev]
 ---
@@ -30,6 +32,8 @@ Mastering styles aren't one-size-fits-all, even within a genre. Kouncil doesn't 
 <img src="{{ fig }}genre-ranges.png" alt="Integrated loudness and dynamic range for a spread of genres, quietest to loudest. Each dot is a released track, a green zone marks the typical range and a white tick the median">
 Integrated loudness and dynamic range for a spread of genres, quietest to loudest. Each dot is a released track, a green zone marks the typical range and a white tick the median.
 {: .figure-caption}
+
+-14 LUFS is a good example of an arbitrary "correct" value. It's the level Spotify plays music back at by default, and it often gets passed on as the level to master to. In the library, 51 of the 85 genres have a median above it, up to -5.8 LUFS for 2010s brostep, and cool jazz sits at the other end with -19.8. A modern pop master at -14 would be 5.5 dB under its genre's median. [Every genre's numbers are in the appendix](#appendix-loudness-by-genre).
 
 <img src="{{ fig }}tonal-balance.png" alt="Average spectra of the two measured genres that differ most, levelled at 1 kHz, with the middle half of each genre shaded">
 Average spectra of the two measured genres that differ most: 2000s-2010s Footwork/Juke against Film Score, levelled at 1 kHz, with the middle half of each genre shaded, 13.7 dB RMS gap.
@@ -81,6 +85,15 @@ Audiophile lists carry the 1950s and 60s, then awards through the modern era.
 This table cites the reason each track made it into the reference library. You can search, sort, and filter if you're curious about specific tracks or genres. 
 
 {% include elements/kouncil-library.html %}
+
+## Appendix: loudness by genre
+Loudness (LUFS), true peak (dBTP) and PLR (dB) are medians. The middle half is the range between the quartiles.
+
+| Genre | Tracks | LUFS | Middle half | True peak | PLR |
+|---|--:|--:|--:|--:|--:|
+{% for genre in site.data.genre_loudness -%}
+| {{ genre.name }} | {{ genre.tracks }} | {{ genre.lufs }} | {{ genre.lufs_low }} to {{ genre.lufs_high }} | {{ genre.true_peak }} | {{ genre.plr }} |
+{% endfor %}
 
 ## Appendix: the pipeline, script by script
 

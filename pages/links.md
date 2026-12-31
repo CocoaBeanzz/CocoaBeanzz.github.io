@@ -1,6 +1,8 @@
 ---
 title: Links
 layout: default_nonav
+seo_title: "K Presto Links: Music, Merch, Socials and Booking"
+description: "Where to find K Presto: Spotify, Apple Music, YouTube, SoundCloud, Instagram, merch and booking."
 ---
 
 {%- comment -%}
@@ -9,6 +11,7 @@ row that is easy to hit with a thumb. Styles: "Links page" in
 _sass/_markdown.scss. The address is /pages/links.html (/links/ redirects here).
 {%- endcomment -%}
 
+<h1 class="sr-only">K Presto</h1>
 <div class="links-page">
 <div class="links-photo">
 <img src="{{ '/docs/assets/images/projects/k-presto/KPresto_White.png' | thumb: 960 }}" alt="K Presto">

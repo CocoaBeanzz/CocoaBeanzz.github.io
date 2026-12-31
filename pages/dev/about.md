@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /dev/about/
 weight: 6
+description: "K Preston is a musician, composer, audio programmer and synthesizer designer with a BS in Computer Science and Digital Audio from DigiPen."
 ---
 
 {%- comment -%}

@@ -86,11 +86,44 @@ It also holds the hub's short links (`SHORT_LINKS` in `worker.js`):
 `legacy_redirects` in `_config.yml` is the stub for when the Worker isn't
 deployed.
 
+# Search engines
+
+Every page names its department's subdomain as its one address
+(`_plugins/public_address.rb`), since the same page also answers at
+`kaud.io/<department>/...`. Submit `https://kaud.io/sitemap.xml` once, to a
+Search Console property of type Domain, which covers all the subdomains.
+
+| To change...                              | Edit                                             |
+|-------------------------------------------|--------------------------------------------------|
+| the text under a search result            | `description:` in the page's front matter, or `seo_description:` when the tiles should say something else |
+| the title in search results and the tab   | `seo_title:` in its front matter, used as it is  |
+| whether a page is listed at all           | `noindex: true` in its front matter              |
+| the artist accounts tied to the site      | `_data/profiles.yml`                             |
+| what pages say they are (post, game, ...) | `_includes/structured-data.html`                 |
+| an old address that should lead somewhere | `legacy_redirects` in `_config.yml`              |
+
+**Before publishing, run `scripts/check_seo.bat`.** It builds the site to a
+temporary folder and reports dead redirects, broken structured data, repeated
+titles, and every address that is live now but missing from the new build. That
+last one is what loses ranking: when a post or project is renamed or removed,
+add its old address to `legacy_redirects`.
+
+Releases and shows without a `description` get one made from their front
+matter, and games get your role and the genre added to theirs
+(`_includes/head.html`). The sitemap is `pages/sitemap.xml`.
+`_redirects` (written by `_plugins/legacy_redirects.rb`) and `_headers` are
+read by Cloudflare Pages and do nothing on the local server.
+
+The loudness table in "How the Profiles Were Built" (`_data/genre_loudness.yml`)
+and the true peak chart in the codec article are written by
+`python scripts/make_genre_loudness.py`.
+Run it when Kouncil's profiles change.
+
 # The Kouncil product page
 
 `_projects/tools/(2610) Kouncil.html` with `layout: product`, styled by
 `_sass/_product.scss` (flat, in the app's own typefaces from
-`docs/kouncil/manual/fonts/` and `docs/assets/fonts/Coming_Soon/`) and
+`docs/assets/fonts/site/` and `docs/assets/fonts/kouncil/`) and
 `assets/js/product.js`. How the page works is in the comment at the top of
 the page file: a fixed layer behind it (the stage) plays each section's
 background cuts (`data-bg`, dimmed to `data-dim`), the reader picks which
@@ -104,4 +137,5 @@ The pictures are in `docs/assets/images/projects/kouncil/product/`. The
 background cuts (`bg_<section>_<n>_w` / `_t`, `.mp4` and poster `.jpg`) and
 `_data/kouncil_backdrops.yml` (how many each section has) belong together. The
 `fb_*` screenshots are the FROGBONES album judged by the Industrial Metal
-profile.
+profile. The page shows small WebP copies of them, so run
+`python scripts/make_thumbs.py` after replacing one.

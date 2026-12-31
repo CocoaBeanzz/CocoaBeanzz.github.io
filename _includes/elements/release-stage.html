@@ -31,7 +31,7 @@ that only has `youtube` gets a Play button that opens the video underneath
 {%- assign stage_video = release.name | slugify | prepend: "video-" -%}
 <div class="player is-stage">
 <div class="player-layout">
-<div class="player-art"><img src="{{ release.image | thumb: 960 }}" alt="">{% include elements/art-frame.html %}</div>
+<div class="player-art"><img src="{{ release.image | thumb: 960 }}" alt="" fetchpriority="high">{% include elements/art-frame.html %}</div>
 <div class="player-side">
 {{ stage_heading }}
 {%- if release.youtube %}

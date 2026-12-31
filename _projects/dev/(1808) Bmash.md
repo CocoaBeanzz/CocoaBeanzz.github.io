@@ -5,6 +5,7 @@ tools: [Python, Discord, HTML]
 tags: [Tool, Toy, Bot, Highlight]
 image: /docs/assets/images/projects/beanzmachine/bmash-title.jpg
 description: Discord social chatbot and web scraping utility.
+seo_title: "BeanzMachine (Bmash): Discord Chatbot | K Preston"
 genre: Chatbot, Web Scraping, Tool
 cover: "/docs/assets/images/projects/beanzmachine/art/bmash-art-1.jpg"
 ---

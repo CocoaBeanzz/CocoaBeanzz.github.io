@@ -4,6 +4,8 @@ title: "Reverse-engineering Ableton Live Project Files: An Automated Optimizatio
 date: 2026-12-18
 tags: [Audio, Tool, Tech, Data, Tech Overview]
 description: "Parsing the XML inside .als files, profiling Live's main thread to find what disconnected control surfaces, clips and device parameters cost, and a command line tool that ranks the fixes and writes an optimized copy of the set."
+seo_title: "Ableton Live Lag at Low CPU: Causes, Fixes and a Script"
+seo_description: "Why large Ableton Live sets lag while the CPU meter stays low. Unused control surfaces, clips and device parameters, measured, with a tool that optimizes .als files."
 image: /docs/assets/images/projects/ableton-optimizer/posts/set-lag/cover.png
 also_in: [dev]
 ---

@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /kpresto/about/
 weight: 6
+description: "K Presto fuses complex electronic beats, thick bass, roaring guitars and cute vocals. Collaborators include DAMAG3, Changeline and CAVALIER BXLD."
 ---
 
 {%- comment -%}

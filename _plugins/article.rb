@@ -15,6 +15,8 @@
 #   ![alt](picture.png "Caption")   gets its caption underneath
 #   ![alt](clip.mp4 "Caption")      a silent clip that plays by itself and
 #                                   repeats, anywhere a picture can go
+#   ![Name](sound.mp3)              a short sound with its name and waveform.
+#                                   Several on consecutive lines share a scale
 #   A game's description pasted     becomes rows, each clip beside its text
 #   from Steam as HTML
 #   Heavy pictures                  are served as a smaller copy. One on its
@@ -34,6 +36,8 @@ module Jekyll
     PICTURE = %r{(<p>\s*|<figure>)?<img\s[^>]*?src="(/docs/assets/images/[^"]+)"[^>]*>(\s*</p>)?}.freeze
     # A clip written as if it were a picture.
     LOOP = %r{<img\s[^>]*?src="(/docs/assets/[^"]+\.(?:mp4|webm))"[^>]*>}.freeze
+    # Sounds written as if they were pictures, one per line.
+    LONE_SOUNDS = %r{<p>\s*((?:<img\s[^>]*?src="/docs/assets/[^"]+\.(?:mp3|wav)"[^>]*>\s*(?:<br\s*/?>\s*)?)+)</p>}.freeze
     # Steam marks its headings bb_tag and its clips bb_img_ctn.
     STEAM_TEXT = %r{<div class="row">\s*<div class="col">((?:(?!</?div).)*?class="bb_tag"(?:(?!</?div).)*)</div>\s*</div>}m.freeze
     STEAM_CLIP = %r{<span class="bb_img_ctn">.*?</span>}m.freeze
@@ -54,6 +58,7 @@ module Jekyll
         part_for(address) || paragraph
       end
       html = html.gsub(STEAM_TEXT) { steam_rows(Regexp.last_match(1)) }
+      html = html.gsub(LONE_SOUNDS) { sounds(Regexp.last_match(1)) }
       html = html.gsub(LONE_PICTURES) { |paragraph| pictures(Regexp.last_match(1)) || paragraph }
       html = html.gsub(LOOP) { |tag| loop_clip(tag, Regexp.last_match(1)) }
       html = html.gsub(PICTURE) { |tag| lighter(tag, Regexp.last_match(1), Regexp.last_match(2), Regexp.last_match(3)) }
@@ -123,6 +128,18 @@ module Jekyll
         "<figure>#{picture}#{"<figcaption>#{caption}</figcaption>" if caption}</figure>"
       end
       images.length == 1 ? figures.first : %(<div class="picture-row">#{figures.join}</div>)
+    end
+
+    # assets/js/sounds.js draws the waveforms. The caption can be on any of
+    # the lines and belongs to all of them.
+    def sounds(tags)
+      rows = tags.scan(/<img\s[^>]*>/).map do |tag|
+        name = tag[/\salt="([^"]*)"/, 1].to_s
+        source = tag[/\ssrc="([^"]*)"/, 1]
+        %(<div class="sound"><button type="button" title="Play">#{name}</button><audio controls preload="none" src="#{source}"></audio></div>)
+      end
+      caption = tags[/\stitle="([^"]*)"/, 1]
+      %(<figure class="sounds">#{rows.join}#{"<figcaption>#{caption}</figcaption>" if caption}</figure>)
     end
 
     # assets/js/site.js takes the controls away and plays the clip while it is

@@ -7,6 +7,8 @@ project: "Inline: Out of Time"
 style: border
 color: warning
 description: "An overview of the powerful audio engine behind Inline: Out of Time's rich soundscape and audio-driven visuals."
+seo_title: "C++ Game Audio Engine with FMOD Core: Architecture (Inline)"
+seo_description: "Architecture of a custom C++ game audio engine on FMOD Core: components, sound groups, positional sound and audio-driven visuals."
 image: "/docs/assets/images/projects/inline-out-of-time/posts/inline-audiooverview-postpreview.png"
 also_in: [dev]
 ---

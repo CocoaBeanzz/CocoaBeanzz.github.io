@@ -3,6 +3,8 @@ layout: page
 title: About
 permalink: /tools/about/
 weight: 6
+seo_title: "About the Tools | KAUD.io"
+description: "K Preston builds the tools they use to make music, from the mastering analyzer Kouncil to a Nokia 2110 ringtone rack for Ableton Live."
 ---
 
 <div class="about-intro bleed">

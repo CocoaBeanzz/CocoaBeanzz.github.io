@@ -3,6 +3,8 @@ layout: page
 title: About
 permalink: /games/about/
 weight: 6
+seo_title: "About K Preston, Game Composer and Audio Programmer | KAUD.io"
+description: "K Preston builds audio systems for games and writes the soundtracks that run in them, in Unreal, Unity, FMOD, Wwise and custom C++ engines."
 ---
 
 <div class="about-intro bleed">

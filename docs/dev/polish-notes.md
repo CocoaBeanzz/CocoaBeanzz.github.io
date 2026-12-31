@@ -32,6 +32,7 @@ How the site is put together. Writing a post or project: `docs/dev/writing.md`.
 | in development | `in_development: true` in a project, `_includes/elements/in-development.html`, `_sass/_status.scss` | a flag, a frame with gaps, and over a third of the picture missing in blocks from the top right, with a few floating out of place. `$damage` is a map of the picture to edit, one character per block. The project's page has a notice |
 | signal drawings | `_sass/_drawings.scss`, `scripts/make_traces.py` | lines that are real signals: spectrum, impulse response, staff, harmonics, serial data, the 404's filter, two backgrounds. The script computes them. The staff reads `scripts/traces/melody.mid`, see writing.md |
 | tab icon | `scripts/make_favicon.py` | the logo's K, each size drawn for itself |
+| short sounds | `sounds` in `_plugins/article.rb`, `assets/js/sounds.js`, `_sass/_sounds.scss` | rows with a name and a waveform, for clips of a few seconds. One plays at a time. Without the script they have the browser's controls |
 | player | `_includes/elements/soundcloud.html`, `assets/js/player.js`, `_sass/_player.scss` | every SoundCloud track and set. Our panel over SoundCloud's hidden player, which takes over if ours can't work. Pasted embed codes become it at build time (`_plugins/article.rb`) |
 | release stage | `_includes/elements/release-stage.html`, `assets/js/player-art.js` | release pages and release posts. The cover leads and Play stays quiet. The frame lights as far as the track has played, and strips of the cover slip on rises in its waveform. A release without `soundcloud` opens its YouTube video |
 | `angular-frame` | `_sass/_variables.scss` | a cut-corner outline with circuit traces along parts of it. In development and the player use it. The cover's own version is `_includes/elements/art-frame.html` |
@@ -48,7 +49,7 @@ Build the site once, then run `python scripts/make_thumbs.py` and commit `docs/a
 
 ## A landing's banners
 
-Under `hero` in `_data/sections.yml`, first one first. Each has an `image`, and can have a `position` (which part stays in view), a `link` and a `caption`. The popup's title is the linked page's, and so is its text when there is no `caption`. The first image is also the department's panel on the hub.
+Under `hero` in `_data/sections.yml`, first one first. Each has an `image`, and can have a `position` (which part stays in view), a `link` and a `caption`. A small label shows the linked page's title and goes there. Pointing at the label pauses the slideshow and adds the `caption`, or without one the page's description. The first image is also the department's panel on the hub.
 
 ## Parallax on a banner
 

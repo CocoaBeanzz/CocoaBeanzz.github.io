@@ -5,5 +5,14 @@ the picture that is torn along part of its right edge (_sass/_status.scss).
     {% include elements/in-development.html src=picture_url %}
 
 `src` has to be the address the picture itself has, so it isn't fetched twice.
+
+Posts about such a project get a quiet version, a small flag and a few missing
+pixels:
+
+    {% include elements/in-development.html quiet=true %}
 {%- endcomment -%}
+{%- if include.quiet -%}
+<span class="dev-tag is-quiet">In development</span>
+{%- else -%}
 <span class="dev-glitch" aria-hidden="true"><img class="tile-image" src="{{ include.src }}" alt="" loading="lazy"></span><span class="dev-tag">In development</span>
+{%- endif -%}

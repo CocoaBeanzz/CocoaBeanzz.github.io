@@ -7,6 +7,8 @@ project: "Inline: Out of Time"
 style: border
 color: warning
 description: "Architecture breakdown of Inline: Out of Time's gameplay-driven adaptive soundtrack system."
+seo_title: "Adaptive Music System Design for a Platformer (Inline)"
+seo_description: "Architecture of a gameplay-driven adaptive soundtrack system in C++ and FMOD Core, from the game Inline: Out of Time."
 image: "/docs/assets/images/projects/inline-out-of-time/posts/inline-adaptivesoundtrack-postpreview.png"
 also_in: [dev]
 ---
